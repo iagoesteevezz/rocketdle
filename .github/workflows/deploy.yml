@@ -1,0 +1,44 @@
+name: Deploy to iagoestevez.com/rocketdle
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-rocketdle
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      - run: npm run build
+
+      # Copies dist/ into the rocketdle/ folder of the site repo, leaving the rest of the
+      # site (index page, CNAME) untouched. Needs a fine-grained token stored as DEPLOY_TOKEN.
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.DEPLOY_TOKEN }}
+          external_repository: iagoesteevezz/iagoesteevezz.github.io
+          publish_branch: main
+          publish_dir: ./dist
+          destination_dir: rocketdle
+          keep_files: true
+          user_name: rocketdle-bot
+          user_email: rocketdle-bot@users.noreply.github.com
+          commit_message: "Deploy rocketdle ${{ github.sha }}"
