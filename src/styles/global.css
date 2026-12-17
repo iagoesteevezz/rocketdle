@@ -235,34 +235,30 @@ kbd {
   color: var(--orange);
 }
 
-.logo__rocket {
-  position: relative;
-  display: inline-grid;
-  color: var(--blue-hi);
-  transform: rotate(45deg);
-  transition: transform var(--t) var(--ease);
+/* Ball mark: on hover the ball rolls forward and the boost trail stretches. */
+.logo-mark {
+  flex: none;
+  overflow: visible;
 }
 
-/* boost flame on hover */
-.logo__rocket::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 92%;
-  width: 6px;
-  height: 0;
-  border-radius: 0 0 6px 6px;
-  background: linear-gradient(var(--orange-hi), transparent);
-  transform: translateX(-50%);
-  transition: height var(--t) var(--ease);
+.logo-mark__ball {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 500ms var(--ease-out-back);
 }
 
-.logo:hover .logo__rocket {
-  transform: rotate(45deg) translate(2px, -3px);
+.logo-mark__trail {
+  transform-box: fill-box;
+  transform-origin: right center;
+  transition: transform 320ms var(--ease), opacity 320ms var(--ease);
 }
 
-.logo:hover .logo__rocket::after {
-  height: 14px;
+.logo:hover .logo-mark__ball {
+  transform: translateX(2px) rotate(120deg);
+}
+
+.logo:hover .logo-mark__trail {
+  transform: scaleX(1.35);
 }
 
 .main {

@@ -1,5 +1,6 @@
 import { startTransition, useCallback, useEffect, useState, ViewTransition } from 'react';
-import { ArrowLeft, ChartColumn, CircleQuestionMark, Rocket, Settings as SettingsIcon } from 'lucide-react';
+import { ArrowLeft, ChartColumn, CircleQuestionMark, Settings as SettingsIcon } from 'lucide-react';
+import { LogoMark } from './components/LogoMark';
 import { AUTHOR } from './config';
 import { GithubIcon } from './components/GithubIcon';
 import { Home } from './components/Home';
@@ -88,9 +89,7 @@ export default function App() {
             </button>
           )}
           <a href="#/" className="logo" aria-label="Rocketdle home">
-            <span className="logo__rocket" aria-hidden="true">
-              <Rocket size={22} />
-            </span>
+            <LogoMark size={30} />
             <span className="logo__word">
               Rocket<b>dle</b>
             </span>
