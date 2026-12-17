@@ -1,131 +1,141 @@
+<div align="center">
+
+<img src="public/apple-touch-icon.png" width="96" alt="Rocketdle logo" />
+
 # Rocketdle
 
-Daily Rocket League guessing games, in the spirit of Wordle / Loldle. Fan project, not affiliated with Psyonix or Epic Games.
+**Daily Rocket League guessing games. One new puzzle every day, the same for everyone.**
 
-**Live modes**, each with a daily puzzle and unlimited Practice:
+### [▶ Play now at iagoestevez.com/rocketdle](https://iagoestevez.com/rocketdle/)
 
-| Mode | How it plays | Data |
-| --- | --- | --- |
-| Classic | Guess the item; every guess compares type, rarity, release year, season, origin, paintable, tradable | 819 items with full history (358 possible answers) |
-| Silhouette | Name the car body from its silhouette; yellow = same hitbox | 207 car bodies |
-| Goal Explosion | Name the explosion from a zoomed, blurred frame that pulls back on every miss | 206 goal explosions |
-| Higher or Lower | Two items, pick the rarer one; 10 daily matchups or an endless practice run | ~1,000 items (no Limited) |
+Free · No sign-up · Works on phone and desktop
 
-**Coming soon:** Rank by Clip and Boost Sound. Both need media that no public data source has
-(gameplay clips with a known rank, licensed boost audio), so they stay listed but locked.
+<img src="docs/screenshots/home.webp" alt="Rocketdle home page" width="820" />
 
-## Getting started
+</div>
+
+---
+
+## What is Rocketdle?
+
+If you like Wordle or Loldle and you play Rocket League, this is for you. Every day at
+**midnight UTC** there's a new secret to find in each game mode. Make a guess, read the clues,
+and try to get it in as few tries as you can. Then share your result with your friends or your
+team without spoiling the answer.
+
+Everything you guess is a real item from the game: cars, wheels, boosts, goal explosions,
+decals, trails, toppers and antennas, with their real pictures and rarities.
+
+## The game modes
+
+### 🔎 Classic: guess the item
+
+Type any item. Each guess shows how it compares with the secret item across **type, rarity,
+release year, season, origin, paintable and tradable**. Follow the colours and arrows until you
+find it.
+
+<img src="docs/screenshots/classic.webp" alt="Classic mode with a few guesses" width="820" />
+
+| Colour | Meaning |
+| :---: | --- |
+| 🟩 | Exact match |
+| 🟨 | Close: same family (e.g. Body and Wheels), one rarity tier away, or one year / one season apart |
+| 🟥 | No match |
+| ⬆️ ⬇️ | The secret is rarer / newer (⬆️) or less rare / older (⬇️) |
+
+Stuck? A **first-letter hint** unlocks after 5 guesses, and the **shape of the name** after 9.
+
+### 🚗 Silhouette: name the car from its shadow
+
+A car body is shown as a solid silhouette. Guess the car. A guess in **yellow** shares the
+secret car's hitbox (Octane, Dominus, Plank, Breakout, Hybrid or Merc). Miss a few times and you
+unlock the hitbox, then the rarity, and finally the colours start to show through.
+
+<img src="docs/screenshots/silhouette.webp" alt="Silhouette mode" width="620" />
+
+### 💥 Goal Explosion: name the explosion from a zoomed-in frame
+
+You start with a tight, blurry close-up of a goal explosion. Every wrong guess **pulls the camera
+back** and sharpens the picture. Yellow means your guess has the same rarity.
+
+<img src="docs/screenshots/explosion.webp" alt="Goal Explosion mode" width="620" />
+
+### ⚖️ Higher or Lower: which one is rarer?
+
+Two real items face off. Pick the one with the **higher rarity**: Common, Uncommon, Rare, Very Rare,
+Import, Exotic, Black Market. The daily game is **10 matchups** scored out of 10. Practice is an
+endless run that ends on your first mistake.
+
+<img src="docs/screenshots/rarer.webp" alt="Higher or Lower mode" width="820" />
+
+### Coming later
+
+- **Rank by Clip:** watch a gameplay clip and guess the player's rank.
+- **Boost Sound:** name the boost from its sound.
+
+## Daily puzzles, practice and streaks
+
+- **Daily:** one puzzle per mode each day, the same for every player. Your progress is saved in
+  your browser, so you can close the tab and come back.
+- **Practice:** unlimited rounds with random items. It never touches your daily streak.
+- **Streaks and stats:** solve the daily puzzle on consecutive days to build a streak. The stats
+  button shows your guess distribution for each mode.
+- **Share:** after you win, tap **Share result** to copy a spoiler-free grid, ready for Discord,
+  WhatsApp or X:
+
+```
+Rocketdle #4 · Classic 🚀
+Solved in 4 guesses
+
+🟥⬆️⬆️⬆️🟥🟩🟩
+🟨⬆️⬆️⬆️🟩🟩🟩
+🟩🟩⬆️⬆️🟩🟩🟩
+🟩🟩🟩🟩🟩🟩🟩
+
+https://iagoestevez.com/rocketdle/
+```
+
+## Made for your phone too
+
+<img src="docs/screenshots/mobile.webp" alt="Rocketdle on a phone" width="260" />
+
+There's a **colourblind mode** (orange and blue instead of green and yellow) and a
+**reduce motion** option in the settings. You can also add Rocketdle to your home screen, and it
+gets its own icon.
+
+## Follow the project
+
+Rocketdle is made by **[@iagoesteevezz](https://github.com/iagoesteevezz)**. Follow on GitHub to
+see new modes first, and feel free to open an issue with ideas or problems you spot.
+
+---
+
+## Credits
+
+Rocketdle is a fan project. It's **not affiliated with or endorsed by Psyonix or Epic Games**.
+Rocket League and all item names and artwork belong to Psyonix / Epic Games.
+
+- Item data: [rocketleagueapi/items](https://github.com/rocketleagueapi/items) (LGPL-3.0)
+- Item pictures: [OpenRLApi](https://github.com/bitsfdb/OpenRLApi)
+- Release dates and origins: [RL Garage](https://rocket-league.com/items) and the
+  [Rocket League Wiki](https://rocketleague.fandom.com/) (CC BY-SA). The release history data in
+  `src/data/history.json` is shared under CC BY-SA.
+
+## For developers
+
+Built with React, TypeScript and Vite. It's a static site: no server and no account, and progress
+is stored in `localStorage`.
 
 ```sh
 npm install
-npm run dev          # http://localhost:5173
-npm test             # game-logic unit tests (vitest)
-npm run build        # typecheck + production build into dist/
-npm run items:build    # rebuild the Classic catalogue + thumbnails
-npm run items:history  # rebuild release years and origins (after items:build)
-npm run modes:build  # rebuild Silhouette / Goal Explosion data + images
+npm run dev      # local dev server
+npm test         # unit tests
+npm run build    # production build in dist/
 ```
 
-Requires Node 22.18+ (the item scripts use Node's built-in TypeScript support).
+The item data and pictures are generated ahead of time and committed, so the site never calls an
+API while you play. To refresh them, run `npm run items:build`, then `npm run items:history`
+(Classic and Higher or Lower), and `npm run modes:build` (Silhouette and Goal Explosion). Each
+script explains its sources and filters at the top of the file in `scripts/`.
 
-## Project layout
-
-```
-src/
-  data/items.ts              item types + the catalogue (generated catalog.json) + search aliases
-  data/pools.ts              pools for Silhouette, Goal Explosion and Higher or Lower
-  lib/seed.ts                UTC day number, seeded PRNG, daily pick (no repeats per cycle)
-  lib/storage.ts             versioned localStorage: stats, streaks, settings
-  lib/search.ts              autocomplete ranking (prefix > word > alias > substring, accent-insensitive)
-  modes/registry.ts          list of game modes (live / coming soon)
-  modes/classic/             Classic mode: hook, comparison rules, input, table, clues, win modal, share text
-  modes/silhouette|explosion|rarer/   the other modes
-  modes/shared/              daily/practice engine, result modal, hints, chips shared by the modes
-  components/                shared UI: Home, Modal, ItemIcon, LogoMark, Countdown, Help/Stats/Settings
-scripts/build-classic.ts     builds the Classic catalogue and thumbnails
-scripts/build-modes.ts       builds the Silhouette / Goal Explosion data and images
-```
-
-## How the daily item is picked
-
-`pickForDay(pool, utcDay, salt)` sorts the pool by id, shuffles it with a seed derived from
-`salt + cycle` and returns the item at `day % pool.length`. Each item is the answer exactly once
-per cycle, and the same item never appears on two days in a row. The day changes at 00:00 UTC, so
-everyone gets the same puzzle.
-
-> Adding or removing items reshuffles the current cycle, so upcoming answers change. To keep days
-> already played stable, `LEGACY_IDS` / `LEGACY_LAST_DAY` in `src/data/items.ts` pin every day up
-> to 2026-12-17 to the original 73-item launch catalogue (Classic and Higher or Lower).
-
-## Item data (Classic and Higher or Lower)
-
-`npm run items:build` (`scripts/build-classic.ts`) builds `src/data/catalog.json`. Every field is
-game data, nothing is typed in by hand:
-
-| Field | Origin |
-| --- | --- |
-| `id`, `name`, `type`, `rarity`, `paintable`, `tradable` | [`@rocketleagueapi/items`](https://github.com/rocketleagueapi/items) (LGPL-3.0), the game's product dump |
-| thumbnail (`img`) | [OpenRLApi](https://github.com/bitsfdb/OpenRLApi), same product ids |
-| `answer` | Can be the daily secret: Rare or better, not Limited, not a sports-team antenna/topper or an esports-logo goal explosion (and the UI also requires an image) |
-
-### Release year and origin
-
-`npm run items:history` (`scripts/build-history.ts`) writes `src/data/history.json` from two sources
-(data only, no images):
-
-- **RL Garage** item data (rocket-league.com), as published by
-  [kaiserdj/rl-garage-assets](https://github.com/kaiserdj/rl-garage-assets): release date, crate /
-  blueprint series, and whether the item drops as a blueprint.
-- **[Rocket League Wiki](https://rocketleague.fandom.com/)** (CC BY-SA): crate, blueprint series,
-  Rocket Pass, season, event and Item Shop pages (dates + item tables) and item pages.
-
-For each item it keeps the earliest known date and the best known origin (Starter, Crate /
-Blueprint, Rocket Pass, Item Shop, Event, Reward, DLC). About 57 % of items get a year and 46 % an
-origin. The season comes from the release date and the season start dates on the wiki (Launch,
-Legacy 1–14, Season 1 onwards, in `src/data/seasons.json`). **Classic only plays items with year,
-season and origin** (819), so no column is ever blank. Items without them still play in the other
-modes. Days up to 2026-12-17 keep the full catalogue so their answers stay guessable. The sources are cached in `scripts/out/` (`--fresh` re-downloads them).
-`src/data/history.json` is derived from wiki content and is shared under CC BY-SA.
-
-Filters: Legacy/Premium items, blueprints, special editions, car-specific decals ("Octane: …"),
-ranked/esports rewards, Drops and old colour variants are left out, and so are Common antennas
-(country flags and sports teams).
-
-Images are cached in `scripts/out/raw/` and written as 160px WebPs to `public/items/<id>.webp`.
-The site never calls the API at runtime. Decal thumbnails are paint masks, so they're stored as
-alpha masks and tinted with the rarity colour. Blank or broken extractions (a coverage check plus
-the `BROKEN` list) get no image, and the UI shows the type glyph. Item artwork 뿯½ Psyonix / Epic Games.
-
-### Data for the image modes
-
-`npm run modes:build` (`scripts/build-modes.ts`) lists every car body and goal explosion from
-OpenRLApi, downloads the thumbnails (cached in `scripts/out/raw/`) and writes:
-
-- `public/modes/silhouette/<id>.webp` (colour) and `<id>-m.webp` (silhouette mask),
-- `public/modes/explosion/<id>.webp`,
-- `src/data/bodies.json` (with hitbox) and `src/data/explosions.json`.
-
-It drops broken extractions automatically (coverage check), plus esports and brand logos (a
-low-saturation check), near-identical variants (Supernova I/II/III 뿯↽ one) and an `EXCLUDE` list of
-IDs checked by eye. Run it again to pick up new items. Adding items changes the upcoming daily
-answers, but past days stay the same.
-
-## Author links
-
-The GitHub handle shown in the top bar, footer, home page and win modal lives in `src/config.ts`.
-
-## Agent skills
-
-The project's Claude Code skills are installed with the [`skills`](https://github.com/vercel-labs/skills)
-CLI and pinned in `skills-lock.json`:
-
-```sh
-npx skills install   # restore them on a fresh clone
-npx skills update    # pull upstream updates
-```
-
-## Adding a new mode
-
-1. Create `src/modes/<id>/` with its own hook, components and storage keys (`<id>:daily`, `stats:<id>`).
-2. Set the mode to `status: 'live'` in `registry.ts`.
-3. Add its routes (`/<id>` and `/<id>/practice`) in `App.tsx`.
+Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`.
