@@ -50,21 +50,38 @@ describe('compareItems', () => {
     expect(Object.values(r).every((c) => c.status === 'correct')).toBe(true);
   });
 
-  it('gives arrows and partials for rarity and release order', () => {
-    // Octane (#23, Common) vs Fennec (#4284, Import): same type, secret rarer and added later
+  it('gives arrows and partials for rarity and year', () => {
+    // Octane (Common, 2015, Starter) vs Fennec (Import, 2019, Totally Awesome crate)
     const r = compareItems(byName('Octane'), byName('Fennec'));
     expect(r.type.status).toBe('correct');
     expect(r.rarity).toEqual({ status: 'wrong', direction: 'up' });
-    expect(r.added).toEqual({ status: 'wrong', direction: 'up' });
+    expect(r.year).toEqual({ status: 'wrong', direction: 'up' });
+    expect(r.origin.status).toBe('wrong'); // Free vs Loot
 
-    // Hellfire (#1908) vs Fireworks (#1905): added at the same time, secret slightly earlier
-    const y = compareItems(byName('Hellfire'), byName('Fireworks'));
-    expect(y.added).toEqual({ status: 'partial', direction: 'down' });
+    // Fennec (2019) vs Interstellar (2020, Momentum blueprint series): one year, both loot
+    const y = compareItems(byName('Fennec'), byName('Interstellar'));
+    expect(y.year).toEqual({ status: 'partial', direction: 'up' });
+    expect(y.origin.status).toBe('correct');
   });
 
-  it('uses families for partial type matches', () => {
+  it('uses families for partial type and origin matches', () => {
     expect(compareItems(byName('Hellfire'), byName('Gold Rush')).type.status).toBe('partial'); // GE vs Boost
     expect(compareItems(byName('Hellfire'), byName('Octane')).type.status).toBe('wrong'); // GE vs Body
+    expect(compareItems(byName('Dominus'), byName('Walker World')).origin.status).toBe('unknown'); // no data
+    const dlcVsCrate = compareItems(byName('Dominus'), byName('Fennec')); // DLC vs Crate
+    expect(dlcVsCrate.origin.status).toBe('wrong');
+  });
+
+  it('never compares a missing year as a real value', () => {
+    const r = compareItems(byName('Gold Rush'), byName('Fennec'));
+    expect(r.year).toEqual({ status: 'unknown' });
+  });
+
+  it('only picks daily answers that have every column', () => {
+    for (let d = LEGACY_LAST_DAY + 1; d < LEGACY_LAST_DAY + 60; d++) {
+      const a = dailyAnswer(d);
+      expect(a.year && a.origin && a.img).toBeTruthy();
+    }
   });
 });
 
@@ -97,7 +114,7 @@ describe('share text', () => {
     const text = buildShareText({ puzzle: 7, results, url: 'https://x.test' });
     expect(text).toContain('Rocketdle #7');
     expect(text).toContain('Solved in 2 guesses');
-    expect(text).toContain('🟩🟩🟩🟩🟩\n'); // one square per attribute (5)
+    expect(text).toContain('🟩🟩🟩🟩🟩🟩\n'); // one square per attribute (6)
     expect(text).not.toContain('Fennec');
   });
 });

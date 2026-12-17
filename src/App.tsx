@@ -138,7 +138,19 @@ export default function App() {
           <a href="https://github.com/bitsfdb/OpenRLApi" target="_blank" rel="noreferrer">
             OpenRLApi
           </a>
-          .
+          . Release dates and origins from{' '}
+          <a href="https://rocket-league.com/items" target="_blank" rel="noreferrer">
+            RL Garage
+          </a>{' '}
+          and the{' '}
+          <a href="https://rocketleague.fandom.com/" target="_blank" rel="noreferrer">
+            Rocket League Wiki
+          </a>{' '}
+          (
+          <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">
+            CC BY-SA
+          </a>
+          ).
         </p>
       </footer>
 

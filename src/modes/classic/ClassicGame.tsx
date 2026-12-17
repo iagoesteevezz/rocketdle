@@ -143,6 +143,9 @@ export function ClassicGame({ variant, navigate }: Props) {
           <span>
             <i className="swatch swatch--wrong" /> No match
           </span>
+          <span>
+            <i className="swatch swatch--unknown" /> ? No data
+          </span>
           <span>↑ ↓ The secret is higher or lower</span>
         </div>
       )}

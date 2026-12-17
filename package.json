@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc -b",
     "modes:build": "node scripts/build-modes.ts",
-    "items:build": "node scripts/build-classic.ts"
+    "items:build": "node scripts/build-classic.ts",
+    "items:history": "node scripts/build-history.ts"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",

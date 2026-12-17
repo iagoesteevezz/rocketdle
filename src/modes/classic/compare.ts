@@ -1,6 +1,7 @@
-import { RARITIES, TYPE_GROUP, type RLItem } from '../../data/items';
+import { ORIGIN_GROUP, RARITIES, TYPE_GROUP, type RLItem } from '../../data/items';
 
-export type Status = 'correct' | 'partial' | 'wrong';
+/** `unknown`: one of the two items has no data for this attribute, so no hint either way. */
+export type Status = 'correct' | 'partial' | 'wrong' | 'unknown';
 /** Direction the *secret* lies in relative to the guess. */
 export type Direction = 'up' | 'down';
 
@@ -9,13 +10,10 @@ export interface CellResult {
   direction?: Direction;
 }
 
-export const ATTRIBUTES = ['type', 'rarity', 'added', 'paintable', 'tradable'] as const;
+export const ATTRIBUTES = ['type', 'rarity', 'year', 'origin', 'paintable', 'tradable'] as const;
 export type AttributeKey = (typeof ATTRIBUTES)[number];
 
 export type GuessResult = Record<AttributeKey, CellResult>;
-
-/** Product numbers this close count as "added around the same time". */
-export const ADDED_CLOSE = 250;
 
 export const ATTRIBUTE_META: Record<AttributeKey, { label: string; help: string }> = {
   type: {
@@ -26,32 +24,43 @@ export const ATTRIBUTE_META: Record<AttributeKey, { label: string; help: string 
     label: 'Rarity',
     help: 'Common → Uncommon → Rare → Very Rare → Import → Exotic → Black Market → Limited. Yellow = one tier away. Arrow points to the secret.',
   },
-  added: {
-    label: 'Added',
-    help: `The game's product number. Items are numbered as they're added, so ↑ means the secret came out later and ↓ earlier. Yellow = within ${ADDED_CLOSE}.`,
+  year: {
+    label: 'Year',
+    help: 'Release year. Yellow = one year away. Arrow points to the secret (↑ newer, ↓ older). “?” = no release date on record for that item.',
+  },
+  origin: {
+    label: 'Origin',
+    help: 'How it first entered the game. Yellow = same family (Free: Starter · Loot: Crate/Blueprint · Purchase: Item Shop/DLC · Earned: Rocket Pass/Event/Reward). Hover a cell for the exact series.',
   },
   paintable: { label: 'Paintable', help: 'Whether the item can come in painted variants.' },
   tradable: { label: 'Tradable', help: 'Whether the item could be traded between players (before trading was retired).' },
 };
 
-function ordinal(guess: number, secret: number, close: number): CellResult {
+const UNKNOWN: CellResult = { status: 'unknown' };
+
+function ordinal(guess: number | undefined, secret: number | undefined): CellResult {
+  if (guess === undefined || secret === undefined) return UNKNOWN;
   if (guess === secret) return { status: 'correct' };
   return {
-    status: Math.abs(guess - secret) <= close ? 'partial' : 'wrong',
+    status: Math.abs(guess - secret) === 1 ? 'partial' : 'wrong',
     direction: secret > guess ? 'up' : 'down',
   };
+}
+
+function grouped<K extends string>(guess: K | undefined, secret: K | undefined, groups: Record<K, string>): CellResult {
+  if (guess === undefined || secret === undefined) return UNKNOWN;
+  if (guess === secret) return { status: 'correct' };
+  return { status: groups[guess] === groups[secret] ? 'partial' : 'wrong' };
 }
 
 const exact = (a: unknown, b: unknown): CellResult => ({ status: a === b ? 'correct' : 'wrong' });
 
 export function compareItems(guess: RLItem, secret: RLItem): GuessResult {
   return {
-    type:
-      guess.type === secret.type
-        ? { status: 'correct' }
-        : { status: TYPE_GROUP[guess.type] === TYPE_GROUP[secret.type] ? 'partial' : 'wrong' },
-    rarity: ordinal(RARITIES.indexOf(guess.rarity), RARITIES.indexOf(secret.rarity), 1),
-    added: ordinal(guess.id, secret.id, ADDED_CLOSE),
+    type: grouped(guess.type, secret.type, TYPE_GROUP),
+    rarity: ordinal(RARITIES.indexOf(guess.rarity), RARITIES.indexOf(secret.rarity)),
+    year: ordinal(guess.year, secret.year),
+    origin: grouped(guess.origin, secret.origin, ORIGIN_GROUP),
     paintable: exact(guess.paintable, secret.paintable),
     tradable: exact(guess.tradable, secret.tradable),
   };

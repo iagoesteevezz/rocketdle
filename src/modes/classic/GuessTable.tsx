@@ -6,18 +6,27 @@ import { REVEAL_STAGGER_MS } from '../../lib/motion';
 import { ATTRIBUTES, ATTRIBUTE_META, type AttributeKey, type CellResult } from './compare';
 import type { Guess } from './useClassicGame';
 
-const STATUS_LABEL = { correct: 'correct', partial: 'close', wrong: 'wrong' } as const;
+const STATUS_LABEL = { correct: 'correct', partial: 'close', wrong: 'wrong', unknown: 'no data to compare' } as const;
 
 function valueOf(item: RLItem, key: AttributeKey): string {
   switch (key) {
     case 'paintable':
     case 'tradable':
       return item[key] ? 'Yes' : 'No';
-    case 'added':
-      return `#${item.id}`;
+    case 'year':
+      return item.year ? String(item.year) : '?';
+    case 'origin':
+      return item.origin ?? '?';
     default:
       return item[key];
   }
+}
+
+/** Extra detail on hover: the exact release date or the series behind the origin. */
+function detailOf(item: RLItem, key: AttributeKey): string | undefined {
+  if (key === 'year') return item.date ? `Released ${item.date}` : item.year ? undefined : 'No release date on record';
+  if (key === 'origin') return item.series ?? (item.origin ? undefined : 'Origin not on record');
+  return undefined;
 }
 
 function Cell({
@@ -49,10 +58,10 @@ function AttributeCell({ item, k, cell, index, reveal }: { item: RLItem; k: Attr
   const value = valueOf(item, k);
   const dir = cell.direction;
   const label = `${ATTRIBUTE_META[k].label}: ${value}, ${STATUS_LABEL[cell.status]}${dir ? `, secret is ${dir === 'up' ? 'higher' : 'lower'}` : ''}`;
-  const title = k === 'added' ? 'Product number: a higher number means it was added to the game later' : undefined;
+  const title = detailOf(item, k);
   return (
-    <Cell index={index} reveal={reveal} className={`cell--${cell.status}`} label={label}>
-      <span className={`cell__value ${k === 'added' ? 'cell__value--mono' : ''}`} title={title}>
+    <Cell index={index} reveal={reveal} className={`cell--${cell.status}`} label={title ? `${label}. ${title}` : label}>
+      <span className={`cell__value ${k === 'year' ? 'cell__value--mono' : ''} ${k === 'origin' ? 'cell__value--small' : ''}`} title={title}>
         {value}
       </span>
       {dir && (

@@ -4,6 +4,7 @@
  * Every field is game data: nothing here is typed in by hand except the search aliases.
  */
 import catalog from './catalog.json';
+import historyJson from './history.json';
 
 export const ITEM_TYPES = [
   'Body',
@@ -42,6 +43,21 @@ export const TYPE_GROUP: Record<ItemType, 'Car' | 'Effect' | 'Attachment'> = {
   Antenna: 'Attachment',
 };
 
+/** How an item first entered the game. */
+export const ORIGINS = ['Starter', 'Crate / Blueprint', 'Rocket Pass', 'Item Shop', 'Event', 'Reward', 'DLC'] as const;
+export type Origin = (typeof ORIGINS)[number];
+
+/** Origins in the same family give a partial (yellow) match. */
+export const ORIGIN_GROUP: Record<Origin, 'Free' | 'Loot' | 'Purchase' | 'Earned'> = {
+  Starter: 'Free',
+  'Crate / Blueprint': 'Loot',
+  'Item Shop': 'Purchase',
+  DLC: 'Purchase',
+  'Rocket Pass': 'Earned',
+  Event: 'Earned',
+  Reward: 'Earned',
+};
+
 export interface RLItem {
   /** Product id in the game. The game numbers products as they are added, so it also orders releases. */
   id: number;
@@ -56,7 +72,18 @@ export interface RLItem {
   img: 'icon' | 'mask' | null;
   /** Can be the daily secret (Rare or better, not Limited). Every item can be guessed. */
   answer: boolean;
+  /** Release year, when known (RL Garage / Rocket League Wiki). */
+  year?: number;
+  /** Full release date "YYYY-MM-DD", when known. */
+  date?: string;
+  /** How it first entered the game, when known. */
+  origin?: Origin;
+  /** The crate / series / event behind the origin, e.g. "Velocity Series". */
+  series?: string;
 }
+
+type HistoryEntry = { y?: number; d?: string; o?: Origin; s?: string };
+const HISTORY = historyJson as Record<string, HistoryEntry | undefined>;
 
 /** Community names the search should also understand. */
 const ALIASES: Record<number, string[]> = {
@@ -66,9 +93,17 @@ const ALIASES: Record<number, string[]> = {
   1948: ['Classic Trail'],
 };
 
-export const ITEMS: readonly RLItem[] = (catalog as Omit<RLItem, 'aliases'>[]).map((item) =>
-  ALIASES[item.id] ? { ...item, aliases: ALIASES[item.id] } : item,
-);
+export const ITEMS: readonly RLItem[] = (catalog as Omit<RLItem, 'aliases'>[]).map((item) => {
+  const h = HISTORY[item.id];
+  return {
+    ...item,
+    ...(ALIASES[item.id] && { aliases: ALIASES[item.id] }),
+    ...(h?.y && { year: h.y }),
+    ...(h?.d && { date: h.d }),
+    ...(h?.o && { origin: h.o }),
+    ...(h?.s && { series: h.s }),
+  };
+});
 
 export const ITEMS_BY_ID: ReadonlyMap<number, RLItem> = new Map(ITEMS.map((i) => [i.id, i]));
 

@@ -10,7 +10,8 @@ type Tile = { label: string; value: string; status: 'correct' | 'partial' | 'wro
 const TILES: Tile[] = [
   { label: 'Type', value: 'Body', status: 'partial' },
   { label: 'Rarity', value: 'Import', status: 'wrong', dir: 'up' },
-  { label: 'Added', value: '#4284', status: 'wrong', dir: 'up' },
+  { label: 'Year', value: '2019', status: 'partial', dir: 'up' },
+  { label: 'Origin', value: 'Crate', status: 'correct' },
   { label: 'Paintable', value: 'Yes', status: 'correct' },
   { label: 'Tradable', value: 'Yes', status: 'correct' },
 ];

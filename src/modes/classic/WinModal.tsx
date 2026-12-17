@@ -62,8 +62,9 @@ export function WinSummary({
           <p className="win__eyebrow">The item was</p>
           <p className="win__name">{secret.name}</p>
           <p className="win__meta">
-            {secret.type}, <span className={`rarity-text ${rarityClass(secret.rarity)}`}>{secret.rarity}</span>,{' '}
-            #{secret.id}
+            {secret.type}, <span className={`rarity-text ${rarityClass(secret.rarity)}`}>{secret.rarity}</span>
+            {secret.year ? `, ${secret.year}` : ''}
+            {secret.series ? ` · ${secret.series}` : secret.origin ? ` · ${secret.origin}` : ''}
           </p>
         </div>
       </div>

@@ -36,15 +36,18 @@ export function HelpModal({ open, onClose, modeId = 'classic' }: { open: boolean
             <i className="swatch swatch--correct" /> <strong>Exact</strong> — same value as the secret item.
           </li>
           <li>
-            <i className="swatch swatch--partial" /> <strong>Close</strong> — same family (e.g. Body vs Wheels, Boost vs
-            Goal Explosion), one rarity tier away, or added to the game around the same time.
+            <i className="swatch swatch--partial" /> <strong>Close</strong> — same family (e.g. Body vs Wheels, Crate vs
+            Rocket Pass… see the column tooltips), one rarity tier away, or released one year apart.
           </li>
           <li>
             <i className="swatch swatch--wrong" /> <strong>No match.</strong>
           </li>
           <li>
-            <strong>↑ / ↓</strong> on Rarity and Added point towards the secret: ↑ = rarer / added later. “Added” is the
-            game’s product number, which goes up as new items are released.
+            <i className="swatch swatch--unknown" /> <strong>?</strong> — no release date or origin on record for one of the
+            two items, so that column gives no hint. The daily secret always has both.
+          </li>
+          <li>
+            <strong>↑ / ↓</strong> on Rarity and Year point towards the secret: ↑ = rarer / newer.
           </li>
         </ul>
         <p>Hover or focus a column header for details. Clues unlock after 5 and 9 guesses.</p>

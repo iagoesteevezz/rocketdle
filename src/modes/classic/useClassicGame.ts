@@ -7,8 +7,11 @@ import { compareItems, type GuessResult } from './compare';
 export const MODE_ID = 'classic';
 const SALT = 'rocketdle-classic';
 
-/** Items eligible as answers: Rare or better, not Limited, with a picture to reveal. Every item is guessable. */
-export const ANSWER_POOL: readonly RLItem[] = ITEMS.filter((i) => i.answer && i.img !== null);
+/**
+ * Items eligible as answers: Rare or better, not Limited, with a picture to reveal, and a known
+ * year and origin (so every column gives a real hint). Every item can still be guessed.
+ */
+export const ANSWER_POOL: readonly RLItem[] = ITEMS.filter((i) => i.answer && i.img !== null && i.year && i.origin);
 /** The launch catalogue, kept so days already played never change their answer. */
 const LEGACY_POOL: readonly RLItem[] = ITEMS.filter((i) => LEGACY_IDS.has(i.id));
 

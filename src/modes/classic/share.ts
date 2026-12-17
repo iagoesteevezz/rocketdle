@@ -2,6 +2,7 @@ import { ATTRIBUTES, type CellResult, type GuessResult } from './compare';
 
 function emoji(cell: CellResult): string {
   if (cell.status === 'correct') return '🟩';
+  if (cell.status === 'unknown') return '⬛';
   if (cell.direction) return cell.direction === 'up' ? '⬆️' : '⬇️';
   return cell.status === 'partial' ? '🟨' : '🟥';
 }
