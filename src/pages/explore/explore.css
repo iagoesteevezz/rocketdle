@@ -1,0 +1,155 @@
+/* Shared bits for the Explore pages (codex, yesterday, my stats, streak). */
+
+/* Dark translucent HUD panel over the stadium photo. */
+.hud-panel {
+  position: relative;
+  background: color-mix(in srgb, var(--pitch) 86%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+}
+
+/* Section header: slanted label tab + rule. */
+.hud-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 34px 0 14px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--chalk);
+}
+.hud-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line-strong), transparent);
+}
+.page__body .hud-heading {
+  margin: 34px 0 14px;
+  font-size: 1.2rem;
+}
+
+/* Big scoreboard numerals. */
+.hud-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--chalk);
+}
+
+/* Empty states. */
+.explore-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 44px 20px;
+  text-align: center;
+  color: var(--steel);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--pitch) 70%, transparent);
+}
+.explore-empty p {
+  margin: 0;
+  max-width: 46ch;
+}
+.explore-empty svg {
+  color: var(--steel-dim);
+}
+
+/* Boost meter: a row of slanted segments that fill left to right. */
+.boost {
+  --fill: 0;
+  position: relative;
+  height: 12px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+      105deg,
+      transparent 0 9px,
+      color-mix(in srgb, var(--night) 70%, transparent) 9px 11px
+    ),
+    rgba(234, 240, 251, 0.07);
+  overflow: hidden;
+}
+.boost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: calc(var(--fill) * 100%);
+  background:
+    repeating-linear-gradient(105deg, transparent 0 9px, var(--night) 9px 11px),
+    linear-gradient(90deg, var(--boost-from, var(--orange)), var(--boost-to, #ffd23f));
+  box-shadow: 0 0 14px -2px var(--boost-glow, var(--orange-glow));
+  transform-origin: left;
+  animation: boost-fill 900ms var(--ease-enter) both;
+}
+.boost--blue {
+  --boost-from: var(--blue);
+  --boost-to: var(--blue-hi);
+  --boost-glow: var(--blue-glow);
+}
+@keyframes boost-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Reveal-on-click veil used in streamer mode. */
+.spoiler {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.spoiler__content {
+  filter: blur(16px) saturate(0.4);
+  pointer-events: none;
+  user-select: none;
+}
+.spoiler__veil {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--chalk);
+  background: repeating-linear-gradient(135deg, rgba(7, 11, 22, 0.55) 0 10px, rgba(7, 11, 22, 0.35) 10px 20px);
+  border-radius: inherit;
+  border: 1px dashed var(--line-strong);
+  transition: background-color var(--t) var(--ease);
+}
+.spoiler:hover .spoiler__veil,
+.spoiler:focus-visible .spoiler__veil {
+  border-color: var(--orange);
+}
+.spoiler__veil small {
+  font-family: var(--font-text);
+  font-weight: 500;
+  color: var(--steel);
+}
+
+/* Buttons that are links inside page bodies keep their own colours. */
+.page__body a.btn {
+  text-decoration: none;
+  color: var(--chalk);
+}
+.page__body a.btn--primary {
+  color: #fff;
+}

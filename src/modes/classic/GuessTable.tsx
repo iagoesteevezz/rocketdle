@@ -2,32 +2,54 @@ import type { CSSProperties, ReactNode } from 'react';
 import { ArrowDown, ArrowUp, SkipForward } from 'lucide-react';
 import { itemLabel, SEASONS, type RLItem } from '../../data/items';
 import { ItemIcon } from '../../components/ItemIcon';
+import { translate, useLang, type Text } from '../../lib/i18n';
 import { REVEAL_STAGGER_MS } from '../../lib/motion';
+import type { Lang } from '../../lib/storage';
+import { formatIsoDate, ORIGIN_NAME, seasonName, TYPE_NAME } from '../../pages/explore/labels';
 import { ATTRIBUTES, ATTRIBUTE_META, type AttributeKey, type CellResult } from './compare';
 import type { Guess } from './useClassicGame';
 
-const STATUS_LABEL = { correct: 'correct', partial: 'close', wrong: 'wrong', unknown: 'no data to compare' } as const;
+const STATUS_LABEL: Record<CellResult['status'], Text> = {
+  correct: { en: 'correct', es: 'correcto' },
+  partial: { en: 'close', es: 'cerca' },
+  wrong: { en: 'wrong', es: 'fallo' },
+  unknown: { en: 'no data to compare', es: 'sin datos para comparar' },
+};
 
-function valueOf(item: RLItem, key: AttributeKey): string {
+/** Cell text. English keeps the raw catalogue values (Body, Crate / Blueprint…); Spanish gets the localised names. */
+function valueOf(item: RLItem, key: AttributeKey, lang: Lang): string {
   switch (key) {
     case 'paintable':
     case 'tradable':
-      return item[key] ? 'Yes' : 'No';
+      return item[key] ? translate({ en: 'Yes', es: 'Sí' }, lang) : 'No';
     case 'year':
       return item.year ? String(item.year) : '?';
-    case 'season':
-      return item.season !== undefined ? (SEASONS[item.season]?.label ?? '?') : '?';
+    case 'season': {
+      const label = item.season !== undefined ? SEASONS[item.season]?.label : undefined;
+      return label ? seasonName(label, lang) : '?';
+    }
     case 'origin':
-      return item.origin ?? '?';
+      return item.origin ? (lang === 'en' ? item.origin : translate(ORIGIN_NAME[item.origin], lang)) : '?';
+    case 'type':
+      return lang === 'en' ? item.type : translate(TYPE_NAME[item.type], lang);
     default:
       return item[key];
   }
 }
 
+/** itemLabel() with the type in the UI language: "Breakout (Decal)" for names shared by several items. */
+export function localItemLabel(item: RLItem, lang: Lang): string {
+  const label = itemLabel(item);
+  return lang === 'en' || label === item.name ? label : `${item.name} (${translate(TYPE_NAME[item.type], lang)})`;
+}
+
 /** Extra detail on hover: the exact release date or the series behind the origin. */
-function detailOf(item: RLItem, key: AttributeKey): string | undefined {
-  if (key === 'year' || key === 'season') return item.date ? `Released ${item.date}` : undefined;
-  if (key === 'origin') return item.series ?? (item.origin ? undefined : 'Origin not on record');
+function detailOf(item: RLItem, key: AttributeKey, lang: Lang): string | undefined {
+  if (key === 'year' || key === 'season') {
+    if (!item.date) return undefined;
+    return lang === 'en' ? `Released ${item.date}` : `Salió el ${formatIsoDate(item.date, lang)}`;
+  }
+  if (key === 'origin') return item.series ?? (item.origin ? undefined : translate({ en: 'Origin not on record', es: 'Origen sin registrar' }, lang));
   return undefined;
 }
 
@@ -57,10 +79,14 @@ function Cell({
 }
 
 function AttributeCell({ item, k, cell, index, reveal }: { item: RLItem; k: AttributeKey; cell: CellResult; index: number; reveal: boolean }) {
-  const value = valueOf(item, k);
+  const lang = useLang();
+  const t = (x: Text) => translate(x, lang);
+  const value = valueOf(item, k, lang);
   const dir = cell.direction;
-  const label = `${ATTRIBUTE_META[k].label}: ${value}, ${STATUS_LABEL[cell.status]}${dir ? `, secret is ${dir === 'up' ? 'higher' : 'lower'}` : ''}`;
-  const title = detailOf(item, k);
+  const higher = dir === 'up';
+  const dirText = dir ? t({ en: `, secret is ${higher ? 'higher' : 'lower'}`, es: `, el secreto está ${higher ? 'por encima' : 'por debajo'}` }) : '';
+  const label = `${t(ATTRIBUTE_META[k].label)}: ${value}, ${t(STATUS_LABEL[cell.status])}${dirText}`;
+  const title = detailOf(item, k, lang);
   return (
     <Cell index={index} reveal={reveal} className={`cell--${cell.status}`} label={title ? `${label}. ${title}` : label}>
       <span className={`cell__value ${k === 'year' ? 'cell__value--mono' : ''} ${k === 'origin' || k === 'season' ? 'cell__value--small' : ''}`} title={title}>
@@ -76,23 +102,25 @@ function AttributeCell({ item, k, cell, index, reveal }: { item: RLItem; k: Attr
 }
 
 export function GuessTable({ guesses, revealId }: { guesses: Guess[]; revealId: number | null }) {
+  const lang = useLang();
+  const t = (x: Text) => translate(x, lang);
   if (guesses.length === 0) return null;
   const newestFirst = [...guesses].reverse();
 
   return (
     <div className="table-scroll">
-      <div className="guess-table" role="table" aria-label="Your guesses, newest first">
+      <div className="guess-table" role="table" aria-label={t({ en: 'Your guesses, newest first', es: 'Tus intentos, del más reciente al más antiguo' })}>
         <div className="guess-table__head" role="row">
           <div role="columnheader" className="th">
-            Item
+            {t({ en: 'Item', es: 'Objeto' })}
           </div>
           {ATTRIBUTES.map((k) => (
             <div role="columnheader" key={k} className="th">
               <button className="th__btn" aria-describedby={`tip-${k}`}>
-                {ATTRIBUTE_META[k].label}
+                {t(ATTRIBUTE_META[k].label)}
               </button>
               <span role="tooltip" id={`tip-${k}`} className="tooltip">
-                {ATTRIBUTE_META[k].help}
+                {t(ATTRIBUTE_META[k].help)}
               </span>
             </div>
           ))}
@@ -103,14 +131,14 @@ export function GuessTable({ guesses, revealId }: { guesses: Guess[]; revealId: 
           if (!item || !result) {
             return (
               <div role="row" key={id} className="guess-table__row guess-table__row--skip">
-                <Cell index={0} reveal={reveal} className="cell--item cell--skip" label="Skipped turn">
+                <Cell index={0} reveal={reveal} className="cell--item cell--skip" label={t({ en: 'Skipped turn', es: 'Turno saltado' })}>
                   <span className="skip-icon" aria-hidden="true">
                     <SkipForward size={20} />
                   </span>
-                  <span className="cell__item-name">Skipped</span>
+                  <span className="cell__item-name">{t({ en: 'Skipped', es: 'Saltado' })}</span>
                 </Cell>
                 {ATTRIBUTES.map((k, i) => (
-                  <Cell key={k} index={i + 1} reveal={reveal} className="cell--unknown" label={`${ATTRIBUTE_META[k].label}: skipped`}>
+                  <Cell key={k} index={i + 1} reveal={reveal} className="cell--unknown" label={`${t(ATTRIBUTE_META[k].label)}: ${t({ en: 'skipped', es: 'saltado' })}`}>
                     <span className="cell__value">–</span>
                   </Cell>
                 ))}
@@ -119,9 +147,9 @@ export function GuessTable({ guesses, revealId }: { guesses: Guess[]; revealId: 
           }
           return (
             <div role="row" key={id} className="guess-table__row">
-              <Cell index={0} reveal={reveal} className="cell--item" label={itemLabel(item)}>
+              <Cell index={0} reveal={reveal} className="cell--item" label={localItemLabel(item, lang)}>
                 <ItemIcon item={item} size={44} />
-                <span className="cell__item-name">{itemLabel(item)}</span>
+                <span className="cell__item-name">{localItemLabel(item, lang)}</span>
               </Cell>
               {ATTRIBUTES.map((k, i) => (
                 <AttributeCell key={k} item={item} k={k} cell={result[k]} index={i + 1} reveal={reveal} />

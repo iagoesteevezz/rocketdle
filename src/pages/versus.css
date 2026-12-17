@@ -1,0 +1,440 @@
+/* Versus friends (#/versus): your card + link, and the head-to-head HUD. Blue = you, orange = them. */
+
+.vs-mine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.vs-card,
+.vs-link,
+.vs-reply {
+  border-radius: var(--radius-lg);
+  background: rgba(14, 21, 38, 0.86);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+
+.vs-card {
+  overflow: hidden;
+}
+
+.vs-card__head {
+  padding: 16px 40px 16px 20px;
+  color: #fff;
+  background: linear-gradient(180deg, var(--blue-hi), var(--blue));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+  margin-right: 30%;
+}
+
+.vs-card__team {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.9;
+}
+
+.page__body .vs-card__head h2 {
+  display: flex;
+  flex-direction: column;
+  margin: 2px 0 0;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.vs-card__head small {
+  font-family: var(--font-text);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.86rem;
+  opacity: 0.88;
+}
+
+.vs-card__rows {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+}
+
+.vs-card__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.vs-card__row + .vs-card__row {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.vs-card__row svg {
+  color: var(--steel);
+  flex: none;
+}
+
+.vs-card__mode {
+  flex: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.vs-card__val {
+  color: var(--steel);
+  font-size: 0.88rem;
+}
+
+.vs-card__val b {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--chalk);
+  margin-right: 4px;
+}
+
+.vs-card__row.is-won .vs-card__val b {
+  color: var(--correct-edge);
+}
+
+.vs-card__row.is-lost .vs-card__val b {
+  color: var(--wrong-edge);
+}
+
+.vs-link {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+
+.page__body .vs-link h2,
+.page__body .vs-reply h2 {
+  margin: 0;
+  font-style: italic;
+}
+
+.vs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--steel);
+}
+
+.vs-field input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--pitch);
+  color: var(--chalk);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.vs-field input:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.vs-link__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vs-link__note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--steel);
+}
+
+/* Head to head */
+.vs-banner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: rgba(201, 140, 13, 0.14);
+  border: 1px solid rgba(255, 195, 56, 0.4);
+  color: var(--chalk);
+  font-size: 0.95rem;
+}
+
+.vs-banner svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--partial-edge);
+}
+
+.vs-board {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  width: min(640px, 100%);
+  margin: 0 auto 18px;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45));
+}
+
+.vs-board__team {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 76px;
+  padding: 0 26px;
+  color: #fff;
+  min-width: 0;
+}
+
+.vs-board__team--blue {
+  background: linear-gradient(180deg, var(--blue-hi), var(--blue));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--slant) 100%);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.vs-board__team--orange {
+  background: linear-gradient(180deg, var(--orange-hi), var(--orange));
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.vs-board__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.vs-board__num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 2.8rem;
+  line-height: 1;
+  animation: tick 420ms var(--ease-out-back);
+}
+
+.vs-board__clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 110px;
+  padding: 6px 18px;
+  background: #0b1222;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.vs-board__clock span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--steel);
+}
+
+.vs-board__clock strong {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.vs-rows {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vs-row {
+  display: grid;
+  grid-template-columns: 1fr minmax(150px, auto) 1fr;
+  align-items: stretch;
+  border-radius: var(--radius);
+  background: rgba(14, 21, 38, 0.86);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  animation: vs-in 460ms var(--ease-enter) both;
+}
+
+@keyframes vs-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.94);
+  }
+}
+
+.vs-row__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 8px 18px;
+  transition: background-color var(--t);
+}
+
+.vs-row__side--blue {
+  align-items: flex-start;
+  box-shadow: inset 4px 0 0 rgba(45, 140, 255, 0.35);
+}
+
+.vs-row__side--orange {
+  align-items: flex-end;
+  text-align: right;
+  box-shadow: inset -4px 0 0 rgba(255, 122, 26, 0.35);
+}
+
+.vs-row__side b {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.vs-row__side span {
+  font-size: 0.82rem;
+  color: var(--steel);
+}
+
+.vs-row.is-you .vs-row__side--blue {
+  background: linear-gradient(90deg, rgba(45, 140, 255, 0.32), transparent);
+  box-shadow: inset 4px 0 0 var(--blue);
+}
+
+.vs-row.is-you .vs-row__side--blue b {
+  color: var(--blue-hi);
+}
+
+.vs-row.is-them .vs-row__side--orange {
+  background: linear-gradient(270deg, rgba(255, 122, 26, 0.32), transparent);
+  box-shadow: inset -4px 0 0 var(--orange);
+}
+
+.vs-row.is-them .vs-row__side--orange b {
+  color: var(--orange-hi);
+}
+
+.vs-row__mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 10px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  background: var(--pitch-2);
+}
+
+.vs-row__mode svg {
+  color: var(--steel);
+}
+
+.vs-row__mode em {
+  font-style: normal;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--steel);
+}
+
+.vs-row.is-you .vs-row__mode em {
+  color: var(--blue-hi);
+}
+
+.vs-row.is-them .vs-row__mode em {
+  color: var(--orange-hi);
+}
+
+.vs-reply {
+  width: min(760px, 100%);
+  margin: 22px auto 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vs-reply p {
+  margin: 0;
+}
+
+@media (max-width: 820px) {
+  .vs-mine {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .vs-card__head {
+    margin-right: 15%;
+  }
+  .vs-board__team {
+    padding: 0 14px;
+    min-height: 64px;
+  }
+  .vs-board__num {
+    font-size: 2.2rem;
+  }
+  .vs-board__clock {
+    min-width: 64px;
+    padding: 6px 8px;
+  }
+  .vs-board__name {
+    font-size: 0.9rem;
+  }
+  .vs-row {
+    grid-template-columns: 1fr 96px 1fr;
+  }
+  .vs-row__side {
+    padding: 8px 10px;
+  }
+  .vs-row__side b {
+    font-size: 1.2rem;
+  }
+  .vs-row__mode {
+    font-size: 0.8rem;
+    padding: 6px 4px;
+  }
+  .vs-row__side .btn--sm {
+    padding: 0 10px;
+    font-size: 0.82rem;
+  }
+}
+
+:root.reduce-motion .vs-row,
+:root.reduce-motion .vs-board__num {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vs-row,
+  .vs-board__num {
+    animation: none;
+  }
+}
+
+/* .page__body a (pages.css) would tint link-buttons blue. */
+.page__body a.btn {
+  color: var(--chalk);
+}
+.page__body a.btn--primary {
+  color: #fff;
+}

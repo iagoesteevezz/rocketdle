@@ -1,4 +1,5 @@
 import { Check, SkipForward, X } from 'lucide-react';
+import { useT, type Text } from '../../lib/i18n';
 
 export interface Chip {
   id: number;
@@ -8,7 +9,12 @@ export interface Chip {
   note?: string;
 }
 
-const SR_LABEL: Record<Chip['status'], string> = { correct: 'correct', partial: 'close', wrong: 'wrong', skip: 'skipped' };
+const SR_LABEL: Record<Chip['status'], Text> = {
+  correct: { en: 'correct', es: 'correcto' },
+  partial: { en: 'close', es: 'cerca' },
+  wrong: { en: 'wrong', es: 'fallo' },
+  skip: { en: 'skipped', es: 'saltado' },
+};
 
 function ChipIcon({ status }: { status: Chip['status'] }) {
   if (status === 'correct') return <Check size={15} aria-hidden="true" />;
@@ -18,15 +24,16 @@ function ChipIcon({ status }: { status: Chip['status'] }) {
 
 /** Turns as a row of chips, newest first; the newest one pops in. */
 export function GuessChips({ chips, newestId }: { chips: Chip[]; newestId: number | null }) {
+  const t = useT();
   if (chips.length === 0) return null;
   return (
-    <ol className="chips" aria-label="Your guesses, newest first">
+    <ol className="chips" aria-label={t({ en: 'Your guesses, newest first', es: 'Tus intentos, del más reciente al más antiguo' })}>
       {[...chips].reverse().map((c) => (
         <li key={c.id} className={`chip chip--${c.status} ${c.id === newestId ? 'is-new' : ''}`}>
           <ChipIcon status={c.status} />
-          <span className="chip__name">{c.name}</span>
+          <span className="chip__name">{c.status === 'skip' ? t({ en: 'Skipped', es: 'Saltado' }) : c.name}</span>
           {c.note && <span className="chip__note">{c.note}</span>}
-          <span className="sr-only">{SR_LABEL[c.status]}</span>
+          <span className="sr-only">{t(SR_LABEL[c.status])}</span>
         </li>
       ))}
     </ol>

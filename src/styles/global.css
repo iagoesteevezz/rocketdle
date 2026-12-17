@@ -286,43 +286,7 @@ kbd {
   padding: 28px 16px 64px;
 }
 
-.footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  text-align: center;
-  font-size: 0.86rem;
-  color: var(--steel-dim);
-  padding: 26px 16px 34px;
-  border-top: 1px solid var(--line);
-}
-
-.footer p {
-  margin: 0;
-}
-
-.footer a {
-  color: var(--steel);
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  transition:
-    background-size var(--t) var(--ease),
-    color var(--t-fast);
-}
-
-.footer a:hover {
-  color: var(--chalk);
-  background-size: 100% 1px;
-}
-
-.footer__author {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-weight: 600;
-  color: var(--chalk) !important;
-}
+/* Site footer + site-wide controls: src/components/site-footer.css. Themes: src/styles/themes.css. */
 
 .card {
   background: var(--pitch);

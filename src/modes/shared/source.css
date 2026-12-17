@@ -1,0 +1,104 @@
+/* Archive days and private matches inside the game screen (SourceScoreboard, SourceBar). */
+
+.scoreboard--archive .scoreboard__clock,
+.scoreboard--match .scoreboard__clock {
+  min-width: 190px;
+}
+
+.scoreboard--match .scoreboard__clock {
+  background: linear-gradient(180deg, #0b1222, #140f12);
+}
+
+.source-clock {
+  font-size: 1.15rem !important;
+  white-space: nowrap;
+}
+
+.source-clock--code {
+  font-size: 1.5rem !important;
+  letter-spacing: 0.16em;
+  font-style: normal;
+  color: var(--orange-hi);
+}
+
+.source-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.source-bar__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px 0 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--blue-hi);
+  background: rgba(45, 140, 255, 0.12);
+  border: 1px solid rgba(45, 140, 255, 0.35);
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  padding-inline: 18px;
+}
+
+.source-bar__tag--orange {
+  color: var(--orange-hi);
+  background: rgba(255, 122, 26, 0.12);
+  border-color: rgba(255, 122, 26, 0.35);
+}
+
+.source-bar .btn.is-done {
+  border-color: var(--correct-edge);
+  color: var(--correct-edge);
+}
+
+/* "Challenge a friend" under a finished daily. */
+.win__challenge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.win__challenge a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--orange-hi);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.win__challenge a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.win__challenge svg {
+  transition: transform var(--t) var(--ease-out-back);
+}
+
+.win__challenge a:hover svg {
+  transform: rotate(-12deg) scale(1.12);
+}
+
+@media (max-width: 480px) {
+  .scoreboard--archive .scoreboard__clock,
+  .scoreboard--match .scoreboard__clock {
+    min-width: 0;
+    padding-inline: 10px;
+  }
+  .source-clock {
+    font-size: 0.98rem !important;
+  }
+  .source-clock--code {
+    font-size: 1.2rem !important;
+  }
+}

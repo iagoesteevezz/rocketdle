@@ -1,4 +1,6 @@
 import { ATTRIBUTES, type CellResult, type GuessResult } from './compare';
+import { translate } from '../../lib/i18n';
+import type { Lang } from '../../lib/storage';
 import { MAX_GUESSES } from '../shared/rules';
 
 function emoji(cell: CellResult): string {
@@ -18,13 +20,20 @@ export function buildShareText(opts: {
   /** Ran out of guesses without finding it. */
   lost?: boolean;
   url: string;
+  /** Overrides the first line (archive days, private matches). */
+  title?: string;
+  lang?: Lang;
 }): string {
-  const { puzzle, results, url, lost = false } = opts;
+  const { puzzle, results, url, lost = false, lang = 'en' } = opts;
+  const tr = (en: string, es: string) => translate({ en, es }, lang);
   const n = results.length;
-  const title = puzzle === null ? 'Rocketdle · Classic (Practice) 🚀' : `Rocketdle #${puzzle} · Classic 🚀`;
-  const rows = results.map((r) => (r ? ATTRIBUTES.map((k) => emoji(r[k])).join('') : '⏭️ skipped'));
-  const shown = rows.length > MAX_ROWS ? [...rows.slice(0, MAX_ROWS - 1), `… +${rows.length - MAX_ROWS} more`, rows.at(-1)!] : rows;
-  const line = lost ? `Missed it, ${n}/${MAX_GUESSES} ❌` : `Solved in ${n}/${MAX_GUESSES}${n === 1 ? ' 🎯' : ''}`;
+  const mode = tr('Classic', 'Clásico');
+  const title = opts.title ?? (puzzle === null ? `Rocketdle · ${mode} (${tr('Practice', 'Práctica')}) 🚀` : `Rocketdle #${puzzle} · ${mode} 🚀`);
+  const rows = results.map((r) => (r ? ATTRIBUTES.map((k) => emoji(r[k])).join('') : `⏭️ ${tr('skipped', 'saltado')}`));
+  const shown = rows.length > MAX_ROWS ? [...rows.slice(0, MAX_ROWS - 1), `… +${rows.length - MAX_ROWS} ${tr('more', 'más')}`, rows.at(-1)!] : rows;
+  const line = lost
+    ? tr(`Missed it, ${n}/${MAX_GUESSES} ❌`, `No lo saqué, ${n}/${MAX_GUESSES} ❌`)
+    : tr(`Solved in ${n}/${MAX_GUESSES}`, `Resuelto en ${n}/${MAX_GUESSES}`) + (n === 1 ? ' 🎯' : '');
   return [title, line, '', ...shown, '', url].join('\n');
 }
 

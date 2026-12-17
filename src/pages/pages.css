@@ -1,0 +1,50 @@
+/* Shared frame for content pages (PageShell). Page-specific styles live next to each page. */
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.page--wide {
+  max-width: 1100px;
+}
+.page__head {
+  margin-bottom: 28px;
+}
+.page__eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-hi);
+}
+.page__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+  color: var(--chalk);
+}
+.page__lead {
+  margin: 12px 0 0;
+  font-size: 1.08rem;
+  color: var(--steel);
+  max-width: 62ch;
+}
+.page__body {
+  color: var(--chalk);
+  line-height: 1.6;
+}
+.page__body h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin: 32px 0 10px;
+}
+.page__body a:not(.btn) {
+  color: var(--blue-hi);
+}
+.page-loading {
+  min-height: 40vh;
+}

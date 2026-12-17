@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CornerDownLeft, Search } from 'lucide-react';
+import { useT } from '../../lib/i18n';
 import { searchItems, type Searchable } from '../../lib/search';
 
 interface Props<T extends Searchable> {
@@ -7,8 +8,8 @@ interface Props<T extends Searchable> {
   exclude: ReadonlySet<number>;
   onSubmit: (item: T) => void;
   disabled?: boolean;
-  /** What is being guessed, for the placeholder and labels ("item", "car body"…). */
-  noun?: string;
+  /** What is being guessed, for the placeholder and labels: English noun, Spanish noun with its article ("un coche"). */
+  noun?: { en: string; es: string };
   renderIcon?: (item: T) => ReactNode;
   renderLabel?: (item: T) => ReactNode;
   renderMeta?: (item: T) => ReactNode;
@@ -20,11 +21,12 @@ export function GuessInput<T extends Searchable>({
   exclude,
   onSubmit,
   disabled,
-  noun = 'item',
+  noun = { en: 'item', es: 'un objeto' },
   renderIcon,
   renderLabel = (item) => item.name,
   renderMeta,
 }: Props<T>) {
+  const t = useT();
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -96,8 +98,12 @@ export function GuessInput<T extends Searchable>({
           aria-controls={listId}
           aria-activedescendant={showList ? activeId : undefined}
           aria-autocomplete="list"
-          aria-label={`Guess the ${noun}`}
-          placeholder={disabled ? 'Solved! Come back tomorrow' : `Type ${/^[aeiou]/i.test(noun) ? 'an' : 'a'} ${noun} name…`}
+          aria-label={t({ en: `Guess the ${noun.en}`, es: `Adivina ${noun.es.replace(/^una? /, (a) => (a === 'un ' ? 'el ' : 'la '))}` })}
+          placeholder={
+            disabled
+              ? t({ en: 'Solved! Come back tomorrow', es: '¡Resuelto! Vuelve mañana' })
+              : t({ en: `Type ${/^[aeiou]/i.test(noun.en) ? 'an' : 'a'} ${noun.en} name…`, es: `Escribe ${noun.es}…` })
+          }
           value={query}
           disabled={disabled}
           autoComplete="off"
@@ -117,7 +123,7 @@ export function GuessInput<T extends Searchable>({
           className="btn btn--primary guess-input__submit"
           onClick={() => choose(results[active])}
           disabled={disabled}
-          aria-label="Submit guess"
+          aria-label={t({ en: 'Submit guess', es: 'Enviar intento' })}
         >
           <CornerDownLeft size={18} />
         </button>
@@ -127,7 +133,7 @@ export function GuessInput<T extends Searchable>({
         <ul id={listId} role="listbox" className="guess-input__list">
           {results.length === 0 && (
             <li className="guess-input__empty" role="option" aria-selected="false" aria-disabled="true">
-              Nothing matches “{query}”
+              {t({ en: `Nothing matches “${query}”`, es: `Nada coincide con «${query}»` })}
             </li>
           )}
           {results.map((item, i) => (

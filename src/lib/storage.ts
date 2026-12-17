@@ -75,10 +75,38 @@ export function recordWin(stats: Stats, day: number, guesses: number): Stats {
 
 // ── Settings ─────────────────────────────────────────────────────────────────
 
+export type ThemeId = 'arena' | 'champion' | 'neon';
+export type Lang = 'en' | 'es';
+
 export interface Settings {
   colorblind: boolean;
   reduceMotion: boolean;
+  /** Visual theme, applied as <html data-theme>. */
+  theme: ThemeId;
+  /** UI language. */
+  lang: Lang;
+  /** Daily "new puzzle" reminder (browser notifications). */
+  notify: boolean;
+  /** Streamer mode: hide spoilers (answers, yesterday's answers) behind a click. */
+  streamer: boolean;
 }
 
-export const loadSettings = () => readJSON<Settings>('settings', { colorblind: false, reduceMotion: false });
+const browserLang = (): Lang => {
+  try {
+    return navigator.language?.toLowerCase().startsWith('es') ? 'es' : 'en';
+  } catch {
+    return 'en';
+  }
+};
+
+export const DEFAULT_SETTINGS: Settings = {
+  colorblind: false,
+  reduceMotion: false,
+  theme: 'arena',
+  lang: browserLang(),
+  notify: false,
+  streamer: false,
+};
+
+export const loadSettings = () => readJSON<Settings>('settings', DEFAULT_SETTINGS);
 export const saveSettings = (s: Settings) => writeJSON('settings', s);

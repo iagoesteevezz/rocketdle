@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CLASSIC_ITEMS, ITEMS, ITEMS_BY_ID, LEGACY_IDS, LEGACY_LAST_DAY, type RLItem } from '../../data/items';
+import { finishMatch, pickForMatch, touchMatch } from '../../lib/match';
+import { saveResult } from '../../lib/results';
 import { pickForDay, puzzleNumber, utcDayNumber } from '../../lib/seed';
 import { loadStats, readJSON, recordLoss, recordWin, saveStats, writeJSON, type Stats } from '../../lib/storage';
 import { isSkip, MAX_GUESSES, nextSkipId } from '../shared/rules';
+import { sourceKey, type PlaySource } from '../shared/source';
 import { compareItems, type GuessResult } from './compare';
 
 export const MODE_ID = 'classic';
@@ -17,6 +20,9 @@ export const ANSWER_POOL: readonly RLItem[] = CLASSIC_ITEMS.filter((i) => i.answ
 const LEGACY_POOL: readonly RLItem[] = ITEMS.filter((i) => LEGACY_IDS.has(i.id));
 
 export const dailyAnswer = (day: number) => pickForDay(day <= LEGACY_LAST_DAY ? LEGACY_POOL : ANSWER_POOL, day, SALT);
+
+/** A private match's secret: from the practice pool, fixed by the code. */
+export const matchAnswer = (code: string) => pickForMatch(ANSWER_POOL, MODE_ID, code);
 
 /**
  * What the search offers. Launch days answered with items that may lack a date, so they keep the
@@ -48,33 +54,46 @@ function randomPracticeItem(exclude: number[]): RLItem {
   return pool[Math.floor(Math.random() * pool.length)]!;
 }
 
-export function useClassicGame(variant: Variant) {
-  const [day, setDay] = useState(() => utcDayNumber());
+/**
+ * Classic game state. With a `source` it plays an archive day (that day's exact answer and search
+ * pool) or a private match, saved under its own key and never touching stats or streaks.
+ */
+export function useClassicGame(variant: Variant, source?: PlaySource) {
+  const [today, setToday] = useState(() => utcDayNumber());
 
   // Roll over automatically if the tab stays open past UTC midnight.
   useEffect(() => {
     const id = window.setInterval(() => {
       const now = utcDayNumber();
-      if (now !== day) setDay(now);
+      if (now !== today) setToday(now);
     }, 30_000);
     return () => window.clearInterval(id);
-  }, [day]);
+  }, [today]);
+
+  const day = source?.kind === 'archive' ? source.day : today;
+  const matchCode = source?.kind === 'match' ? source.code : null;
+  const progressKey = source ? sourceKey(MODE_ID, source) : null;
 
   const daily = useMemo(() => dailyAnswer(day), [day]);
+  const matchSecret = useMemo(() => (matchCode ? matchAnswer(matchCode) : null), [matchCode]);
   const [practiceSecret, setPracticeSecret] = useState<RLItem>(() => randomPracticeItem([daily.id]));
-  const secret = variant === 'daily' ? daily : practiceSecret;
+  const secret = matchSecret ?? (source || variant === 'daily' ? daily : practiceSecret);
 
-  const [guessIds, setGuessIds] = useState<number[]>(() => loadGuesses(variant, day));
+  const [guessIds, setGuessIds] = useState<number[]>(() => loadGuesses(variant, day, progressKey));
   const [stats, setStats] = useState<Stats>(() => loadStats(variant === 'daily' ? MODE_ID : `${MODE_ID}-practice`));
   /** id of the guess that should play its reveal animation (only freshly-submitted ones). */
   const [revealId, setRevealId] = useState<number | null>(null);
 
   // Reload when switching variant or when the day rolls over.
   useEffect(() => {
-    setGuessIds(loadGuesses(variant, day));
+    setGuessIds(loadGuesses(variant, day, progressKey));
     setStats(loadStats(variant === 'daily' ? MODE_ID : `${MODE_ID}-practice`));
     setRevealId(null);
-  }, [variant, day]);
+  }, [variant, day, progressKey]);
+
+  useEffect(() => {
+    if (matchCode) touchMatch(MODE_ID, matchCode);
+  }, [matchCode]);
 
   const guesses: Guess[] = useMemo(
     () =>
@@ -97,11 +116,20 @@ export function useClassicGame(variant: Variant) {
       const next = [...guessIds, id];
       setGuessIds(next);
       setRevealId(id);
+      const solved = id === secret.id;
+      const ended = solved || next.length >= MAX_GUESSES;
+
+      if (progressKey) {
+        writeJSON(progressKey, { guesses: next });
+        if (ended && source?.kind === 'archive') saveResult(MODE_ID, day, { won: solved, value: next.length, via: 'archive' });
+        if (ended && source?.kind === 'match') finishMatch(MODE_ID, source.code, { won: solved, value: next.length });
+        return;
+      }
 
       const statsKey = variant === 'daily' ? MODE_ID : `${MODE_ID}-practice`;
       let s = stats;
       if (guessIds.length === 0) s = { ...s, played: s.played + 1 };
-      if (id === secret.id) {
+      if (solved) {
         // Practice has no calendar, so each win just extends the streak.
         s = variant === 'daily' ? recordWin(s, day, next.length) : recordWin(s, (s.lastWonDay ?? 0) + 1, next.length);
       } else if (next.length >= MAX_GUESSES) {
@@ -111,9 +139,12 @@ export function useClassicGame(variant: Variant) {
         setStats(s);
         saveStats(statsKey, s);
       }
-      if (variant === 'daily') writeJSON(`${MODE_ID}:daily`, { day, guesses: next } satisfies DailySave);
+      if (variant === 'daily') {
+        writeJSON(`${MODE_ID}:daily`, { day, guesses: next } satisfies DailySave);
+        if (ended) saveResult(MODE_ID, day, { won: solved, value: next.length, via: 'daily' });
+      }
     },
-    [guessIds, variant, stats, secret.id, day],
+    [guessIds, variant, stats, secret.id, day, progressKey, source],
   );
 
   const submit = useCallback(
@@ -156,7 +187,8 @@ export function useClassicGame(variant: Variant) {
   };
 }
 
-function loadGuesses(variant: Variant, day: number): number[] {
+function loadGuesses(variant: Variant, day: number, progressKey: string | null): number[] {
+  if (progressKey) return readJSON<{ guesses: number[] }>(progressKey, { guesses: [] }).guesses;
   if (variant === 'practice') return [];
   const save = readJSON<DailySave>(`${MODE_ID}:daily`, { day, guesses: [] });
   return save.day === day ? save.guesses : [];
