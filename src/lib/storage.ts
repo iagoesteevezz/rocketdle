@@ -1,0 +1,78 @@
+/** Versioned, crash-proof localStorage access. Storage can be missing (private mode, blocked cookies). */
+
+const PREFIX = 'rocketdle:v1:';
+
+export function readJSON<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(PREFIX + key);
+    return raw ? ({ ...fallback, ...JSON.parse(raw) } as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function writeJSON(key: string, value: unknown): void {
+  try {
+    localStorage.setItem(PREFIX + key, JSON.stringify(value));
+  } catch {
+    /* quota or disabled storage: the game still works, it just won't persist */
+  }
+}
+
+// ── Per-mode stats ───────────────────────────────────────────────────────────
+
+export interface Stats {
+  played: number;
+  wins: number;
+  currentStreak: number;
+  maxStreak: number;
+  /** day number of the last win, used to compute streak continuity */
+  lastWonDay: number | null;
+  /** guesses-needed → count */
+  distribution: Record<string, number>;
+  totalGuesses: number;
+}
+
+export const EMPTY_STATS: Stats = {
+  played: 0,
+  wins: 0,
+  currentStreak: 0,
+  maxStreak: 0,
+  lastWonDay: null,
+  distribution: {},
+  totalGuesses: 0,
+};
+
+export const loadStats = (modeId: string) => readJSON<Stats>(`stats:${modeId}`, EMPTY_STATS);
+export const saveStats = (modeId: string, s: Stats) => writeJSON(`stats:${modeId}`, s);
+
+/** A streak survives as long as you won yesterday or today. */
+export function liveStreak(stats: Stats, today: number): number {
+  if (stats.lastWonDay === null) return 0;
+  return today - stats.lastWonDay <= 1 ? stats.currentStreak : 0;
+}
+
+export function recordWin(stats: Stats, day: number, guesses: number): Stats {
+  if (stats.lastWonDay === day) return stats; // idempotent
+  const streak = stats.lastWonDay === day - 1 ? stats.currentStreak + 1 : 1;
+  const bucket = String(guesses);
+  return {
+    ...stats,
+    wins: stats.wins + 1,
+    currentStreak: streak,
+    maxStreak: Math.max(stats.maxStreak, streak),
+    lastWonDay: day,
+    totalGuesses: stats.totalGuesses + guesses,
+    distribution: { ...stats.distribution, [bucket]: (stats.distribution[bucket] ?? 0) + 1 },
+  };
+}
+
+// ── Settings ─────────────────────────────────────────────────────────────────
+
+export interface Settings {
+  colorblind: boolean;
+  reduceMotion: boolean;
+}
+
+export const loadSettings = () => readJSON<Settings>('settings', { colorblind: false, reduceMotion: false });
+export const saveSettings = (s: Settings) => writeJSON('settings', s);

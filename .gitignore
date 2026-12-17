@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.vite
+scripts/out
+.taste-skill
+.playwright-cli
+.claude

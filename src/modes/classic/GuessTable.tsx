@@ -1,0 +1,107 @@
+import type { CSSProperties, ReactNode } from 'react';
+import { ArrowDown, ArrowUp } from 'lucide-react';
+import { itemLabel, type RLItem } from '../../data/items';
+import { ItemIcon } from '../../components/ItemIcon';
+import { REVEAL_STAGGER_MS } from '../../lib/motion';
+import { ATTRIBUTES, ATTRIBUTE_META, type AttributeKey, type CellResult } from './compare';
+import type { Guess } from './useClassicGame';
+
+const STATUS_LABEL = { correct: 'correct', partial: 'close', wrong: 'wrong' } as const;
+
+function valueOf(item: RLItem, key: AttributeKey): string {
+  switch (key) {
+    case 'paintable':
+    case 'tradable':
+      return item[key] ? 'Yes' : 'No';
+    case 'year':
+      return String(item.year);
+    default:
+      return item[key];
+  }
+}
+
+function Cell({
+  index,
+  reveal,
+  className = '',
+  children,
+  label,
+}: {
+  index: number;
+  reveal: boolean;
+  className?: string;
+  children: ReactNode;
+  label?: string;
+}) {
+  return (
+    <div
+      role="cell"
+      aria-label={label}
+      className={`cell ${reveal ? 'cell--reveal' : ''} ${className}`}
+      style={{ '--delay': `${index * REVEAL_STAGGER_MS}ms` } as CSSProperties}
+    >
+      {children}
+    </div>
+  );
+}
+
+function AttributeCell({ item, k, cell, index, reveal }: { item: RLItem; k: AttributeKey; cell: CellResult; index: number; reveal: boolean }) {
+  const value = valueOf(item, k);
+  const dir = cell.direction;
+  const label = `${ATTRIBUTE_META[k].label}: ${value}, ${STATUS_LABEL[cell.status]}${dir ? `, secret is ${dir === 'up' ? 'higher' : 'lower'}` : ''}`;
+  const title = k === 'source' && item.series ? `${value} — ${item.series}` : undefined;
+  return (
+    <Cell index={index} reveal={reveal} className={`cell--${cell.status}`} label={label}>
+      <span className={`cell__value ${k === 'year' ? 'cell__value--mono' : ''}`} title={title}>
+        {value}
+      </span>
+      {dir && (
+        <span className="cell__arrow" aria-hidden="true" style={{ '--nudge': dir === 'up' ? '-4px' : '4px' } as CSSProperties}>
+          {dir === 'up' ? <ArrowUp size={15} strokeWidth={2.5} /> : <ArrowDown size={15} strokeWidth={2.5} />}
+        </span>
+      )}
+    </Cell>
+  );
+}
+
+export function GuessTable({ guesses, revealId }: { guesses: Guess[]; revealId: number | null }) {
+  if (guesses.length === 0) return null;
+  const newestFirst = [...guesses].reverse();
+
+  return (
+    <div className="table-scroll">
+      <div className="guess-table" role="table" aria-label="Your guesses, newest first">
+        <div className="guess-table__head" role="row">
+          <div role="columnheader" className="th">
+            Item
+          </div>
+          {ATTRIBUTES.map((k) => (
+            <div role="columnheader" key={k} className="th">
+              <button className="th__btn" aria-describedby={`tip-${k}`}>
+                {ATTRIBUTE_META[k].label}
+              </button>
+              <span role="tooltip" id={`tip-${k}`} className="tooltip">
+                {ATTRIBUTE_META[k].help}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {newestFirst.map(({ item, result }) => {
+          const reveal = item.id === revealId;
+          return (
+            <div role="row" key={item.id} className="guess-table__row">
+              <Cell index={0} reveal={reveal} className="cell--item" label={itemLabel(item)}>
+                <ItemIcon item={item} size={44} />
+                <span className="cell__item-name">{itemLabel(item)}</span>
+              </Cell>
+              {ATTRIBUTES.map((k, i) => (
+                <AttributeCell key={k} item={item} k={k} cell={result[k]} index={i + 1} reveal={reveal} />
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
