@@ -13,7 +13,6 @@
   border-radius: var(--radius-lg);
   background: rgba(14, 21, 38, 0.86);
   border: 1px solid var(--line);
-  backdrop-filter: blur(6px);
 }
 
 .vs-card {
@@ -269,7 +268,6 @@
   background: rgba(14, 21, 38, 0.86);
   border: 1px solid var(--line);
   overflow: hidden;
-  animation: vs-in 460ms var(--ease-enter) both;
 }
 
 @keyframes vs-in {

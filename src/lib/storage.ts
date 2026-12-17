@@ -1,6 +1,7 @@
 /** Versioned, crash-proof localStorage access. Storage can be missing (private mode, blocked cookies). */
 
-const PREFIX = 'rocketdle:v1:';
+export const STORAGE_PREFIX = 'rocketdle:v1:';
+const PREFIX = STORAGE_PREFIX;
 
 export function readJSON<T>(key: string, fallback: T): T {
   try {
@@ -87,8 +88,6 @@ export interface Settings {
   lang: Lang;
   /** Daily "new puzzle" reminder (browser notifications). */
   notify: boolean;
-  /** Streamer mode: hide spoilers (answers, yesterday's answers) behind a click. */
-  streamer: boolean;
 }
 
 const browserLang = (): Lang => {
@@ -105,8 +104,16 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'arena',
   lang: browserLang(),
   notify: false,
-  streamer: false,
 };
 
 export const loadSettings = () => readJSON<Settings>('settings', DEFAULT_SETTINGS);
 export const saveSettings = (s: Settings) => writeJSON('settings', s);
+
+/** Every Rocketdle key in this browser with its raw value (for the privacy page). */
+export function storedKeys(): string[] {
+  try {
+    return Object.keys(localStorage).filter((k) => k.startsWith(STORAGE_PREFIX));
+  } catch {
+    return [];
+  }
+}

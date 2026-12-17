@@ -171,8 +171,6 @@
   border-radius: var(--radius-lg);
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--pitch) 86%, transparent);
-  backdrop-filter: blur(10px);
-  animation: filters-in 260ms var(--ease-enter);
 }
 @keyframes filters-in {
   from {
@@ -383,7 +381,6 @@
     'stage info'
     'foot foot';
   gap: 18px 24px;
-  animation: detail-in 320ms var(--ease-enter);
 }
 @keyframes detail-in {
   from {
@@ -436,7 +433,6 @@
 .codex-detail__tier i.is-on {
   background: var(--rc);
   box-shadow: 0 0 8px color-mix(in srgb, var(--rc) 70%, transparent);
-  animation: tier-on 300ms var(--ease) both;
   animation-delay: calc(var(--n) * 60ms + 120ms);
 }
 @keyframes tier-on {

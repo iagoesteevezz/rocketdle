@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Flame, Lock, Play, Shuffle } from 'lucide-react';
+import { Check, Flame, Lock, Play, Shuffle, Users } from 'lucide-react';
 import { MODES, type ModeDef } from '../modes/registry';
 import { MAX_GUESSES } from '../modes/shared/rules';
 import { readJSON, loadStats, liveStreak } from '../lib/storage';
@@ -8,6 +8,9 @@ import { useLang, useT, type Text } from '../lib/i18n';
 import { AuthorCard } from './AuthorCard';
 import { Countdown } from './Countdown';
 import { DemoCard } from './DemoCard';
+import { backfillTodayResults } from '../modes/backfill';
+import { solvedTotal } from '../lib/solved';
+import './home.css';
 
 /** The load sequence plays once per visit, not every time you come back to the home screen. */
 let heroPlayed = false;
@@ -26,23 +29,24 @@ function dailyState(mode: ModeDef, today: number) {
   return { status, progress, streak: liveStreak(stats, today) };
 }
 
-function statusText(mode: ModeDef, status: DailyStatus, progress: number): Text {
-  const score = mode.resultLabel === 'score';
-  if (status === 'solved') return score ? { en: 'Played today', es: 'Jugado hoy' } : { en: 'Solved today', es: 'Resuelto hoy' };
-  if (status === 'lost') return { en: 'Out of guesses today', es: 'Sin intentos por hoy' };
-  if (status === 'playing') {
-    return score
-      ? { en: `Round ${progress + 1} of 10`, es: `Ronda ${progress + 1} de 10` }
-      : { en: `${progress} guesses so far`, es: `${progress} ${progress === 1 ? 'intento' : 'intentos'} por ahora` };
-  }
-  return { en: 'Today’s puzzle is waiting', es: 'El reto de hoy te espera' };
-}
+const STATUS: Record<DailyStatus, Text> = {
+  solved: { en: 'Solved', es: 'Resuelto' },
+  lost: { en: 'Missed', es: 'Fallado' },
+  playing: { en: 'In progress', es: 'A medias' },
+  new: { en: 'To play', es: 'Por jugar' },
+};
 
-const PLAY_LABEL: Record<DailyStatus, Text> = {
-  solved: { en: 'See result', es: 'Ver resultado' },
-  lost: { en: 'See answer', es: 'Ver respuesta' },
-  playing: { en: 'Continue', es: 'Continuar' },
-  new: { en: 'Play daily', es: 'Jugar el diario' },
+const art = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
+/** Decorative picture of each mode: fixed real item renders, never tied to today's answers. */
+const ART: Record<string, { src: string; className?: string }[]> = {
+  classic: [{ src: art('modes/silhouette/4284.webp') }],
+  silhouette: [{ src: art('modes/silhouette/403-m.webp'), className: 'tile__art--shadow' }],
+  explosion: [{ src: art('modes/explosion/2044.webp'), className: 'tile__art--full' }],
+  rarer: [
+    { src: art('modes/silhouette/23.webp'), className: 'tile__art--a' },
+    { src: art('items/32.webp'), className: 'tile__art--b' },
+  ],
 };
 
 export function Home({ navigate }: { navigate: (path: string) => void }) {
@@ -56,6 +60,10 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
   const today = utcDayNumber();
   const live = MODES.filter((m) => m.status === 'live');
   const soon = MODES.filter((m) => m.status === 'soon');
+  const [total] = useState(() => {
+    backfillTodayResults();
+    return solvedTotal();
+  });
   const classic = dailyState(MODES[0]!, today);
   const solvedCount = live.filter((m) => dailyState(m, today).status === 'solved').length;
 
@@ -116,61 +124,58 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
         <DemoCard />
       </div>
 
+      <p className="solved">
+        <Users size={20} aria-hidden="true" />
+        <span>
+          <b>{total.toLocaleString(lang === 'es' ? 'es-ES' : 'en-GB')}</b>{' '}
+          {t({ en: 'puzzles solved on the site', es: 'retos resueltos en total en el sitio' })}
+        </span>
+      </p>
+
       <h2 className="section-title">{t({ en: 'Game modes', es: 'Modos de juego' })}</h2>
-      <ul className="modes modes--live">
+      <ul className="tiles">
         {live.map((m) => {
-          const Icon = m.icon;
-          const { status, progress, streak } = dailyState(m, today);
+          const { status, streak } = dailyState(m, today);
           return (
-            <li key={m.id} className={`mode-card mode-card--live mode-card--${m.accent} ${status === 'solved' ? 'is-solved' : ''}`}>
-              <div className="mode-card__head">
-                <span className="mode-card__icon" aria-hidden="true">
-                  <Icon size={26} />
+            <li key={m.id}>
+              <a href={`#/${m.id}`} className={`tile tile--${m.accent}`}>
+                {ART[m.id]?.map((img) => (
+                  <img key={img.src} src={img.src} alt="" className={`tile__art ${img.className ?? ''}`} />
+                ))}
+                <span className="tile__shade" aria-hidden="true" />
+                <span className={`tile__badge ${status === 'solved' ? 'is-solved' : ''}`}>
+                  {status === 'solved' && <Check size={13} aria-hidden="true" />}
+                  {t(STATUS[status])}
                 </span>
                 {streak > 0 && (
-                  <span className="streak-pill" title={t({ en: 'Current streak', es: 'Racha actual' })}>
+                  <span className="tile__streak" title={t({ en: 'Current streak', es: 'Racha actual' })}>
                     <Flame size={13} /> {streak}
                   </span>
                 )}
-              </div>
-              <div className="mode-card__body">
-                <h3>{t(m.name)}</h3>
-                <p>{t(m.blurb)}</p>
-                <p className="mode-card__status">
-                  {status === 'solved' && <Check size={15} />}
-                  {t(statusText(m, status, progress))}
-                </p>
-              </div>
-              <div className="mode-card__actions">
-                <button className="btn btn--primary" onClick={() => navigate(`/${m.id}`)}>
-                  {t(PLAY_LABEL[status])}
-                </button>
-                <button className="btn btn--ghost" onClick={() => navigate(`/${m.id}/practice`)} aria-label={t({ en: `${m.title} practice`, es: `Práctica de ${t(m.name)}` })}>
-                  <Shuffle size={16} /> {t({ en: 'Practice', es: 'Práctica' })}
-                </button>
-              </div>
+                <span className="tile__label">
+                  <span className="tile__name">{t(m.name)}</span>
+                </span>
+              </a>
             </li>
           );
         })}
       </ul>
 
-      <ul className="modes">
+      <h2 className="section-title">{t({ en: 'Coming soon', es: 'Próximos juegos' })}</h2>
+      <ul className="tiles tiles--soon">
         {soon.map((m) => {
           const Icon = m.icon;
           return (
-            <li key={m.id} className={`mode-card is-locked mode-card--${m.accent}`}>
-              <div className="mode-card__head">
-                <span className="mode-card__icon" aria-hidden="true">
-                  <Icon size={22} />
+            <li key={m.id}>
+              <div className={`tile tile--${m.accent}`}>
+                <Icon size={84} className="tile__icon" aria-hidden="true" />
+                <span className="tile__badge">
+                  <Lock size={12} aria-hidden="true" /> {t({ en: 'Coming soon', es: 'Próximamente' })}
                 </span>
-                <span className="badge">
-                  <Lock size={12} /> {t({ en: 'Coming soon', es: 'Próximamente' })}
+                <span className="tile__label">
+                  <span className="tile__name">{t(m.name)}</span>
+                  <span className="tile__note">{t(m.blurb)}</span>
                 </span>
-              </div>
-              <div className="mode-card__body">
-                <h3>{t(m.name)}</h3>
-                <p>{t(m.blurb)}</p>
-                {m.blockedBy && <p className="mode-card__note">{t(m.blockedBy)}</p>}
               </div>
             </li>
           );

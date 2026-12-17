@@ -35,7 +35,6 @@
 .sk-gauge__fill {
   stroke: var(--orange);
   filter: drop-shadow(0 0 8px var(--orange-glow));
-  animation: gauge-fill 1100ms var(--ease-enter) both;
   transition: stroke-dasharray 600ms var(--ease);
 }
 @keyframes gauge-fill {
@@ -75,7 +74,6 @@
 .sk-gauge.is-lit .sk-gauge__flame {
   color: var(--orange-hi);
   filter: drop-shadow(0 0 6px var(--orange-glow));
-  animation: flicker 1.6s ease-in-out infinite alternate;
 }
 @keyframes flicker {
   50% {
@@ -116,7 +114,6 @@
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--pitch) 86%, transparent);
-  backdrop-filter: blur(10px);
 }
 .sk-fact svg {
   grid-area: icon;
@@ -298,7 +295,6 @@
   border-radius: 3px;
   transform: skewX(-8deg);
   background: rgba(234, 240, 251, 0.06);
-  animation: cell-in 420ms var(--ease-enter) both;
   animation-delay: calc(var(--i, 0) * 18ms);
 }
 @keyframes cell-in {

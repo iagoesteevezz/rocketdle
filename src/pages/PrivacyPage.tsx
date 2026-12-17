@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { Bell, Database, Globe, HardDrive, ShieldCheck, Trash2 } from 'lucide-react';
 import { useT, type Text } from '../lib/i18n';
 import { useSettings } from '../lib/settings';
-import { collectProgress, STORAGE_PREFIX } from '../lib/transfer';
-import { ExtLink, FactRow, HelpCard, PageLink } from './HelpKit';
+import { storedKeys, STORAGE_PREFIX } from '../lib/storage';
+import { ExtLink, FactRow, HelpCard } from './HelpKit';
 import { PageShell } from './PageShell';
 import type { PageProps } from './registry';
 
 /** Every kind of key Rocketdle writes (names without the `rocketdle:v1:` prefix). Keep in sync when adding storage. */
 const KEYS: { pattern: RegExp; label: string; what: Text }[] = [
-  { pattern: /^settings$/, label: 'settings', what: { en: 'Your settings: language, theme, colourblind, reduce motion, reminders, streamer mode.', es: 'Tus ajustes: idioma, tema, daltónico, reducir movimiento, recordatorios, modo streamer.' } },
+  { pattern: /^settings$/, label: 'settings', what: { en: 'Your settings: language, theme, colourblind, reduce motion, reminders.', es: 'Tus ajustes: idioma, tema, daltónico, reducir movimiento, recordatorios' } },
   { pattern: /^stats:[a-z]+$/, label: 'stats:<mode>', what: { en: 'Daily stats for a mode: played, solved, streaks, guess distribution.', es: 'Estadísticas diarias de un modo: jugados, resueltos, rachas, distribución de intentos.' } },
   { pattern: /^stats:[a-z]+-practice$/, label: 'stats:<mode>-practice', what: { en: 'The same, for practice rounds.', es: 'Lo mismo, para las rondas de práctica.' } },
   { pattern: /^[a-z]+:daily$/, label: '<mode>:daily', what: { en: 'Today’s turns, so you can close the tab and come back.', es: 'Los turnos de hoy, para que puedas cerrar la pestaña y volver.' } },
@@ -27,7 +27,7 @@ const describe = (fullKey: string) => KEYS.find((k) => k.pattern.test(fullKey.sl
 export default function PrivacyPage(_props: PageProps) {
   const t = useT();
   const { openDialog } = useSettings();
-  const [onDevice, setOnDevice] = useState(() => Object.keys(collectProgress()).sort((a, b) => a.localeCompare(b)));
+  const [onDevice, setOnDevice] = useState(() => storedKeys().sort((a, b) => a.localeCompare(b)));
   const [confirm, setConfirm] = useState(false);
 
   const counts = new Map<string, number>();
@@ -38,7 +38,7 @@ export default function PrivacyPage(_props: PageProps) {
 
   const wipe = () => {
     try {
-      for (const k of Object.keys(collectProgress())) localStorage.removeItem(k);
+      for (const k of storedKeys()) localStorage.removeItem(k);
     } catch {
       /* storage blocked: nothing stored anyway */
     }
@@ -80,11 +80,7 @@ export default function PrivacyPage(_props: PageProps) {
               es: 'Tu progreso se guarda en el almacenamiento local de tu navegador, con claves que empiezan por ',
             })}
             <code>{STORAGE_PREFIX}</code>
-            {t({
-              en: '. It never leaves your device unless you copy it yourself from ',
-              es: '. Nunca sale de tu dispositivo salvo que tú lo copies desde ',
-            })}
-            <PageLink to="/save">{t({ en: 'Save & transfer', es: 'Guardar y transferir' })}</PageLink>.
+            {t({ en: '. It never leaves your device.', es: '. Nunca sale de tu dispositivo.' })}
           </p>
           <ul className="hp-rows">
             {KEYS.map((k) => (
@@ -134,10 +130,6 @@ export default function PrivacyPage(_props: PageProps) {
                 en: 'Everything: use the button below, or clear this site’s data in your browser settings.',
                 es: 'Todo: usa el botón de abajo o borra los datos de este sitio en los ajustes del navegador.',
               })}
-            </li>
-            <li>
-              {t({ en: 'Want a backup first? Download it from ', es: '¿Quieres una copia antes? Descárgala en ' })}
-              <PageLink to="/save">{t({ en: 'Save & transfer', es: 'Guardar y transferir' })}</PageLink>.
             </li>
           </ul>
           {confirm ? (

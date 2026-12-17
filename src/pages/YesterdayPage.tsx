@@ -8,7 +8,6 @@ import { loadResults, type DayResult } from '../lib/results';
 import { puzzleNumber, utcDayNumber } from '../lib/seed';
 import { modeById } from '../modes/registry';
 import { formatDay, MODE_NAME, TYPE_NAME } from './explore/labels';
-import { Spoiler } from './explore/Spoiler';
 import { PageShell } from './PageShell';
 import type { PageProps } from './registry';
 import './explore/yesterday.css';
@@ -175,7 +174,7 @@ function AnswerCard({ mode, day, index }: { mode: AnswerMode; day: number; index
         <h2>{t(MODE_NAME[mode]!)}</h2>
         <ResultBadge result={result} mode={mode} />
       </header>
-      <Spoiler resetKey={`${mode}-${day}`}>{body}</Spoiler>
+      {body}
       <footer className="yday-card__foot">
         <a href={`#/archive/${mode}/${day}`}>
           <History size={15} aria-hidden="true" />

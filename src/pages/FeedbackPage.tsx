@@ -62,7 +62,7 @@ function diagnostics(settings: Settings, mode: string): string {
     `- Puzzle: #${puzzleNumber(day)} (UTC day ${day})`,
     `- Browser: ${navigator.userAgent}`,
     `- Screen: ${window.screen.width}×${window.screen.height}, window ${window.innerWidth}×${window.innerHeight}, DPR ${window.devicePixelRatio}`,
-    `- Settings: lang=${s.lang}, theme=${s.theme}, colorblind=${s.colorblind}, reduceMotion=${s.reduceMotion}, streamer=${s.streamer}, notify=${s.notify}`,
+    `- Settings: lang=${s.lang}, theme=${s.theme}, colorblind=${s.colorblind}, reduceMotion=${s.reduceMotion}, notify=${s.notify}`,
   ].join('\n');
 }
 

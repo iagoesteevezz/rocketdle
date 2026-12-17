@@ -1,4 +1,4 @@
-import { startTransition, Suspense, useCallback, useEffect, useMemo, useState, ViewTransition } from 'react';
+import { startTransition, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ChartColumn, CircleQuestionMark, Settings as SettingsIcon } from 'lucide-react';
 import { LogoMark } from './components/LogoMark';
 import { AUTHOR } from './config';
@@ -72,7 +72,6 @@ export default function App() {
     const root = document.documentElement;
     root.classList.toggle('colorblind', settings.colorblind);
     root.classList.toggle('reduce-motion', settings.reduceMotion);
-    root.classList.toggle('streamer', settings.streamer);
     root.dataset.theme = settings.theme;
     root.lang = settings.lang;
     saveSettings(settings);
@@ -152,9 +151,7 @@ export default function App() {
           </nav>
         </header>
 
-        <ViewTransition key={path} enter="page-in" exit="page-out" default="none">
-          <main className="main">{page}</main>
-        </ViewTransition>
+        <main className="main">{page}</main>
 
         <SiteFooter />
 

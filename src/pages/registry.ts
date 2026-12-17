@@ -26,14 +26,12 @@ export const PAGES: PageDef[] = [
   { slug: 'codex', title: 'Codex', column: 'explore', component: lazy(() => import('./CodexPage')) },
   { slug: 'yesterday', title: "Yesterday's answers", column: 'explore', component: lazy(() => import('./YesterdayPage')) },
   { slug: 'versus', title: 'Versus friends', column: 'explore', component: lazy(() => import('./VersusPage')) },
-  { slug: 'streamers', title: 'For streamers', column: 'explore', component: lazy(() => import('./StreamersPage')) },
   { slug: 'my-stats', title: 'My statistics', column: 'explore', component: lazy(() => import('./MyStatsPage')) },
   { slug: 'streak', title: 'My streak', column: 'explore', component: lazy(() => import('./StreakPage')) },
 
   { slug: 'how-to-play', title: 'How to play', column: 'help', component: lazy(() => import('./HowToPlayPage')) },
   { slug: 'faq', title: 'FAQ', column: 'help', component: lazy(() => import('./FaqPage')) },
   { slug: 'feedback', title: 'Feedback & bugs', column: 'help', component: lazy(() => import('./FeedbackPage')) },
-  { slug: 'save', title: 'Save & transfer', column: 'help', component: lazy(() => import('./SavePage')) },
   { slug: 'about', title: 'About', column: 'help', component: lazy(() => import('./AboutPage')) },
   { slug: 'contact', title: 'Contact', column: 'help', component: lazy(() => import('./ContactPage')) },
 

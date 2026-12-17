@@ -34,10 +34,6 @@
     linear-gradient(180deg, rgba(18, 13, 6, 0.72) 0%, rgba(14, 11, 6, 0.84) 45%, rgba(9, 8, 5, 0.94) 100%);
 }
 
-:root[data-theme='champion'] body::before {
-  filter: blur(3px) saturate(0.55) sepia(0.35);
-}
-
 /* The wordmark keeps a coloured accent: gold instead of white-on-white. */
 :root[data-theme='champion'] .logo__word b {
   color: var(--blue-hi);
@@ -76,44 +72,13 @@
     linear-gradient(180deg, rgba(10, 6, 28, 0.7) 0%, rgba(9, 5, 24, 0.82) 45%, rgba(6, 3, 16, 0.93) 100%);
 }
 
-:root[data-theme='neon'] body::before {
-  filter: blur(3px) saturate(1.3) hue-rotate(40deg);
-}
-
 :root[data-theme='neon'] .btn--primary {
   color: #05111c;
 }
 
 /* ── Shared by the light-accent themes ──────────────────────────────────── */
 /* Gold, cream, cyan and magenta are all light: dark ink on team-coloured plates. */
-:root[data-theme='champion'] :is(.scoreboard__team, .mode-card--live .mode-card__icon),
-:root[data-theme='neon'] :is(.scoreboard__team, .mode-card--live .mode-card__icon) {
-  color: #0b0a14;
-}
-
 /* global.css hard-codes the arena blue/orange in a few card tints; follow the theme instead. */
-:root[data-theme='champion'] .mode-card--live,
-:root[data-theme='neon'] .mode-card--live {
-  border-color: color-mix(in srgb, var(--blue) 40%, transparent);
-  background:
-    linear-gradient(100deg, color-mix(in srgb, var(--blue) 16%, transparent), transparent 55%),
-    var(--pitch);
-}
-:root[data-theme='champion'] .mode-card--live:hover,
-:root[data-theme='neon'] .mode-card--live:hover {
-  border-color: color-mix(in srgb, var(--blue) 70%, transparent);
-}
-:root[data-theme='champion'] .modes--live .mode-card--orange,
-:root[data-theme='neon'] .modes--live .mode-card--orange {
-  border-color: color-mix(in srgb, var(--orange) 40%, transparent);
-  background:
-    linear-gradient(100deg, color-mix(in srgb, var(--orange) 14%, transparent), transparent 55%),
-    var(--pitch);
-}
-:root[data-theme='champion'] .modes--live .mode-card--orange:hover,
-:root[data-theme='neon'] .modes--live .mode-card--orange:hover {
-  border-color: color-mix(in srgb, var(--orange) 70%, transparent);
-}
 :root[data-theme='champion'] .btn--ghost::before,
 :root[data-theme='neon'] .btn--ghost::before {
   background: linear-gradient(90deg, color-mix(in srgb, var(--orange) 16%, transparent), transparent);

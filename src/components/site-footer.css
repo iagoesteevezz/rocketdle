@@ -11,7 +11,6 @@
     linear-gradient(180deg, rgba(7, 11, 22, 0.55), rgba(5, 8, 14, 0.9) 38%),
     radial-gradient(600px 240px at 0% 0%, color-mix(in srgb, var(--blue) 12%, transparent), transparent 70%),
     radial-gradient(600px 240px at 100% 0%, color-mix(in srgb, var(--orange) 10%, transparent), transparent 70%);
-  backdrop-filter: blur(10px);
   color: var(--steel);
   font-size: 0.95rem;
 }
@@ -333,7 +332,6 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  animation: swap-in 260ms var(--ease-out-back);
 }
 
 /* Language */
@@ -441,7 +439,6 @@
 }
 .theme-pill__check {
   color: var(--sw-a);
-  animation: swap-in 260ms var(--ease-out-back);
 }
 .theme-pill__text {
   display: flex;
@@ -495,7 +492,6 @@
 }
 .notify__switch.is-on svg {
   color: var(--blue-hi);
-  animation: bell-ring 700ms var(--ease);
 }
 /* A little boost meter as the switch track. */
 .notify__track {
@@ -557,9 +553,6 @@
 
 /* ── What is Rocketdle ───────────────────────────────────────────────── */
 .sf-about {
-  display: grid;
-  grid-template-columns: minmax(260px, 340px) 1fr;
-  gap: 48px;
   margin-top: 40px;
   padding-top: 28px;
   border-top: 1px solid var(--line);
@@ -567,14 +560,15 @@
 .sf-about__title {
   margin: 0;
   font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.35rem;
-  color: var(--chalk);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--steel);
+}
+.sf-about__body p {
+  margin: 8px 0 0;
 }
 .sf-about__body {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
   font-size: 0.9rem;
   line-height: 1.6;
   color: var(--steel);
@@ -641,17 +635,9 @@
 
 /* ── Responsive ──────────────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .sf__top,
-  .sf-about {
+  .sf__top {
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-  .sf-about {
-    gap: 12px;
-  }
-  .sf-about__body {
-    grid-template-columns: 1fr;
-    gap: 12px;
   }
 }
 

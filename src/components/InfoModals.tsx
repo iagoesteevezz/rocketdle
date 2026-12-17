@@ -227,22 +227,6 @@ export function SettingsModal({
               onChange={(e) => onChange({ ...settings, reduceMotion: e.target.checked })}
             />
           </label>
-          <label className="toggle">
-            <span>
-              <strong>{t({ en: 'Streamer mode', es: 'Modo streamer' })}</strong>
-              <small>
-                {t({
-                  en: "Hide answers until you click them, so chat can't see spoilers",
-                  es: 'Oculta las respuestas hasta que hagas clic, para que el chat no vea spoilers',
-                })}
-              </small>
-            </span>
-            <input
-              type="checkbox"
-              checked={settings.streamer}
-              onChange={(e) => onChange({ ...settings, streamer: e.target.checked })}
-            />
-          </label>
         </section>
         <div className="settings__danger">
           {confirmReset ? (

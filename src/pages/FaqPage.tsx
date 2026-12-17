@@ -51,10 +51,9 @@ export default function FaqPage(_props: PageProps) {
           </p>
           <p>
             {t({
-              en: 'Streaks live in this browser. Clearing site data, using a private window or switching device starts from zero, unless you move your progress with ',
-              es: 'Las rachas se guardan en este navegador. Si borras los datos del sitio, usas una ventana privada o cambias de dispositivo, empiezas de cero, salvo que traslades tu progreso con ',
+              en: 'Streaks live in this browser. Clearing site data, using a private window or switching device starts from zero.',
+              es: 'Las rachas se guardan en este navegador. Si borras los datos del sitio, usas una ventana privada o cambias de dispositivo, empiezas de cero.',
             })}
-            <PageLink to="/save">{t({ en: 'Save & transfer', es: 'Guardar y transferir' })}</PageLink>.
           </p>
         </>
       ),
@@ -135,20 +134,6 @@ export default function FaqPage(_props: PageProps) {
           {t({
             en: 'It is built for phones first, and you can add it to your home screen from the browser menu to get its own icon. There’s no offline mode: you need a connection to load the site and the item pictures. Your guesses themselves are checked in your browser and never sent anywhere.',
             es: 'Está pensado primero para el móvil, y puedes añadirlo a la pantalla de inicio desde el menú del navegador para tener su propio icono. No hay modo sin conexión: necesitas internet para cargar la web y las imágenes de los objetos. Tus intentos se comprueban en tu navegador y no se envían a ningún sitio.',
-          })}
-        </p>
-      ),
-    },
-    {
-      id: 'device',
-      q: t({ en: 'How do I move my progress to another device?', es: '¿Cómo paso mi progreso a otro dispositivo?' }),
-      a: (
-        <p>
-          {t({ en: 'Open ', es: 'Abre ' })}
-          <PageLink to="/save">{t({ en: 'Save & transfer', es: 'Guardar y transferir' })}</PageLink>
-          {t({
-            en: ', copy your code or download the file, then paste or upload it on the other device. It replaces that device’s Rocketdle progress (stats, streaks, today’s turns and settings).',
-            es: ', copia tu código o descarga el archivo y pégalo o súbelo en el otro dispositivo. Sustituye el progreso de Rocketdle de ese dispositivo (estadísticas, rachas, turnos de hoy y ajustes).',
           })}
         </p>
       ),

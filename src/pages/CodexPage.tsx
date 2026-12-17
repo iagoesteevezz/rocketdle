@@ -1,5 +1,5 @@
 import { Bomb, Car, Library, Search, SlidersHorizontal, X } from 'lucide-react';
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { ItemIcon, rarityClass } from '../components/ItemIcon';
 import { ITEM_TYPES, ITEMS, ORIGINS, RARITIES, SEASONS } from '../data/items';
 import { BODIES, EXPLOSIONS, type PoolItem } from '../data/pools';
@@ -13,7 +13,7 @@ import './codex/codex.css';
 
 type Tab = 'items' | 'cars' | 'explosions';
 const TABS: Tab[] = ['items', 'cars', 'explosions'];
-const PAGE = 60;
+const PAGE = 24;
 const HITBOXES = ['Octane', 'Dominus', 'Plank', 'Breakout', 'Hybrid', 'Merc'];
 
 /** Keeps the address bar shareable without remounting the page (hash router listens to hashchange only). */
@@ -79,19 +79,6 @@ export default function CodexPage({ params }: PageProps) {
     setTab(next);
     setHash(next === 'items' ? '' : `/${next}`);
   };
-
-  // Infinite scroll for the big list, with a button as fallback.
-  const sentinel = useRef<HTMLDivElement>(null);
-  const total = tab === 'items' ? items.length : 0;
-  useEffect(() => {
-    const el = sentinel.current;
-    if (!el || limit >= total) return;
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) setLimit((l) => l + PAGE);
-    }, { rootMargin: '600px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [limit, total]);
 
   const set = <K extends keyof CodexFilter>(k: K, v: CodexFilter[K]) => setFilter((f) => ({ ...f, [k]: v }));
   const nFilters = activeFilterCount(filter);
@@ -267,13 +254,7 @@ export default function CodexPage({ params }: PageProps) {
                 ))}
               </ul>
             )}
-            {limit < items.length && (
-              <div ref={sentinel} className="codex__more">
-                <button className="btn btn--ghost" onClick={() => setLimit((l) => l + PAGE)}>
-                  {t({ en: 'Show more', es: 'Ver más' })}
-                </button>
-              </div>
-            )}
+            {limit < items.length && <More onClick={() => setLimit((l) => l + PAGE)} />}
           </>
         )}
 
@@ -281,26 +262,39 @@ export default function CodexPage({ params }: PageProps) {
           (cars.length === 0 ? (
             <Empty text={t({ en: 'No car with that name.', es: 'Ningún coche con ese nombre.' })} />
           ) : (
-            HITBOXES.concat('').map((h) => {
-              const group = cars.filter((c) => (c.hitbox ?? '') === h).sort(byRarityThenName);
-              if (group.length === 0) return null;
+            (() => {
+              let room = limit;
               return (
-                <section key={h || 'unknown'} className="codex__group">
-                  <h2 className="codex__group-title">
-                    <span>{h ? t({ en: `${h} hitbox`, es: `Hitbox ${h}` }) : t({ en: 'Hitbox not on record', es: 'Hitbox sin datos' })}</span>
-                    <b>{group.length}</b>
-                  </h2>
-                  <PoolGrid items={group} onOpen={open} wide />
-                </section>
+                <>
+                  {HITBOXES.concat('').map((h) => {
+                    const group = cars.filter((c) => (c.hitbox ?? '') === h).sort(byRarityThenName);
+                    const visible = group.slice(0, Math.max(0, room));
+                    room -= visible.length;
+                    if (visible.length === 0) return null;
+                    return (
+                      <section key={h || 'unknown'} className="codex__group">
+                        <h2 className="codex__group-title">
+                          <span>{h ? t({ en: `${h} hitbox`, es: `Hitbox ${h}` }) : t({ en: 'Hitbox not on record', es: 'Hitbox sin datos' })}</span>
+                          <b>{group.length}</b>
+                        </h2>
+                        <PoolGrid items={visible} onOpen={open} wide />
+                      </section>
+                    );
+                  })}
+                  {limit < cars.length && <More onClick={() => setLimit((l) => l + PAGE)} />}
+                </>
               );
-            })
+            })()
           ))}
 
         {tab === 'explosions' &&
           (explosions.length === 0 ? (
             <Empty text={t({ en: 'No goal explosion with that name.', es: 'Ninguna explosión con ese nombre.' })} />
           ) : (
-            <PoolGrid items={explosions} onOpen={open} />
+            <>
+              <PoolGrid items={explosions.slice(0, limit)} onOpen={open} />
+              {limit < explosions.length && <More onClick={() => setLimit((l) => l + PAGE)} />}
+            </>
           ))}
       </div>
 
@@ -330,6 +324,17 @@ function PoolGrid({ items, onOpen, wide = false }: { items: readonly PoolItem[];
         </li>
       ))}
     </ul>
+  );
+}
+
+function More({ onClick }: { onClick: () => void }) {
+  const t = useT();
+  return (
+    <div className="codex__more">
+      <button className="btn btn--ghost" onClick={onClick}>
+        {t({ en: 'Show more', es: 'Ver más' })}
+      </button>
+    </div>
   );
 }
 
