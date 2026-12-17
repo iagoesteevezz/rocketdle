@@ -150,7 +150,7 @@ export default function App() {
           <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">
             CC BY-SA
           </a>
-          ).
+          ). Background: Rocket League screenshot © Psyonix / Epic Games.
         </p>
       </footer>
 

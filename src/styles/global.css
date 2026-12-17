@@ -92,21 +92,38 @@ body {
   overflow-x: hidden;
 }
 
-/* The arena: team-coloured floodlights + faint pitch lines with a centre circle. */
-body::before {
+/*
+ * The arena backdrop: an in-game stadium screenshot, fixed behind everything, slightly blurred
+ * (layer 1), then darkened by a vignette, a top-to-bottom shade and the team floodlights (layer 2)
+ * so text and tiles stay readable. Phones get a smaller image.
+ */
+body::before,
+body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
+}
+
+body::before {
+  inset: -24px; /* room for the blur so the edges don't go soft */
+  background: #070b16 url('/bg/arena-1920.webp') center 35% / cover no-repeat;
+  filter: blur(3px) saturate(1.1);
+}
+
+body::after {
   background:
-    radial-gradient(700px 420px at 8% -6%, rgba(45, 140, 255, 0.2), transparent 70%),
-    radial-gradient(700px 420px at 92% -6%, rgba(255, 122, 26, 0.15), transparent 70%),
-    radial-gradient(circle at 50% 46%, transparent 179px, rgba(234, 240, 251, 0.045) 180px 181px, transparent 182px),
-    linear-gradient(90deg, transparent calc(50% - 1px), rgba(234, 240, 251, 0.04) 50%, transparent calc(50% + 1px)),
-    linear-gradient(rgba(234, 240, 251, 0.022) 1px, transparent 1px) 0 0 / 64px 64px,
-    linear-gradient(90deg, rgba(234, 240, 251, 0.022) 1px, transparent 1px) 0 0 / 64px 64px;
-  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+    radial-gradient(700px 420px at 8% -6%, rgba(45, 140, 255, 0.22), transparent 70%),
+    radial-gradient(700px 420px at 92% -6%, rgba(255, 122, 26, 0.18), transparent 70%),
+    radial-gradient(ellipse 65% 60% at 50% 42%, rgba(4, 7, 13, 0.55) 0%, transparent 100%),
+    linear-gradient(180deg, rgba(7, 11, 22, 0.66) 0%, rgba(7, 11, 22, 0.8) 45%, rgba(5, 8, 14, 0.92) 100%);
+}
+
+@media (max-width: 900px) {
+  body::before {
+    background-image: url('/bg/arena-960.webp');
+  }
 }
 
 h1,

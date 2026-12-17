@@ -125,6 +125,7 @@ Rocket League and all item names and artwork belong to Psyonix / Epic Games.
 
 - Item data: [rocketleagueapi/items](https://github.com/rocketleagueapi/items) (LGPL-3.0)
 - Item pictures: [OpenRLApi](https://github.com/bitsfdb/OpenRLApi)
+- Background: official Rocket League screenshot (Steam store page), © Psyonix / Epic Games
 - Release dates and origins: [RL Garage](https://rocket-league.com/items) and the
   [Rocket League Wiki](https://rocketleague.fandom.com/) (CC BY-SA). The release history data in
   `src/data/history.json` is shared under CC BY-SA.
