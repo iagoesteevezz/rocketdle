@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { ArrowDown, ArrowUp } from 'lucide-react';
-import { itemLabel, type RLItem } from '../../data/items';
+import { itemLabel, SEASONS, type RLItem } from '../../data/items';
 import { ItemIcon } from '../../components/ItemIcon';
 import { REVEAL_STAGGER_MS } from '../../lib/motion';
 import { ATTRIBUTES, ATTRIBUTE_META, type AttributeKey, type CellResult } from './compare';
@@ -15,6 +15,8 @@ function valueOf(item: RLItem, key: AttributeKey): string {
       return item[key] ? 'Yes' : 'No';
     case 'year':
       return item.year ? String(item.year) : '?';
+    case 'season':
+      return item.season !== undefined ? (SEASONS[item.season]?.label ?? '?') : '?';
     case 'origin':
       return item.origin ?? '?';
     default:
@@ -24,7 +26,7 @@ function valueOf(item: RLItem, key: AttributeKey): string {
 
 /** Extra detail on hover: the exact release date or the series behind the origin. */
 function detailOf(item: RLItem, key: AttributeKey): string | undefined {
-  if (key === 'year') return item.date ? `Released ${item.date}` : item.year ? undefined : 'No release date on record';
+  if (key === 'year' || key === 'season') return item.date ? `Released ${item.date}` : undefined;
   if (key === 'origin') return item.series ?? (item.origin ? undefined : 'Origin not on record');
   return undefined;
 }
@@ -61,7 +63,7 @@ function AttributeCell({ item, k, cell, index, reveal }: { item: RLItem; k: Attr
   const title = detailOf(item, k);
   return (
     <Cell index={index} reveal={reveal} className={`cell--${cell.status}`} label={title ? `${label}. ${title}` : label}>
-      <span className={`cell__value ${k === 'year' ? 'cell__value--mono' : ''} ${k === 'origin' ? 'cell__value--small' : ''}`} title={title}>
+      <span className={`cell__value ${k === 'year' ? 'cell__value--mono' : ''} ${k === 'origin' || k === 'season' ? 'cell__value--small' : ''}`} title={title}>
         {value}
       </span>
       {dir && (

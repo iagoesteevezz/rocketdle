@@ -35,6 +35,8 @@ interface CatalogItem {
 interface History {
   y?: number;
   d?: string;
+  /** Index into src/data/seasons.json (needs a full date). */
+  n?: number;
   o?: Origin;
   s?: string;
 }
@@ -257,6 +259,32 @@ for (const [page, text] of Object.entries(sourceTexts)) {
   flush();
 }
 
+// ── Seasons: start dates from the wiki's season pages ───────────────────────
+console.log('Wiki season pages…');
+const seasonTitles = [
+  ...Array.from({ length: 14 }, (_, i) => `Season ${i + 1} (Legacy)`),
+  ...Array.from({ length: 40 }, (_, i) => `Season ${i + 1}`),
+];
+const seasonTexts = await cached('wiki-seasons.json', () => wikiTexts(seasonTitles));
+const seasons: { label: string; start: string }[] = [{ label: 'Launch', start: '2015-07-07' }];
+for (const title of seasonTitles) {
+  const text = seasonTexts[title];
+  const m = text && /startdate\s*=\s*(?:\{\{#formatdate:)?\s*(\d{4}-\d{2}-\d{2})/i.exec(text);
+  if (!m) continue;
+  const n = /\d+/.exec(title)![0];
+  seasons.push({ label: title.includes('Legacy') ? `Legacy ${n}` : `Season ${n}`, start: m[1]! });
+}
+seasons.sort((a, b) => a.start.localeCompare(b.start));
+writeFileSync(join(ROOT, 'src', 'data', 'seasons.json'), JSON.stringify(seasons, null, 1) + '\n');
+console.log(`seasons: ${seasons.length} (${seasons[1]?.label} … ${seasons.at(-1)?.label})`);
+
+/** Index into `seasons` of the season live on a given date. */
+function seasonOf(date: string): number {
+  let idx = 0;
+  for (let i = 0; i < seasons.length; i++) if (seasons[i]!.start <= date) idx = i;
+  return idx;
+}
+
 // ── Merge: earliest known date, best known origin ────────────────────────────
 const history: Record<number, History> = {};
 for (const item of catalog) {
@@ -287,7 +315,10 @@ for (const item of catalog) {
   const h: History = {};
   if (d) {
     h.y = Number(d.slice(0, 4));
-    if (d.length === 10) h.d = d;
+    if (d.length === 10) {
+      h.d = d;
+      h.n = seasonOf(d);
+    }
   }
   if (o) h.o = o;
   if (s && s !== o) h.s = s;

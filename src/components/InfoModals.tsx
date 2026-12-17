@@ -37,17 +37,13 @@ export function HelpModal({ open, onClose, modeId = 'classic' }: { open: boolean
           </li>
           <li>
             <i className="swatch swatch--partial" /> <strong>Close</strong> — same family (e.g. Body vs Wheels, Crate vs
-            Rocket Pass… see the column tooltips), one rarity tier away, or released one year apart.
+            Rocket Pass… see the column tooltips), one rarity tier away, or released one year / one season apart.
           </li>
           <li>
             <i className="swatch swatch--wrong" /> <strong>No match.</strong>
           </li>
           <li>
-            <i className="swatch swatch--unknown" /> <strong>?</strong> — no release date or origin on record for one of the
-            two items, so that column gives no hint. The daily secret always has both.
-          </li>
-          <li>
-            <strong>↑ / ↓</strong> on Rarity and Year point towards the secret: ↑ = rarer / newer.
+            <strong>↑ / ↓</strong> on Rarity, Year and Season point towards the secret: ↑ = rarer / newer.
           </li>
         </ul>
         <p>Hover or focus a column header for details. Clues unlock after 5 and 9 guesses.</p>

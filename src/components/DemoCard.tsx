@@ -11,9 +11,9 @@ const TILES: Tile[] = [
   { label: 'Type', value: 'Body', status: 'partial' },
   { label: 'Rarity', value: 'Import', status: 'wrong', dir: 'up' },
   { label: 'Year', value: '2019', status: 'partial', dir: 'up' },
+  { label: 'Season', value: 'Legacy 11', status: 'wrong', dir: 'up' },
   { label: 'Origin', value: 'Crate', status: 'correct' },
   { label: 'Paintable', value: 'Yes', status: 'correct' },
-  { label: 'Tradable', value: 'Yes', status: 'correct' },
 ];
 
 export function DemoCard() {

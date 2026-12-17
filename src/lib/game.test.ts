@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ITEMS, ITEMS_BY_ID, LEGACY_IDS, LEGACY_LAST_DAY } from '../data/items';
-import { dailyAnswer } from '../modes/classic/useClassicGame';
+import { ITEMS, ITEMS_BY_ID, LEGACY_IDS, LEGACY_LAST_DAY, SEASONS } from '../data/items';
+import { dailyAnswer, guessPool } from '../modes/classic/useClassicGame';
 import { compareItems } from '../modes/classic/compare';
 import { buildShareText } from '../modes/classic/share';
 import { searchItems } from './search';
@@ -77,11 +77,28 @@ describe('compareItems', () => {
     expect(r.year).toEqual({ status: 'unknown' });
   });
 
+  it('places items in the right season, with arrows across Legacy and free-to-play seasons', () => {
+    const label = (n: string) => SEASONS[byName(n).season!]!.label;
+    expect(label('Octane')).toBe('Launch');
+    expect(label('Zomba')).toBe('Legacy 3'); // 2016-12-07
+    expect(label('Fennec')).toBe('Legacy 11'); // 2019-07-01
+    expect(compareItems(byName('Fennec'), byName('Interstellar')).season).toEqual({ status: 'wrong', direction: 'up' });
+    expect(compareItems(byName('Zomba'), byName('Octane')).season).toEqual({ status: 'wrong', direction: 'down' });
+  });
+
   it('only picks daily answers that have every column', () => {
     for (let d = LEGACY_LAST_DAY + 1; d < LEGACY_LAST_DAY + 60; d++) {
       const a = dailyAnswer(d);
-      expect(a.year && a.origin && a.img).toBeTruthy();
+      expect(a.year && a.season !== undefined && a.origin && a.img).toBeTruthy();
     }
+  });
+
+  it('from the first new day on, Classic only offers items with every column', () => {
+    const pool = guessPool(LEGACY_LAST_DAY + 1);
+    expect(pool.length).toBeGreaterThan(500);
+    expect(pool.every((i) => i.year && i.season !== undefined && i.origin)).toBe(true);
+    // Launch days keep the full catalogue so their answer (Gold Rush, no date) stays guessable.
+    expect(guessPool(LEGACY_LAST_DAY).some((i) => i.name === 'Gold Rush')).toBe(true);
   });
 });
 
@@ -114,7 +131,7 @@ describe('share text', () => {
     const text = buildShareText({ puzzle: 7, results, url: 'https://x.test' });
     expect(text).toContain('Rocketdle #7');
     expect(text).toContain('Solved in 2 guesses');
-    expect(text).toContain('🟩🟩🟩🟩🟩🟩\n'); // one square per attribute (6)
+    expect(text).toContain('🟩🟩🟩🟩🟩🟩🟩\n'); // one square per attribute (7)
     expect(text).not.toContain('Fennec');
   });
 });

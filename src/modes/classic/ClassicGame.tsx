@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CalendarDays, Shuffle } from 'lucide-react';
-import { ITEMS, itemLabel } from '../../data/items';
+import { CLASSIC_ITEMS, itemLabel } from '../../data/items';
 import { ItemIcon, rarityClass } from '../../components/ItemIcon';
 import { liveStreak } from '../../lib/storage';
 import { motionEnabled, REVEAL_FLIP_MS, REVEAL_STAGGER_MS } from '../../lib/motion';
@@ -10,7 +10,7 @@ import { ATTRIBUTES } from './compare';
 import { Clues } from './Clues';
 import { GuessInput } from './GuessInput';
 import { GuessTable } from './GuessTable';
-import { useClassicGame, type Variant } from './useClassicGame';
+import { guessPool, useClassicGame, type Variant } from './useClassicGame';
 import { WinModal, WinSummary } from './WinModal';
 
 interface Props {
@@ -22,6 +22,7 @@ const BURST_MS = 900;
 
 export function ClassicGame({ variant, navigate }: Props) {
   const game = useClassicGame(variant);
+  const pool = variant === 'daily' ? guessPool(game.day) : CLASSIC_ITEMS;
   const [winOpen, setWinOpen] = useState(false);
   const [burst, setBurst] = useState(false);
   /** True once the fresh-win sequence (flip → goal burst → modal) has played. */
@@ -87,7 +88,7 @@ export function ClassicGame({ variant, navigate }: Props) {
         </h1>
         <p className="game__subtitle">
           {variant === 'daily'
-            ? `One secret item out of ${ITEMS.length}, the same for every player.`
+            ? `One secret item out of ${pool.length}, the same for every player.`
             : 'A random item every round. Practice never touches your daily streak.'}
         </p>
         <div className="variant-switch" role="tablist" aria-label="Game variant">
@@ -106,7 +107,7 @@ export function ClassicGame({ variant, navigate }: Props) {
         </div>
       ) : (
         <GuessInput
-          items={ITEMS}
+          items={pool}
           exclude={game.guessedIds}
           onSubmit={game.submit}
           disabled={game.won}
@@ -142,9 +143,6 @@ export function ClassicGame({ variant, navigate }: Props) {
           </span>
           <span>
             <i className="swatch swatch--wrong" /> No match
-          </span>
-          <span>
-            <i className="swatch swatch--unknown" /> ? No data
           </span>
           <span>↑ ↓ The secret is higher or lower</span>
         </div>

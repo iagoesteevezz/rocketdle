@@ -1414,8 +1414,8 @@ kbd {
 }
 
 .guess-table {
-  --cols: minmax(180px, 1.7fr) repeat(6, minmax(100px, 1fr));
-  min-width: 820px;
+  --cols: minmax(180px, 1.7fr) repeat(7, minmax(98px, 1fr));
+  min-width: 900px;
   display: flex;
   flex-direction: column;
   gap: 7px;

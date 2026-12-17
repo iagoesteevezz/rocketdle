@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ITEMS, ITEMS_BY_ID, LEGACY_IDS, LEGACY_LAST_DAY, type RLItem } from '../../data/items';
+import { CLASSIC_ITEMS, ITEMS, ITEMS_BY_ID, LEGACY_IDS, LEGACY_LAST_DAY, type RLItem } from '../../data/items';
 import { pickForDay, puzzleNumber, utcDayNumber } from '../../lib/seed';
 import { loadStats, readJSON, recordWin, saveStats, writeJSON, type Stats } from '../../lib/storage';
 import { compareItems, type GuessResult } from './compare';
@@ -8,14 +8,20 @@ export const MODE_ID = 'classic';
 const SALT = 'rocketdle-classic';
 
 /**
- * Items eligible as answers: Rare or better, not Limited, with a picture to reveal, and a known
- * year and origin (so every column gives a real hint). Every item can still be guessed.
+ * Classic only plays items with every column on record (CLASSIC_ITEMS). Answers are the fair
+ * ones among them: Rare or better, not Limited, with a picture to reveal.
  */
-export const ANSWER_POOL: readonly RLItem[] = ITEMS.filter((i) => i.answer && i.img !== null && i.year && i.origin);
+export const ANSWER_POOL: readonly RLItem[] = CLASSIC_ITEMS.filter((i) => i.answer && i.img !== null);
 /** The launch catalogue, kept so days already played never change their answer. */
 const LEGACY_POOL: readonly RLItem[] = ITEMS.filter((i) => LEGACY_IDS.has(i.id));
 
 export const dailyAnswer = (day: number) => pickForDay(day <= LEGACY_LAST_DAY ? LEGACY_POOL : ANSWER_POOL, day, SALT);
+
+/**
+ * What the search offers. Launch days answered with items that may lack a date, so they keep the
+ * full catalogue; every later day only offers items with all Classic columns.
+ */
+export const guessPool = (day: number): readonly RLItem[] => (day <= LEGACY_LAST_DAY ? ITEMS : CLASSIC_ITEMS);
 
 export type Variant = 'daily' | 'practice';
 

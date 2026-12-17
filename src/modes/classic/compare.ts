@@ -10,7 +10,7 @@ export interface CellResult {
   direction?: Direction;
 }
 
-export const ATTRIBUTES = ['type', 'rarity', 'year', 'origin', 'paintable', 'tradable'] as const;
+export const ATTRIBUTES = ['type', 'rarity', 'year', 'season', 'origin', 'paintable', 'tradable'] as const;
 export type AttributeKey = (typeof ATTRIBUTES)[number];
 
 export type GuessResult = Record<AttributeKey, CellResult>;
@@ -26,7 +26,11 @@ export const ATTRIBUTE_META: Record<AttributeKey, { label: string; help: string 
   },
   year: {
     label: 'Year',
-    help: 'Release year. Yellow = one year away. Arrow points to the secret (↑ newer, ↓ older). “?” = no release date on record for that item.',
+    help: 'Release year. Yellow = one year away. Arrow points to the secret (↑ newer, ↓ older).',
+  },
+  season: {
+    label: 'Season',
+    help: 'The Rocket League season it came out in: Launch, Legacy 1–14 (2015–2020), then Season 1 onwards (free to play). Yellow = one season away. Arrow points to the secret.',
   },
   origin: {
     label: 'Origin',
@@ -60,6 +64,7 @@ export function compareItems(guess: RLItem, secret: RLItem): GuessResult {
     type: grouped(guess.type, secret.type, TYPE_GROUP),
     rarity: ordinal(RARITIES.indexOf(guess.rarity), RARITIES.indexOf(secret.rarity)),
     year: ordinal(guess.year, secret.year),
+    season: ordinal(guess.season, secret.season),
     origin: grouped(guess.origin, secret.origin, ORIGIN_GROUP),
     paintable: exact(guess.paintable, secret.paintable),
     tradable: exact(guess.tradable, secret.tradable),

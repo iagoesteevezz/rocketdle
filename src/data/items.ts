@@ -5,6 +5,10 @@
  */
 import catalog from './catalog.json';
 import historyJson from './history.json';
+import seasonsJson from './seasons.json';
+
+/** Rocket League seasons in order (Launch, Legacy 1–14, Season 1…), from the Rocket League Wiki. */
+export const SEASONS: readonly { label: string; start: string }[] = seasonsJson;
 
 export const ITEM_TYPES = [
   'Body',
@@ -76,13 +80,15 @@ export interface RLItem {
   year?: number;
   /** Full release date "YYYY-MM-DD", when known. */
   date?: string;
+  /** Index into SEASONS of the season it was released in (needs a full date). */
+  season?: number;
   /** How it first entered the game, when known. */
   origin?: Origin;
   /** The crate / series / event behind the origin, e.g. "Velocity Series". */
   series?: string;
 }
 
-type HistoryEntry = { y?: number; d?: string; o?: Origin; s?: string };
+type HistoryEntry = { y?: number; d?: string; n?: number; o?: Origin; s?: string };
 const HISTORY = historyJson as Record<string, HistoryEntry | undefined>;
 
 /** Community names the search should also understand. */
@@ -100,12 +106,19 @@ export const ITEMS: readonly RLItem[] = (catalog as Omit<RLItem, 'aliases'>[]).m
     ...(ALIASES[item.id] && { aliases: ALIASES[item.id] }),
     ...(h?.y && { year: h.y }),
     ...(h?.d && { date: h.d }),
+    ...(h?.n !== undefined && { season: h.n }),
     ...(h?.o && { origin: h.o }),
     ...(h?.s && { series: h.s }),
   };
 });
 
 export const ITEMS_BY_ID: ReadonlyMap<number, RLItem> = new Map(ITEMS.map((i) => [i.id, i]));
+
+/**
+ * Items with every Classic column on record (year, season, origin). Classic only uses these, so
+ * no column is ever blank; the rest of the catalogue still plays in the other modes.
+ */
+export const CLASSIC_ITEMS: readonly RLItem[] = ITEMS.filter((i) => i.year && i.season !== undefined && i.origin);
 
 const NAME_COUNT = ITEMS.reduce((m, i) => m.set(i.name, (m.get(i.name) ?? 0) + 1), new Map<string, number>());
 
