@@ -39,11 +39,6 @@ export function dailyPairs(pool: readonly PoolItem[], day: number): Pair[] {
   return seededPairs(pool, `rocketdle-rarer:${day}`);
 }
 
-/** A private match's rounds: fixed by its code, drawn from the practice pool. */
-export function matchPairs(pool: readonly PoolItem[], code: string): Pair[] {
-  return seededPairs(pool, `rocketdle-rarer-match:${code}`);
-}
-
 function seededPairs(pool: readonly PoolItem[], seed: string): Pair[] {
   const rand = mulberry32(hashString(seed));
   const used = new Set<number>();

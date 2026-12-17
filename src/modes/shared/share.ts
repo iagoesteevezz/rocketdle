@@ -14,7 +14,7 @@ export function buildGuessShare(opts: {
   chips: Chip[];
   url: string;
   lost?: boolean;
-  /** Overrides the first line (archive days, private matches). */
+  /** Overrides the first line (archive days). */
   title?: string;
   lang?: Lang;
 }) {

@@ -18,7 +18,7 @@ const REPO_URL = 'https://github.com/iagoesteevezz/rocketdle';
 /** Page titles live in the registry in English only; the footer carries both languages. */
 const PAGE_TITLES: Record<string, Text> = {
   archive: { en: 'Past days', es: 'Días anteriores' },
-  match: { en: 'Private matches', es: 'Partidas privadas' },
+  news: { en: "What's new", es: 'Novedades' },
   codex: { en: 'Codex', es: 'Códice' },
   yesterday: { en: "Yesterday's answers", es: 'Respuestas de ayer' },
   versus: { en: 'Versus friends', es: 'Contra tus amigos' },
@@ -218,8 +218,8 @@ export function SiteFooter() {
             </p>
             <p>
               {t({
-                en: 'Practise as much as you like without touching your streak, follow your stats and streaks, replay past days from the archive, play private matches or go versus your friends, and browse the codex of every item. No account needed: it works on phone and PC, right in the browser.',
-                es: 'Practica todo lo que quieras sin tocar tu racha, sigue tus estadísticas y rachas, rejuega días anteriores desde el archivo, monta partidas privadas o pícate en versus con tus amigos, y consulta el códice con todos los objetos. Sin cuentas: funciona en móvil y PC, directamente en el navegador.',
+                en: 'Practise as much as you like without touching your streak, follow your stats and streaks, replay past days from the archive, go versus your friends, and browse the codex of every item. No account needed: it works on phone and PC, right in the browser.',
+                es: 'Practica todo lo que quieras sin tocar tu racha, sigue tus estadísticas y rachas, rejuega días anteriores desde el archivo, pícate en versus con tus amigos, y consulta el códice con todos los objetos. Sin cuentas: funciona en móvil y PC, directamente en el navegador.',
               })}
             </p>
           </div>
@@ -273,8 +273,8 @@ export function SiteFooter() {
           </a>
           ).{' '}
           {t({
-            en: 'Background: Rocket League screenshot © Psyonix / Epic Games.',
-            es: 'Fondo: captura de Rocket League © Psyonix / Epic Games.',
+            en: 'Background and rank icons: Rocket League © Psyonix / Epic Games.',
+            es: 'Fondo e iconos de rango: Rocket League © Psyonix / Epic Games.',
           })}
         </p>
       </div>

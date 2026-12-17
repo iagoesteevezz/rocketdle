@@ -12,7 +12,7 @@ export interface GameProps {
   source?: PlaySource;
 }
 
-/** Playable game components by mode id, for pages that embed a game (archive, private matches). */
+/** Playable game components by mode id, for pages that embed a game (the archive). */
 export const GAMES: Record<string, ComponentType<GameProps>> = {
   classic: ClassicGame,
   silhouette: SilhouetteGame,

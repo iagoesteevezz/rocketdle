@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { finishMatch, pickForMatch, touchMatch } from '../../lib/match';
 import { saveResult } from '../../lib/results';
 import { pickForDay, puzzleNumber, utcDayNumber } from '../../lib/seed';
 import { liveStreak, loadStats, readJSON, recordLoss, recordWin, saveStats, writeJSON, type Stats } from '../../lib/storage';
@@ -19,7 +18,7 @@ export const guessSalt = (modeId: string) => `rocketdle-${modeId}`;
 
 /**
  * Hook for "guess the secret item" modes: daily seeded answer, saved guesses, stats and streaks.
- * With a `source` it plays an archive day or a private match instead: same rules, progress saved
+ * With a `source` it plays an archive day instead: same rules, progress saved
  * under its own key, no stats or streak changes.
  */
 export function useDailyGuess<T extends { id: number }>(modeId: string, pool: readonly T[], variant: Variant, source?: PlaySource) {
@@ -34,10 +33,8 @@ export function useDailyGuess<T extends { id: number }>(modeId: string, pool: re
   }, [today]);
 
   const day = source?.kind === 'archive' ? source.day : today;
-  const matchCode = source?.kind === 'match' ? source.code : null;
   const salt = guessSalt(modeId);
   const daily = useMemo(() => pickForDay(pool, day, salt), [pool, day, salt]);
-  const matchSecret = useMemo(() => (matchCode ? pickForMatch(pool, modeId, matchCode) : null), [pool, modeId, matchCode]);
   const randomOther = useCallback(
     (exclude: number[]) => {
       const options = pool.filter((p) => !exclude.includes(p.id));
@@ -46,7 +43,7 @@ export function useDailyGuess<T extends { id: number }>(modeId: string, pool: re
     [pool],
   );
   const [practiceSecret, setPracticeSecret] = useState<T>(() => randomOther([daily.id]));
-  const secret = matchSecret ?? (source || variant === 'daily' ? daily : practiceSecret);
+  const secret = source || variant === 'daily' ? daily : practiceSecret;
   /** Stats and streaks only move for today's daily. */
   const countsStats = !source && variant === 'daily';
   const progressKey = source ? sourceKey(modeId, source) : null;
@@ -68,10 +65,6 @@ export function useDailyGuess<T extends { id: number }>(modeId: string, pool: re
     setRevealId(null);
   }, [load, modeId, variant]);
 
-  useEffect(() => {
-    if (matchCode) touchMatch(modeId, matchCode);
-  }, [modeId, matchCode]);
-
   const byId = useMemo(() => new Map(pool.map((p) => [p.id, p])), [pool]);
   const guesses = useMemo(() => guessIds.map((id) => byId.get(id)).filter((p): p is T => !!p), [guessIds, byId]);
   const won = guessIds.includes(secret.id);
@@ -90,7 +83,6 @@ export function useDailyGuess<T extends { id: number }>(modeId: string, pool: re
       if (progressKey) {
         writeJSON(progressKey, { guesses: next });
         if (ended && source?.kind === 'archive') saveResult(modeId, day, { won: solved, value: next.length, via: 'archive' });
-        if (ended && source?.kind === 'match') finishMatch(modeId, source.code, { won: solved, value: next.length });
         return;
       }
 

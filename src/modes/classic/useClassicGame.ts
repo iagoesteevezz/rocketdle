@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CLASSIC_ITEMS, ITEMS, ITEMS_BY_ID, LEGACY_IDS, LEGACY_LAST_DAY, type RLItem } from '../../data/items';
-import { finishMatch, pickForMatch, touchMatch } from '../../lib/match';
 import { saveResult } from '../../lib/results';
 import { pickForDay, puzzleNumber, utcDayNumber } from '../../lib/seed';
 import { loadStats, readJSON, recordLoss, recordWin, saveStats, writeJSON, type Stats } from '../../lib/storage';
@@ -20,9 +19,6 @@ export const ANSWER_POOL: readonly RLItem[] = CLASSIC_ITEMS.filter((i) => i.answ
 const LEGACY_POOL: readonly RLItem[] = ITEMS.filter((i) => LEGACY_IDS.has(i.id));
 
 export const dailyAnswer = (day: number) => pickForDay(day <= LEGACY_LAST_DAY ? LEGACY_POOL : ANSWER_POOL, day, SALT);
-
-/** A private match's secret: from the practice pool, fixed by the code. */
-export const matchAnswer = (code: string) => pickForMatch(ANSWER_POOL, MODE_ID, code);
 
 /**
  * What the search offers. Launch days answered with items that may lack a date, so they keep the
@@ -56,7 +52,7 @@ function randomPracticeItem(exclude: number[]): RLItem {
 
 /**
  * Classic game state. With a `source` it plays an archive day (that day's exact answer and search
- * pool) or a private match, saved under its own key and never touching stats or streaks.
+ * pool) instead, saved under its own key and never touching stats or streaks.
  */
 export function useClassicGame(variant: Variant, source?: PlaySource) {
   const [today, setToday] = useState(() => utcDayNumber());
@@ -71,13 +67,11 @@ export function useClassicGame(variant: Variant, source?: PlaySource) {
   }, [today]);
 
   const day = source?.kind === 'archive' ? source.day : today;
-  const matchCode = source?.kind === 'match' ? source.code : null;
   const progressKey = source ? sourceKey(MODE_ID, source) : null;
 
   const daily = useMemo(() => dailyAnswer(day), [day]);
-  const matchSecret = useMemo(() => (matchCode ? matchAnswer(matchCode) : null), [matchCode]);
   const [practiceSecret, setPracticeSecret] = useState<RLItem>(() => randomPracticeItem([daily.id]));
-  const secret = matchSecret ?? (source || variant === 'daily' ? daily : practiceSecret);
+  const secret = source || variant === 'daily' ? daily : practiceSecret;
 
   const [guessIds, setGuessIds] = useState<number[]>(() => loadGuesses(variant, day, progressKey));
   const [stats, setStats] = useState<Stats>(() => loadStats(variant === 'daily' ? MODE_ID : `${MODE_ID}-practice`));
@@ -90,10 +84,6 @@ export function useClassicGame(variant: Variant, source?: PlaySource) {
     setStats(loadStats(variant === 'daily' ? MODE_ID : `${MODE_ID}-practice`));
     setRevealId(null);
   }, [variant, day, progressKey]);
-
-  useEffect(() => {
-    if (matchCode) touchMatch(MODE_ID, matchCode);
-  }, [matchCode]);
 
   const guesses: Guess[] = useMemo(
     () =>
@@ -122,7 +112,6 @@ export function useClassicGame(variant: Variant, source?: PlaySource) {
       if (progressKey) {
         writeJSON(progressKey, { guesses: next });
         if (ended && source?.kind === 'archive') saveResult(MODE_ID, day, { won: solved, value: next.length, via: 'archive' });
-        if (ended && source?.kind === 'match') finishMatch(MODE_ID, source.code, { won: solved, value: next.length });
         return;
       }
 

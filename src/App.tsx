@@ -1,11 +1,11 @@
 import { startTransition, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ChartColumn, CircleQuestionMark, Settings as SettingsIcon } from 'lucide-react';
+import { ArrowLeft, Settings as SettingsIcon } from 'lucide-react';
 import { LogoMark } from './components/LogoMark';
-import { AUTHOR } from './config';
-import { GithubIcon } from './components/GithubIcon';
 import { Home } from './components/Home';
-import { HelpModal, SettingsModal, StatsModal } from './components/InfoModals';
+import { HelpModal, SettingsModal } from './components/InfoModals';
 import { SiteFooter } from './components/SiteFooter';
+import { TopNav } from './components/TopNav';
+import { RankChip } from './components/RankChip';
 import { ClassicGame } from './modes/classic/ClassicGame';
 import { ExplosionGame } from './modes/explosion/ExplosionGame';
 import { RarerGame } from './modes/rarer/RarerGame';
@@ -16,7 +16,7 @@ import { translate, type Text } from './lib/i18n';
 import { loadSettings, readJSON, saveSettings, writeJSON, type Settings } from './lib/storage';
 import { pageBySlug } from './pages/registry';
 
-type Dialog = 'help' | 'stats' | 'settings' | null;
+type Dialog = 'help' | 'settings' | null;
 type GameProps = { variant: Variant; navigate: (path: string) => void };
 
 /** Live modes by id. Each gets /<id> (daily) and /<id>/practice. */
@@ -100,7 +100,7 @@ export default function App() {
       <Page params={content.params} />
     </Suspense>
   ) : (
-    <Home navigate={navigate} />
+    <Home />
   );
 
   const close = () => setDialog(null);
@@ -128,26 +128,12 @@ export default function App() {
               </span>
             </a>
           </div>
-          <nav className="topbar__right" aria-label={tr({ en: 'Game menu', es: 'Menú del juego' })}>
-            <button className="icon-btn icon-btn--help" onClick={() => setDialog('help')} aria-label={tr({ en: 'How to play', es: 'Cómo se juega' })}>
-              <CircleQuestionMark size={20} />
-            </button>
-            <button className="icon-btn icon-btn--stats" onClick={() => setDialog('stats')} aria-label={tr({ en: 'Statistics', es: 'Estadísticas' })}>
-              <ChartColumn size={20} />
-            </button>
+          <TopNav path={path} />
+          <nav className="topbar__right" aria-label="Game menu">
+            <RankChip path={path} />
             <button className="icon-btn icon-btn--settings" onClick={() => setDialog('settings')} aria-label={tr({ en: 'Settings', es: 'Ajustes' })}>
               <SettingsIcon size={20} />
             </button>
-            <a
-              className="icon-btn icon-btn--github"
-              href={AUTHOR.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={tr({ en: `Follow @${AUTHOR.github} on GitHub`, es: `Seguir a @${AUTHOR.github} en GitHub` })}
-              title={tr({ en: `@${AUTHOR.github} on GitHub`, es: `@${AUTHOR.github} en GitHub` })}
-            >
-              <GithubIcon size={20} />
-            </a>
           </nav>
         </header>
 
@@ -156,7 +142,6 @@ export default function App() {
         <SiteFooter />
 
         <HelpModal open={dialog === 'help'} onClose={close} modeId={modeId ?? 'classic'} />
-        <StatsModal open={dialog === 'stats'} onClose={close} modeId={modeId ?? 'classic'} />
         <SettingsModal open={dialog === 'settings'} onClose={close} settings={settings} onChange={setSettings} />
       </div>
     </SettingsContext>

@@ -6,6 +6,7 @@ import { utcDayNumber } from '../lib/seed';
 import { MODES, type ModeDef } from '../modes/registry';
 import { MAX_GUESSES } from '../modes/shared/rules';
 import { formatNumber } from './explore/labels';
+import { ExploreTabs } from './explore/ExploreTabs';
 import { PageShell } from './PageShell';
 import type { PageProps } from './registry';
 import './explore/mystats.css';
@@ -49,6 +50,7 @@ export default function MyStatsPage(_props: PageProps) {
         es: 'Todos los modos diarios en un mismo marcador. Las estadísticas se guardan solo en este navegador: no se sube nada.',
       })}
     >
+      <ExploreTabs current="my-stats" />
       <section className="ms-board" aria-label={t({ en: 'Totals', es: 'Totales' })}>
         <div className="ms-board__team ms-board__team--blue">
           <span className="hud-num">{fmt(played)}</span>

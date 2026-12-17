@@ -2,6 +2,7 @@
 
 /* ── Top: boost gauge + facts ─────────────────────────────────────────── */
 .sk-top {
+  grid-template-columns: 1fr !important;
   display: grid;
   grid-template-columns: 240px 1fr;
   gap: 18px;

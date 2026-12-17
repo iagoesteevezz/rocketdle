@@ -1,5 +1,9 @@
 import { CalendarDays, Check, Flame, Play, Trophy, X } from 'lucide-react';
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { ExploreTabs } from './explore/ExploreTabs';
+import { RankPanel } from './explore/RankPanel';
+import { currentRank } from '../lib/rank';
+import { backfillTodayResults } from '../modes/backfill';
 import { Countdown } from '../components/Countdown';
 import { LAUNCH_DAY } from '../lib/answers';
 import { useLang, useT } from '../lib/i18n';
@@ -27,6 +31,11 @@ export default function StreakPage(_props: PageProps) {
     return () => window.clearInterval(id);
   }, []);
   const [filter, setFilter] = useState<Filter>('all');
+
+  const rank = useMemo(() => {
+    backfillTodayResults();
+    return currentRank(today);
+  }, [today]);
 
   const logs = useMemo(() => Object.fromEntries(LIVE.map((m) => [m, loadResults(m)])) as Record<string, ResultsLog>, [today]);
   const cells = useMemo(() => dayCells(logs, LAUNCH_DAY, today), [logs, today]);
@@ -96,7 +105,6 @@ export default function StreakPage(_props: PageProps) {
   };
 
   const weekdayLabels = [0, 2, 4].map((i) => formatDay(LAUNCH_DAY - 3 + i, lang, { weekday: 'short' })); // Mon, Wed, Fri
-  const gauge = doneToday / LIVE.length;
 
   return (
     <PageShell
@@ -108,30 +116,14 @@ export default function StreakPage(_props: PageProps) {
         es: 'Cada día desde el lanzamiento, coloreado según cuántos de los cuatro diarios terminaste. Que no se te acabe el boost.',
       })}
     >
-      <section className="sk-top">
-        <div className={`sk-gauge ${streak.current > 0 ? 'is-lit' : ''}`}>
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle className="sk-gauge__track" cx="60" cy="60" r="50" pathLength="100" />
-            <circle className="sk-gauge__fill" cx="60" cy="60" r="50" pathLength="100" style={{ strokeDasharray: `${gauge * 75} 100` }} />
-          </svg>
-          <div className="sk-gauge__center">
-            <Flame size={22} className="sk-gauge__flame" aria-hidden="true" />
-            <span className="hud-num">{streak.current}</span>
-            <small>
-              {filter === 'all'
-                ? t({ en: 'day streak', es: streak.current === 1 ? 'día de racha' : 'días de racha' })
-                : t({ en: 'days solved in a row', es: 'días resueltos seguidos' })}
-            </small>
-          </div>
-          <span className="sk-gauge__today">
-            {t({ en: `Today ${doneToday}/${LIVE.length}`, es: `Hoy ${doneToday}/${LIVE.length}` })}
-          </span>
-        </div>
+      <ExploreTabs current="streak" />
+      <RankPanel state={rank} today={today} wonToday={(cellAt(today)?.solved.length ?? 0) > 0} />
 
+      <section className="sk-top">
         <div className="sk-facts">
           <div className="sk-fact">
             <Trophy size={18} aria-hidden="true" />
-            <span className="hud-num">{streak.best}</span>
+            <span className="hud-num">{filter === 'all' ? rank.best : streak.best}</span>
             <small>{t({ en: 'Best streak', es: 'Mejor racha' })}</small>
           </div>
           <div className="sk-fact sk-fact--orange">

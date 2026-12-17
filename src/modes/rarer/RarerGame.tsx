@@ -9,8 +9,7 @@ import { GameFrame } from '../shared/GameFrame';
 import { ResultModal, ResultPanel } from '../shared/ResultPanel';
 import { useCelebration } from '../shared/useCelebration';
 import type { Variant } from '../shared/useDailyGuess';
-import { buildRarerShare, DAILY_ROUNDS, dailyPairs, drawPair, matchPairs, RARER_ID, rarerSide, type Pair } from './rounds';
-import { finishMatch, touchMatch } from '../../lib/match';
+import { buildRarerShare, DAILY_ROUNDS, dailyPairs, drawPair, RARER_ID, rarerSide, type Pair } from './rounds';
 import { saveResult } from '../../lib/results';
 import { sourceKey, sourceShareTitle, sourceShareUrl, type PlaySource } from '../shared/source';
 
@@ -34,7 +33,7 @@ const KIND_ES: Record<string, string> = {
 };
 
 /**
- * With a `source` it plays an archive day (that day's exact 10 matchups) or a private match (10
+ * With a `source` it plays an archive day (that day's exact 10 matchups) instead (10
  * matchups fixed by the code), saved apart and never touching stats or streaks.
  */
 export function RarerGame({ variant, navigate, source }: { variant: Variant; navigate: (p: string) => void; source?: PlaySource }) {
@@ -42,13 +41,12 @@ export function RarerGame({ variant, navigate, source }: { variant: Variant; nav
   const lang = useLang();
   const kindName = (kind: string) => (lang === 'es' ? (KIND_ES[kind] ?? kind) : kind);
   const day = source?.kind === 'archive' ? source.day : utcDayNumber();
-  const matchCode = source?.kind === 'match' ? source.code : null;
   const progressKey = source ? sourceKey(RARER_ID, source) : null;
   const daily = useMemo(
-    () => (matchCode ? matchPairs(RARER_POOL, matchCode) : dailyPairs(rarerPoolForDay(day), day)),
-    [day, matchCode],
+    () => (dailyPairs(rarerPoolForDay(day), day)),
+    [day],
   );
-  /** Daily, archive and match games are 10 fixed rounds; practice is an endless run. */
+  /** Daily and archive games are 10 fixed rounds; practice is an endless run. */
   const fixed = variant === 'daily' || !!source;
   const isDaily = variant === 'daily' && !source;
 
@@ -70,10 +68,6 @@ export function RarerGame({ variant, navigate, source }: { variant: Variant; nav
     setJustFinished(false);
     setSeenResult(false);
   }, [variant, day, progressKey]);
-
-  useEffect(() => {
-    if (matchCode) touchMatch(RARER_ID, matchCode);
-  }, [matchCode]);
 
   const finished = fixed ? answers.length >= DAILY_ROUNDS : answers.includes(false);
   const pair: Pair = fixed ? daily[Math.min(answers.length, DAILY_ROUNDS - 1)]! : practicePair;
@@ -107,7 +101,6 @@ export function RarerGame({ variant, navigate, source }: { variant: Variant; nav
       if (progressKey) {
         writeJSON(progressKey, { answers: next });
         if (lastDaily && source?.kind === 'archive') saveResult(RARER_ID, day, { won: true, value: finalScore, via: 'archive' });
-        if (lastDaily && source?.kind === 'match') finishMatch(RARER_ID, source.code, { won: true, value: finalScore });
       } else if (variant === 'daily') {
         writeJSON('rarer:daily', { day, answers: next } satisfies DailySave);
         if (lastDaily) {

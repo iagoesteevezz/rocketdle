@@ -19,7 +19,7 @@ interface Props {
   open: boolean;
   onClose: () => void;
   variant: Variant;
-  /** Archive day or private match: no streak, different way out. */
+  /** Archive day: no streak, different way out. */
   source?: PlaySource;
   /** Ran out of guesses: same panel, framed as the answer reveal. */
   lost?: boolean;
@@ -140,7 +140,7 @@ export function WinSummary({
           </span>
         </button>
         {source ? (
-          <SourceNextAction source={source} modeId="classic" />
+          <SourceNextAction />
         ) : variant === 'practice' ? (
           <button className="btn btn--ghost" onClick={onPlayAgain}>
             <Shuffle size={18} /> {t({ en: 'Play another item', es: 'Jugar otro objeto' })}

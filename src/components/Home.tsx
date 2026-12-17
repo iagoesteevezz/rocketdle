@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Flame, Lock, Play, Shuffle, Users } from 'lucide-react';
+import { Check, Flame, Lock, Users } from 'lucide-react';
 import { MODES, type ModeDef } from '../modes/registry';
 import { MAX_GUESSES } from '../modes/shared/rules';
 import { readJSON, loadStats, liveStreak } from '../lib/storage';
@@ -49,7 +49,7 @@ const ART: Record<string, { src: string; className?: string }[]> = {
   ],
 };
 
-export function Home({ navigate }: { navigate: (path: string) => void }) {
+export function Home() {
   const t = useT();
   const lang = useLang();
   const [animate] = useState(() => {
@@ -64,7 +64,6 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
     backfillTodayResults();
     return solvedTotal();
   });
-  const classic = dailyState(MODES[0]!, today);
   const solvedCount = live.filter((m) => dailyState(m, today).status === 'solved').length;
 
   return (
@@ -89,19 +88,13 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
               es: `${live.length} juegos diarios hechos con objetos reales de Rocket League: atributos, siluetas de coches, explosiones de gol y duelos de rareza. Los mismos retos para todos, nuevos cada medianoche UTC.`,
             })}
           </p>
-          <div className="hero__actions">
-            <button className="btn btn--primary btn--lg" onClick={() => navigate('/classic')}>
-              <Play size={18} fill="currentColor" />{' '}
-              {classic.status === 'solved' || classic.status === 'lost'
-                ? t({ en: 'See today’s Classic', es: 'Ver el Clásico de hoy' })
-                : classic.status === 'playing'
-                  ? t({ en: 'Continue Classic', es: 'Seguir con el Clásico' })
-                  : t({ en: 'Play today’s Classic', es: 'Jugar el Clásico de hoy' })}
-            </button>
-            <button className="btn btn--ghost btn--lg" onClick={() => navigate('/classic/practice')}>
-              <Shuffle size={18} /> {t({ en: 'Practice', es: 'Práctica' })}
-            </button>
-          </div>
+          <p className="solved">
+            <Users size={20} aria-hidden="true" />
+            <span>
+              <b>{total.toLocaleString(lang === 'es' ? 'es-ES' : 'en-GB')}</b>{' '}
+              {t({ en: 'puzzles solved on the site', es: 'retos resueltos en total en el sitio' })}
+            </span>
+          </p>
           <dl className="hero__facts">
             <div>
               <dt>{t({ en: 'Puzzle', es: 'Reto' })}</dt>
@@ -123,14 +116,6 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
         </div>
         <DemoCard />
       </div>
-
-      <p className="solved">
-        <Users size={20} aria-hidden="true" />
-        <span>
-          <b>{total.toLocaleString(lang === 'es' ? 'es-ES' : 'en-GB')}</b>{' '}
-          {t({ en: 'puzzles solved on the site', es: 'retos resueltos en total en el sitio' })}
-        </span>
-      </p>
 
       <h2 className="section-title">{t({ en: 'Game modes', es: 'Modos de juego' })}</h2>
       <ul className="tiles">

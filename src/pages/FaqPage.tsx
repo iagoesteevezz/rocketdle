@@ -45,8 +45,8 @@ export default function FaqPage(_props: PageProps) {
         <>
           <p>
             {t({
-              en: 'Your streak stays alive as long as you solved that mode’s daily puzzle today or yesterday (UTC). It resets if a whole UTC day goes by without a win, or if you run out of turns. Each mode has its own streak, and practice never counts.',
-              es: 'Tu racha sigue viva mientras hayas resuelto el reto diario de ese modo hoy o ayer (UTC). Se reinicia si pasa un día UTC entero sin ganar o si te quedas sin turnos. Cada modo tiene su propia racha y la práctica nunca cuenta.',
+              en: 'Your streak stays alive as long as you solved that mode’s daily puzzle today or yesterday (UTC). It resets if a whole UTC day goes by without a win, or if you run out of turns. Each mode has its own streak, and practice never counts. Your rank uses one overall streak with freezes and hibernation, explained on the My streak page.',
+              es: 'Tu racha sigue viva mientras hayas resuelto el reto diario de ese modo hoy o ayer (UTC). Se reinicia si pasa un día UTC entero sin ganar o si te quedas sin turnos. Cada modo tiene su propia racha y la práctica nunca cuenta. Tu rango usa una racha general con congelaciones e hibernación, explicada en Mi racha.',
             })}
           </p>
           <p>
@@ -77,16 +77,11 @@ export default function FaqPage(_props: PageProps) {
       q: t({ en: 'Can I play against my friends?', es: '¿Puedo jugar contra mis amigos?' }),
       a: (
         <p>
-          {t({ en: 'Yes, two ways. ', es: 'Sí, de dos formas. ' })}
-          <PageLink to="/match">{t({ en: 'Private matches', es: 'Partidas privadas' })}</PageLink>
-          {t({
-            en: ' let your group play the same puzzle of your own. ',
-            es: ' permiten que tu grupo juegue un mismo reto vuestro. ',
-          })}
+          {t({ en: 'Yes. ', es: 'Sí. ' })}
           <PageLink to="/versus">{t({ en: 'Versus friends', es: 'Versus amigos' })}</PageLink>
           {t({
-            en: ' puts your results side by side. Neither needs an account: you share a link.',
-            es: ' pone vuestros resultados cara a cara. Ninguno necesita cuenta: basta con compartir un enlace.',
+            en: ' puts your results side by side. No account needed: you share a link.',
+            es: ' pone vuestros resultados cara a cara. No hace falta cuenta: basta con compartir un enlace.',
           })}
         </p>
       ),

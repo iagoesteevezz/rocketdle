@@ -10,6 +10,7 @@ import { GAMES } from '../modes/games';
 import { MODES, type ModeDef } from '../modes/registry';
 import { MAX_GUESSES } from '../modes/shared/rules';
 import { archiveKey, formatDay, LAUNCH_DAY } from '../modes/shared/source';
+import { ExploreTabs } from './explore/ExploreTabs';
 import { PageShell } from './PageShell';
 import type { PageProps } from './registry';
 import './archive.css';
@@ -105,6 +106,7 @@ function ArchiveList() {
         es: 'Todos los Rocketdle desde el lanzamiento, con el reto exacto de cada día. Repite los que te perdiste: las partidas del archivo nunca tocan tus estadísticas ni tu racha.',
       })}
     >
+      <ExploreTabs current="archive" />
       {pastDays > 0 && (
         <dl className="arc-summary">
           <div>

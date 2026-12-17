@@ -23,20 +23,17 @@ beforeEach(() => {
 
 const DAY = 20810;
 
-describe('archive & match storage', () => {
+describe('archive storage', () => {
   it('never shares a key with the daily save', () => {
     for (const mode of ['classic', 'silhouette', 'explosion', 'rarer']) {
       expect(archiveKey(mode, DAY)).not.toBe(dailyKey(mode));
       expect(sourceKey(mode, { kind: 'archive', day: DAY })).toBe(`${mode}:archive:${DAY}`);
-      expect(sourceKey(mode, { kind: 'match', code: 'K7Q2XM' })).toBe(`${mode}:match:K7Q2XM`);
     }
   });
 
-  it('share text names the archive day or the match and links back to it', () => {
+  it('share text names the archive day and links back to it', () => {
     expect(sourceShareTitle({ kind: 'archive', day: 20804 }, 'Classic', '🚀')).toBe('Rocketdle #1 · Classic (Archive) 🚀');
-    expect(sourceShareTitle({ kind: 'match', code: 'K7Q2XM' }, 'Silhouette', '🚗')).toContain('Private match K7Q2XM');
     expect(sourceShareUrl({ kind: 'archive', day: DAY }, 'classic', 'https://x/rocketdle/')).toBe(`https://x/rocketdle/#/archive/classic/${DAY}`);
-    expect(sourceShareUrl({ kind: 'match', code: 'AB12CD' }, 'rarer', 'https://x/')).toBe('https://x/#/match/rarer/AB12CD');
   });
 });
 

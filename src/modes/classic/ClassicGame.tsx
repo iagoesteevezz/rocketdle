@@ -22,7 +22,7 @@ import { TYPE_NAME } from '../../pages/explore/labels';
 interface Props {
   variant: Variant;
   navigate: (path: string) => void;
-  /** Archive day or private match instead of today's daily / practice. */
+  /** Archive day instead of today's daily / practice. */
   source?: PlaySource;
 }
 
@@ -128,12 +128,7 @@ export function ClassicGame({ variant, navigate, source }: Props) {
                 en: `That day’s secret item out of ${pool.length}. Replays never touch your streak.`,
                 es: `El objeto secreto de ese día, entre ${pool.length}. Las repeticiones no tocan tu racha.`,
               })
-            : source?.kind === 'match'
-              ? t({
-                  en: 'One secret item for everyone with this link. No stats, just bragging rights.',
-                  es: 'Un objeto secreto para todos los que tengan este enlace. Sin estadísticas, solo para presumir.',
-                })
-              : variant === 'daily'
+            : variant === 'daily'
                 ? t({
                     en: `One secret item out of ${pool.length}, the same for every player.`,
                     es: `Un objeto secreto entre ${pool.length}, el mismo para todos los jugadores.`,

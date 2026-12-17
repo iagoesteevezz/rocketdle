@@ -10,7 +10,7 @@ import type { Variant } from './useDailyGuess';
 interface Props {
   modeId: string;
   variant: Variant;
-  /** Archive day or private match: swaps the scoreboard clock and the Daily / Practice switch. */
+  /** Archive day: swaps the scoreboard clock and the Daily / Practice switch. */
   source?: PlaySource;
   navigate: (path: string) => void;
   title: string;

@@ -2,10 +2,9 @@
 .solved {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 10px;
   width: fit-content;
-  margin: 8px auto 28px;
+  margin: 0 0 24px;
   padding: 14px 24px;
   background: var(--pitch);
   border: 1px solid var(--line-strong);

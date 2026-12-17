@@ -1,7 +1,7 @@
 import { readJSON, writeJSON } from './storage';
 
 /**
- * Per-day results log, one entry per finished DAILY or ARCHIVE puzzle (never practice or private matches).
+ * Per-day results log, one entry per finished DAILY or ARCHIVE puzzle (never practice).
  * Stored under `results:<modeId>` as { [day]: DayResult }. Used by the streak calendar, the archive list,
  * "my statistics" and versus. Stats (storage.ts) remain the source of truth for streak counters.
  */
@@ -18,6 +18,9 @@ export interface DayResult {
 
 export type ResultsLog = Record<string, DayResult>;
 
+/** Fired on window after a puzzle is logged. */
+export const RESULTS_EVENT = 'rocketdle:results';
+
 const key = (modeId: string) => `results:${modeId}`;
 
 export function loadResults(modeId: string): ResultsLog {
@@ -29,6 +32,7 @@ export function saveResult(modeId: string, day: number, result: Omit<DayResult, 
   const log = loadResults(modeId);
   if (log[day]) return;
   writeJSON(key(modeId), { ...log, [day]: { ...result, at: Date.now() } });
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(RESULTS_EVENT));
 }
 
 export function resultFor(modeId: string, day: number): DayResult | null {

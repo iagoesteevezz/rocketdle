@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Modal } from './Modal';
-import { liveStreak, loadStats, saveStats, EMPTY_STATS, type Settings } from '../lib/storage';
-import { utcDayNumber } from '../lib/seed';
+import { saveStats, writeJSON, EMPTY_STATS, type Settings } from '../lib/storage';
 import { modeById, MODES } from '../modes/registry';
 import { useLang, useT } from '../lib/i18n';
 import { LangSelect, NotifySwitch, ThemePills } from './SiteControls';
@@ -106,69 +105,6 @@ export function HelpModal({ open, onClose, modeId = 'classic' }: { open: boolean
   );
 }
 
-export function StatsModal({ open, onClose, modeId = 'classic' }: { open: boolean; onClose: () => void; modeId?: string }) {
-  const t = useT();
-  const lang = useLang();
-  const mode = modeById(modeId) ?? MODES[0]!;
-  const byScore = mode.resultLabel === 'score';
-  const stats = loadStats(mode.id);
-  const today = utcDayNumber();
-  const buckets = Object.entries(stats.distribution)
-    .map(([k, v]) => [Number(k), v] as const)
-    .sort((a, b) => a[0] - b[0]);
-  const max = Math.max(1, ...buckets.map(([, v]) => v));
-  const avg = stats.wins ? (stats.totalGuesses / stats.wins).toLocaleString(lang === 'es' ? 'es-ES' : 'en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '–';
-
-  return (
-    <Modal open={open} onClose={onClose} title={t({ en: `Statistics · ${mode.title}`, es: `Estadísticas · ${t(mode.name)}` })}>
-      <dl className="stat-grid">
-        <div>
-          <dd>{stats.played}</dd>
-          <dt>{t({ en: 'Played', es: 'Jugadas' })}</dt>
-        </div>
-        <div>
-          <dd>{stats.wins}</dd>
-          <dt>{byScore ? t({ en: 'Finished', es: 'Acabadas' }) : t({ en: 'Solved', es: 'Resueltas' })}</dt>
-        </div>
-        <div>
-          <dd>{avg}</dd>
-          <dt>{byScore ? t({ en: 'Avg. score', es: 'Nota media' }) : t({ en: 'Avg. guesses', es: 'Media' })}</dt>
-        </div>
-        <div>
-          <dd>{liveStreak(stats, today)}</dd>
-          <dt>{t({ en: 'Streak', es: 'Racha' })}</dt>
-        </div>
-        <div>
-          <dd>{stats.maxStreak}</dd>
-          <dt>{t({ en: 'Best streak', es: 'Mejor racha' })}</dt>
-        </div>
-      </dl>
-      <h3 className="dist-title">
-        {byScore ? t({ en: 'Score distribution', es: 'Distribución de notas' }) : t({ en: 'Guess distribution', es: 'Distribución de intentos' })}
-      </h3>
-      {buckets.length === 0 ? (
-        <p className="muted">
-          {t({
-            en: `Finish your first daily ${mode.title} puzzle to see your distribution.`,
-            es: `Termina tu primer reto diario de ${t(mode.name)} para ver tu distribución.`,
-          })}
-        </p>
-      ) : (
-        <ol className="dist">
-          {buckets.map(([guesses, count]) => (
-            <li key={guesses}>
-              <span className="dist__label">{guesses}</span>
-              <span className="dist__bar" style={{ width: `${Math.max(8, (count / max) * 100)}%` }}>
-                {count}
-              </span>
-            </li>
-          ))}
-        </ol>
-      )}
-    </Modal>
-  );
-}
-
 export function SettingsModal({
   open,
   onClose,
@@ -238,6 +174,7 @@ export function SettingsModal({
                   for (const m of MODES) {
                     saveStats(m.id, EMPTY_STATS);
                     saveStats(`${m.id}-practice`, EMPTY_STATS);
+                    writeJSON(`results:${m.id}`, {}); // streak and rank start over too
                   }
                   setConfirmReset(false);
                 }}

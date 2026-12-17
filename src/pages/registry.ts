@@ -21,7 +21,6 @@ export interface PageDef {
 
 export const PAGES: PageDef[] = [
   { slug: 'archive', title: 'Past days', column: 'play', component: lazy(() => import('./ArchivePage')) },
-  { slug: 'match', title: 'Private matches', column: 'play', component: lazy(() => import('./MatchPage')) },
 
   { slug: 'codex', title: 'Codex', column: 'explore', component: lazy(() => import('./CodexPage')) },
   { slug: 'yesterday', title: "Yesterday's answers", column: 'explore', component: lazy(() => import('./YesterdayPage')) },
@@ -29,6 +28,7 @@ export const PAGES: PageDef[] = [
   { slug: 'my-stats', title: 'My statistics', column: 'explore', component: lazy(() => import('./MyStatsPage')) },
   { slug: 'streak', title: 'My streak', column: 'explore', component: lazy(() => import('./StreakPage')) },
 
+  { slug: 'news', title: "What's new", column: 'help', component: lazy(() => import('./NewsPage')) },
   { slug: 'how-to-play', title: 'How to play', column: 'help', component: lazy(() => import('./HowToPlayPage')) },
   { slug: 'faq', title: 'FAQ', column: 'help', component: lazy(() => import('./FaqPage')) },
   { slug: 'feedback', title: 'Feedback & bugs', column: 'help', component: lazy(() => import('./FeedbackPage')) },

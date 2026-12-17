@@ -7,7 +7,7 @@ export interface SettingsCtx {
   /** Hash-router navigation, e.g. navigate('/codex'). */
   navigate: (path: string) => void;
   /** Opens one of the app dialogs from anywhere (footer, pages). */
-  openDialog: (d: 'help' | 'stats' | 'settings') => void;
+  openDialog: (d: 'help' | 'settings') => void;
 }
 
 export const SettingsContext = createContext<SettingsCtx>({

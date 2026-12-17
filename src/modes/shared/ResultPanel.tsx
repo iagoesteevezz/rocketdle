@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { CalendarDays, Check, Plus, Share2, Shuffle, Swords } from 'lucide-react';
+import { CalendarDays, Check, Share2, Shuffle, Swords } from 'lucide-react';
 import { AuthorCard } from '../../components/AuthorCard';
 import { Countdown } from '../../components/Countdown';
 import { CountUp } from '../../components/CountUp';
@@ -12,10 +12,8 @@ import './source.css';
 
 export interface ResultProps {
   variant: Variant;
-  /** Archive day or private match: different ways out, no countdown. */
+  /** Archive day: different ways out, no countdown. */
   source?: PlaySource;
-  /** Needed with `source` (links back to the right mode). */
-  modeId?: string;
   visual: ReactNode;
   eyebrow: string;
   name: string;
@@ -53,16 +51,12 @@ export function ChallengeLink() {
   );
 }
 
-/** Second button for archive days and private matches. */
-export function SourceNextAction({ source, modeId }: { source: PlaySource; modeId: string }) {
+/** Second button for archive days. */
+export function SourceNextAction() {
   const t = useT();
-  return source.kind === 'archive' ? (
+  return (
     <a className="btn btn--ghost" href="#/archive">
       <CalendarDays size={18} /> {t({ en: 'Back to past days', es: 'Volver al archivo' })}
-    </a>
-  ) : (
-    <a className="btn btn--ghost" href={`#/match/${modeId}`}>
-      <Plus size={18} /> {t({ en: 'New match', es: 'Nueva partida' })}
     </a>
   );
 }
@@ -71,7 +65,6 @@ export function SourceNextAction({ source, modeId }: { source: PlaySource; modeI
 export function ResultPanel({
   variant,
   source,
-  modeId = '',
   visual,
   eyebrow,
   name,
@@ -128,7 +121,7 @@ export function ResultPanel({
           </span>
         </button>
         {source ? (
-          <SourceNextAction source={source} modeId={modeId} />
+          <SourceNextAction />
         ) : variant === 'practice' ? (
           <button className="btn btn--ghost" onClick={onPlayAgain}>
             <Shuffle size={18} /> {t({ en: 'Play another round', es: 'Jugar otra ronda' })}

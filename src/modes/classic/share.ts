@@ -20,7 +20,7 @@ export function buildShareText(opts: {
   /** Ran out of guesses without finding it. */
   lost?: boolean;
   url: string;
-  /** Overrides the first line (archive days, private matches). */
+  /** Overrides the first line (archive days). */
   title?: string;
   lang?: Lang;
 }): string {
