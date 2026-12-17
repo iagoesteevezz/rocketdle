@@ -1,8 +1,8 @@
-name: Test and notify the site
-
-# Rocketdle isn't published from this repo. It's built by the workflow of
-# iagoesteevezz/iagoesteevezz.github.io, which runs when this one sends a
-# "rocketdle-updated" event. This job only checks the code and sends that event.
+# Publishes Rocketdle to GitHub Pages on every push to main.
+# It ends up at https://iagoestevez.com/rocketdle/ because the custom domain is set on
+# iagoesteevezz.github.io and GitHub serves every project repo's Pages under it.
+# One-time setup: Settings -> Pages -> Source: "GitHub Actions" (and no custom domain here).
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -11,38 +11,35 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: notify-site
+  group: pages
   cancel-in-progress: true
 
 jobs:
-  check:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      - run: npm run build # base path /rocketdle/ comes from vite.config.ts
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
-  notify:
-    needs: check
+  deploy:
+    needs: build
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # Needs a fine-grained token (DEPLOY_TOKEN) with Contents: read & write on iagoesteevezz.github.io
-      - name: Trigger the site build
-        env:
-          GH_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
-        run: |
-          curl -sSf -X POST \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/iagoesteevezz/iagoesteevezz.github.io/dispatches \
-            -d '{"event_type":"rocketdle-updated"}'
-          echo "Site build requested."
+      - id: deployment
+        uses: actions/deploy-pages@v4
