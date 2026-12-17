@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { ITEMS, ITEMS_BY_ID } from '../data/items';
+import { ITEMS, ITEMS_BY_ID, LEGACY_IDS, LEGACY_LAST_DAY } from '../data/items';
+import { dailyAnswer } from '../modes/classic/useClassicGame';
 import { compareItems } from '../modes/classic/compare';
 import { buildShareText } from '../modes/classic/share';
 import { searchItems } from './search';
@@ -18,14 +19,24 @@ describe('daily seed', () => {
   });
 
   it('uses every item once per cycle and never repeats on consecutive days', () => {
+    const pool = ITEMS.slice(0, 60);
     const start = 30_000;
-    const len = ITEMS.length;
+    const len = pool.length;
     const firstCycleStart = Math.ceil(start / len) * len;
-    const ids = Array.from({ length: len }, (_, i) => pickForDay(ITEMS, firstCycleStart + i, 's').id);
+    const ids = Array.from({ length: len }, (_, i) => pickForDay(pool, firstCycleStart + i, 's').id);
     expect(new Set(ids).size).toBe(len);
     for (let d = start; d < start + len * 5; d++) {
-      expect(pickForDay(ITEMS, d, 's').id).not.toBe(pickForDay(ITEMS, d + 1, 's').id);
+      expect(pickForDay(pool, d, 's').id).not.toBe(pickForDay(pool, d + 1, 's').id);
     }
+  });
+
+  it('keeps days already played on the launch catalogue, then switches to the big one', () => {
+    expect(ITEMS.filter((i) => LEGACY_IDS.has(i.id))).toHaveLength(LEGACY_IDS.size);
+    for (let d = LEGACY_LAST_DAY - 3; d <= LEGACY_LAST_DAY; d++) expect(LEGACY_IDS.has(dailyAnswer(d).id)).toBe(true);
+    // From the next day on, answers come from the full answer pool (Rare or better, not Limited).
+    const later = Array.from({ length: 30 }, (_, i) => dailyAnswer(LEGACY_LAST_DAY + 1 + i));
+    expect(later.every((i) => i.answer)).toBe(true);
+    expect(later.some((i) => !LEGACY_IDS.has(i.id))).toBe(true);
   });
 
   it('counts down to the next UTC midnight', () => {
@@ -39,25 +50,21 @@ describe('compareItems', () => {
     expect(Object.values(r).every((c) => c.status === 'correct')).toBe(true);
   });
 
-  it('gives arrows and partials for rarity and year', () => {
-    // Octane: Body Common 2015 Starter  vs  Fennec: Body Import 2020 Item Shop
+  it('gives arrows and partials for rarity and release order', () => {
+    // Octane (#23, Common) vs Fennec (#4284, Import): same type, secret rarer and added later
     const r = compareItems(byName('Octane'), byName('Fennec'));
     expect(r.type.status).toBe('correct');
     expect(r.rarity).toEqual({ status: 'wrong', direction: 'up' });
-    expect(r.year).toEqual({ status: 'wrong', direction: 'up' });
-    expect(r.source.status).toBe('wrong'); // Free vs Purchase
+    expect(r.added).toEqual({ status: 'wrong', direction: 'up' });
 
-    const y = compareItems(byName('Dominus GT'), byName('Endo')); // 2016 vs 2017, Crate vs Crate
-    expect(y.year).toEqual({ status: 'partial', direction: 'up' });
-    expect(y.source.status).toBe('correct');
+    // Hellfire (#1908) vs Fireworks (#1905): added at the same time, secret slightly earlier
+    const y = compareItems(byName('Hellfire'), byName('Fireworks'));
+    expect(y.added).toEqual({ status: 'partial', direction: 'down' });
   });
 
-  it('uses groups for partial type/source matches', () => {
-    const r = compareItems(byName('Hellfire'), byName('Gold Rush')); // GE vs Boost, Crate vs Reward
-    expect(r.type.status).toBe('partial');
-    expect(r.source.status).toBe('wrong');
-    const s = compareItems(byName('Interstellar'), byName('Zomba')); // Blueprint vs Crate
-    expect(s.source.status).toBe('partial');
+  it('uses families for partial type matches', () => {
+    expect(compareItems(byName('Hellfire'), byName('Gold Rush')).type.status).toBe('partial'); // GE vs Boost
+    expect(compareItems(byName('Hellfire'), byName('Octane')).type.status).toBe('wrong'); // GE vs Body
   });
 });
 
@@ -90,7 +97,7 @@ describe('share text', () => {
     const text = buildShareText({ puzzle: 7, results, url: 'https://x.test' });
     expect(text).toContain('Rocketdle #7');
     expect(text).toContain('Solved in 2 guesses');
-    expect(text).toContain('🟩🟩🟩🟩🟩🟩');
+    expect(text).toContain('🟩🟩🟩🟩🟩\n'); // one square per attribute (5)
     expect(text).not.toContain('Fennec');
   });
 });

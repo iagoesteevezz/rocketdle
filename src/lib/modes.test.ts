@@ -1,7 +1,9 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BODIES, EXPLOSIONS, RARER_POOL } from '../data/pools';
+import { LEGACY_LAST_DAY } from '../data/items';
+import { BODIES, EXPLOSIONS, RARER_POOL, rarerPoolForDay } from '../data/pools';
+import { dailyAnswer } from '../modes/classic/useClassicGame';
 import { buildRarerShare, DAILY_ROUNDS, dailyPairs, rank, rarerSide } from '../modes/rarer/rounds';
 import { buildGuessShare } from '../modes/shared/share';
 import { pickForDay } from './seed';
@@ -32,6 +34,21 @@ describe('mode pools', () => {
     expect(pickForDay(BODIES, day, 'rocketdle-silhouette').id).toBe(pickForDay(BODIES, day, 'rocketdle-silhouette').id);
     const week = Array.from({ length: 7 }, (_, i) => pickForDay(EXPLOSIONS, day + i, 'rocketdle-explosion').id);
     expect(new Set(week).size).toBe(7);
+  });
+});
+
+describe('catalogue expansion keeps puzzles already played', () => {
+  it('Classic on 2026-12-17 is still Gold Rush', () => {
+    expect(dailyAnswer(LEGACY_LAST_DAY).name).toBe('Gold Rush');
+  });
+
+  it('Higher or Lower on 2026-12-17 still opens with Seal the Goal vs Road Hog XL', () => {
+    const [a, b] = dailyPairs(rarerPoolForDay(LEGACY_LAST_DAY), LEGACY_LAST_DAY)[0]!;
+    expect([a.name, b.name]).toEqual(['Seal the Goal', 'Road Hog XL']);
+  });
+
+  it('later days use the much bigger pools', () => {
+    expect(rarerPoolForDay(LEGACY_LAST_DAY + 1).length).toBeGreaterThan(rarerPoolForDay(LEGACY_LAST_DAY).length * 3);
   });
 });
 

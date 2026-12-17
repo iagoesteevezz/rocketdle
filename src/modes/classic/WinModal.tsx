@@ -63,7 +63,7 @@ export function WinSummary({
           <p className="win__name">{secret.name}</p>
           <p className="win__meta">
             {secret.type}, <span className={`rarity-text ${rarityClass(secret.rarity)}`}>{secret.rarity}</span>,{' '}
-            {secret.year}
+            #{secret.id}
           </p>
         </div>
       </div>

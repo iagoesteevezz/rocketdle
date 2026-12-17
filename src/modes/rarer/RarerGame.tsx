@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { RARER_POOL } from '../../data/pools';
+import { RARER_POOL, rarerPoolForDay } from '../../data/pools';
 import { rarityClass } from '../../components/ItemIcon';
 import { motionEnabled } from '../../lib/motion';
 import { puzzleNumber, utcDayNumber } from '../../lib/seed';
@@ -19,7 +19,7 @@ const REVEAL_MS = 1150;
 
 export function RarerGame({ variant, navigate }: { variant: Variant; navigate: (p: string) => void }) {
   const day = utcDayNumber();
-  const daily = useMemo(() => dailyPairs(RARER_POOL, day), [day]);
+  const daily = useMemo(() => dailyPairs(rarerPoolForDay(day), day), [day]);
 
   // Daily answers are saved; practice is an endless run until the first miss.
   const [answers, setAnswers] = useState<boolean[]>(() => loadDaily(variant, day));

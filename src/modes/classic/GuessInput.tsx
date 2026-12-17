@@ -97,7 +97,7 @@ export function GuessInput<T extends Searchable>({
           aria-activedescendant={showList ? activeId : undefined}
           aria-autocomplete="list"
           aria-label={`Guess the ${noun}`}
-          placeholder={disabled ? 'Solved! Come back tomorrow' : `Type a ${noun} name…`}
+          placeholder={disabled ? 'Solved! Come back tomorrow' : `Type ${/^[aeiou]/i.test(noun) ? 'an' : 'a'} ${noun} name…`}
           value={query}
           disabled={disabled}
           autoComplete="off"

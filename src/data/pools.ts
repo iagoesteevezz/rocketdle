@@ -4,8 +4,7 @@
  */
 import bodiesJson from './bodies.json';
 import explosionsJson from './explosions.json';
-import IMAGES from './images.json';
-import { ITEMS, RARITIES, type Rarity } from './items';
+import { ITEMS, ITEMS_BY_ID, LEGACY_IDS, LEGACY_LAST_DAY, RARITIES, type Rarity, type RLItem } from './items';
 
 export interface PoolItem {
   id: number;
@@ -53,12 +52,11 @@ const KIND_LABEL: Record<string, string> = { Body: 'Car body', 'Rocket Boost': '
  * Everything with a real picture and a ladder rarity, for Higher or Lower.
  * Limited is left out: it is not "rarer" than Black Market in any meaningful way.
  */
-export const RARER_POOL: readonly PoolItem[] = (() => {
+function rarerPool(items: readonly RLItem[]): PoolItem[] {
   const byId = new Map<number, PoolItem>();
   for (const p of [...BODIES, ...EXPLOSIONS]) byId.set(p.id, p);
-  const kinds = IMAGES as Record<string, string | undefined>;
-  for (const item of ITEMS) {
-    if (kinds[item.id] !== 'icon' || byId.has(item.id)) continue;
+  for (const item of items) {
+    if (byId.has(item.id)) continue;
     byId.set(item.id, {
       id: item.id,
       name: item.name,
@@ -68,4 +66,33 @@ export const RARER_POOL: readonly PoolItem[] = (() => {
     });
   }
   return [...byId.values()].filter((p) => p.rarity !== 'Limited').sort((a, b) => a.id - b.id);
-})();
+}
+
+/**
+ * Catalogue items with a real render. Left out: goal explosions (the curated EXPLOSIONS list above
+ * already has the good ones, without esports logos) and Very Rare antennas/toppers, which are
+ * almost all sports-team flags, caps and helmets.
+ */
+export const RARER_POOL: readonly PoolItem[] = rarerPool(
+  ITEMS.filter(
+    (i) =>
+      i.img === 'icon' &&
+      i.type !== 'Goal Explosion' &&
+      !((i.type === 'Antenna' || i.type === 'Topper') && i.rarity === 'Very Rare'),
+  ),
+);
+
+/**
+ * The pool exactly as it was at launch (the 73 hand-picked items that had a render), so the
+ * matchups of days up to LEGACY_LAST_DAY never change.
+ */
+const LEGACY_RENDERED = new Set(
+  [...LEGACY_IDS].filter(
+    (id) =>
+      ![25, 30, 31, 2070, 376, 731, 822, 825, 1580, 1656].includes(id) && // no image back then
+      ITEMS_BY_ID.get(id)?.type !== 'Decal', // decals were masks, not renders
+  ),
+);
+export const LEGACY_RARER_POOL: readonly PoolItem[] = rarerPool(ITEMS.filter((i) => LEGACY_RENDERED.has(i.id)));
+
+export const rarerPoolForDay = (day: number) => (day <= LEGACY_LAST_DAY ? LEGACY_RARER_POOL : RARER_POOL);

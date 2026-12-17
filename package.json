@@ -9,10 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "items:check": "node scripts/sync-items.ts",
-    "items:candidates": "node scripts/sync-items.ts --candidates",
-    "items:images": "node scripts/fetch-images.ts",
-    "modes:build": "node scripts/build-modes.ts"
+    "modes:build": "node scripts/build-modes.ts",
+    "items:build": "node scripts/build-classic.ts"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",

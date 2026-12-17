@@ -13,8 +13,8 @@ function valueOf(item: RLItem, key: AttributeKey): string {
     case 'paintable':
     case 'tradable':
       return item[key] ? 'Yes' : 'No';
-    case 'year':
-      return String(item.year);
+    case 'added':
+      return `#${item.id}`;
     default:
       return item[key];
   }
@@ -49,10 +49,10 @@ function AttributeCell({ item, k, cell, index, reveal }: { item: RLItem; k: Attr
   const value = valueOf(item, k);
   const dir = cell.direction;
   const label = `${ATTRIBUTE_META[k].label}: ${value}, ${STATUS_LABEL[cell.status]}${dir ? `, secret is ${dir === 'up' ? 'higher' : 'lower'}` : ''}`;
-  const title = k === 'source' && item.series ? `${value} — ${item.series}` : undefined;
+  const title = k === 'added' ? 'Product number: a higher number means it was added to the game later' : undefined;
   return (
     <Cell index={index} reveal={reveal} className={`cell--${cell.status}`} label={label}>
-      <span className={`cell__value ${k === 'year' ? 'cell__value--mono' : ''}`} title={title}>
+      <span className={`cell__value ${k === 'added' ? 'cell__value--mono' : ''}`} title={title}>
         {value}
       </span>
       {dir && (
