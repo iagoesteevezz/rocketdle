@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CalendarDays, Shuffle, SkipForward } from 'lucide-react';
+import { CalendarDays, Shuffle } from 'lucide-react';
 import { CLASSIC_ITEMS, itemLabel } from '../../data/items';
 import { ItemIcon, rarityClass } from '../../components/ItemIcon';
 import { liveStreak } from '../../lib/storage';
@@ -11,6 +11,8 @@ import { Clues } from './Clues';
 import { GuessInput } from './GuessInput';
 import { GuessTable } from './GuessTable';
 import { guessPool, useClassicGame, type Variant } from './useClassicGame';
+import { MAX_GUESSES } from '../shared/rules';
+import { SkipRow } from '../shared/SkipRow';
 import { WinModal, WinSummary } from './WinModal';
 
 interface Props {
@@ -28,24 +30,26 @@ export function ClassicGame({ variant, navigate }: Props) {
   /** True once the fresh-win sequence (flip → goal burst → modal) has played. */
   const [celebrated, setCelebrated] = useState(false);
   const freshWin = game.won && game.revealId === game.secret.id;
+  const freshEnd = freshWin || game.freshLoss;
 
+  // Win: flip → goal burst → modal. Loss: flip → modal with the answer (no burst).
   useEffect(() => {
-    if (!freshWin) return;
+    if (!freshEnd) return;
     const motion = motionEnabled();
     const flipDone = motion ? (ATTRIBUTES.length + 1) * REVEAL_STAGGER_MS + REVEAL_FLIP_MS : 0;
     const timers = [
-      window.setTimeout(() => motion && setBurst(true), flipDone),
+      window.setTimeout(() => motion && freshWin && setBurst(true), flipDone),
       window.setTimeout(
         () => {
           setWinOpen(true);
           setCelebrated(true);
         },
-        flipDone + (motion ? BURST_MS * 0.55 : 0),
+        flipDone + (motion && freshWin ? BURST_MS * 0.55 : 200),
       ),
       window.setTimeout(() => setBurst(false), flipDone + BURST_MS + 400),
     ];
     return () => timers.forEach(window.clearTimeout);
-  }, [freshWin]);
+  }, [freshEnd, freshWin]);
 
   useEffect(() => {
     setWinOpen(false);
@@ -53,16 +57,17 @@ export function ClassicGame({ variant, navigate }: Props) {
     setBurst(false);
   }, [variant, game.secret.id]);
 
-  const showSummary = game.won && !winOpen && (!freshWin || celebrated);
+  const showSummary = game.over && !winOpen && (!freshEnd || celebrated);
   const streak = variant === 'daily' ? liveStreak(game.stats, game.day) : game.stats.currentStreak;
   // Hold the scoreboard's streak until the celebration, so it doesn't spoil the reveal.
   const [shownStreak, setShownStreak] = useState(streak);
   useEffect(() => {
-    if (!freshWin || celebrated) setShownStreak(streak);
-  }, [streak, freshWin, celebrated]);
+    if (!freshEnd || celebrated) setShownStreak(streak);
+  }, [streak, freshEnd, celebrated]);
 
   const winProps = {
     variant,
+    lost: game.lost,
     secret: game.secret,
     guesses: game.guesses,
     puzzle: game.puzzle,
@@ -80,7 +85,13 @@ export function ClassicGame({ variant, navigate }: Props) {
 
   return (
     <section className="game" aria-labelledby="game-title">
-      <Scoreboard variant={variant} puzzle={game.puzzle} guesses={game.guesses.length} streak={shownStreak} />
+      <Scoreboard
+        variant={variant}
+        puzzle={game.puzzle}
+        guesses={game.guesses.length}
+        scoreLabel={`of ${MAX_GUESSES}`}
+        streak={shownStreak}
+      />
 
       <div className="game__intro">
         <h1 id="game-title" className="game__title">
@@ -102,7 +113,7 @@ export function ClassicGame({ variant, navigate }: Props) {
       </div>
 
       {showSummary ? (
-        <div className="card card--win">
+        <div className={`card ${game.lost ? 'card--lost' : 'card--win'}`}>
           <WinSummary {...winProps} />
         </div>
       ) : (
@@ -110,7 +121,7 @@ export function ClassicGame({ variant, navigate }: Props) {
           items={pool}
           exclude={game.guessedIds}
           onSubmit={game.submit}
-          disabled={game.won}
+          disabled={game.over}
           renderIcon={(item) => <ItemIcon item={item} size={36} />}
           renderLabel={itemLabel}
           renderMeta={(item) => (
@@ -121,18 +132,11 @@ export function ClassicGame({ variant, navigate }: Props) {
         />
       )}
 
-      {!game.won && (
-        <div className="skip-row">
-          <button className="btn btn--ghost btn--sm" onClick={game.skip}>
-            <SkipForward size={16} /> Skip this guess
-          </button>
-          <span className="skip-row__hint">No idea? Use up a turn without naming an item. Hints unlock sooner.</span>
-        </div>
-      )}
+      {!game.over && <SkipRow turns={game.guesses.length} onSkip={game.skip} />}
 
-      <Clues secret={game.secret} guesses={game.guesses.length} won={game.won} />
+      <Clues secret={game.secret} guesses={game.guesses.length} won={game.over} />
 
-      {variant === 'practice' && !game.won && game.guesses.length > 0 && (
+      {variant === 'practice' && !game.over && game.guesses.length > 0 && (
         <p className="game__count">
           <button className="link-btn" onClick={game.newPractice}>
             Give up and draw another item

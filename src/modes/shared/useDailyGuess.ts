@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { pickForDay, puzzleNumber, utcDayNumber } from '../../lib/seed';
-import { liveStreak, loadStats, readJSON, recordWin, saveStats, writeJSON, type Stats } from '../../lib/storage';
+import { liveStreak, loadStats, readJSON, recordLoss, recordWin, saveStats, writeJSON, type Stats } from '../../lib/storage';
+import { MAX_GUESSES, nextSkipId } from './rules';
 
 export type Variant = 'daily' | 'practice';
 
@@ -55,18 +56,22 @@ export function useDailyGuess<T extends { id: number }>(modeId: string, pool: re
   const byId = useMemo(() => new Map(pool.map((p) => [p.id, p])), [pool]);
   const guesses = useMemo(() => guessIds.map((id) => byId.get(id)).filter((p): p is T => !!p), [guessIds, byId]);
   const won = guessIds.includes(secret.id);
+  const lost = !won && guessIds.length >= MAX_GUESSES;
+  const over = won || lost;
 
-  const submit = useCallback(
-    (item: T) => {
-      if (won || guessIds.includes(item.id)) return;
-      const next = [...guessIds, item.id];
+  /** Adds one turn (a guess or a skip), saves it and updates the stats. */
+  const record = useCallback(
+    (id: number) => {
+      const next = [...guessIds, id];
       setGuessIds(next);
-      setRevealId(item.id);
+      setRevealId(id);
 
       let s = stats;
       if (guessIds.length === 0) s = { ...s, played: s.played + 1 };
-      if (item.id === secret.id) {
+      if (id === secret.id) {
         s = variant === 'daily' ? recordWin(s, day, next.length) : recordWin(s, (s.lastWonDay ?? 0) + 1, next.length);
+      } else if (next.length >= MAX_GUESSES) {
+        s = recordLoss(s, variant === 'daily' ? day : -1);
       }
       if (s !== stats) {
         setStats(s);
@@ -74,8 +79,21 @@ export function useDailyGuess<T extends { id: number }>(modeId: string, pool: re
       }
       if (variant === 'daily') writeJSON(dailyKey(modeId), { day, guesses: next } satisfies DailySave);
     },
-    [won, guessIds, stats, secret.id, variant, day, modeId],
+    [guessIds, stats, secret.id, variant, day, modeId],
   );
+
+  const submit = useCallback(
+    (item: T) => {
+      if (over || guessIds.includes(item.id)) return;
+      record(item.id);
+    },
+    [over, guessIds, record],
+  );
+
+  /** Spend a turn without naming anything. */
+  const skip = useCallback(() => {
+    if (!over) record(nextSkipId(guessIds));
+  }, [over, guessIds, record]);
 
   const newPractice = useCallback(() => {
     setPracticeSecret((prev) => randomOther([daily.id, prev.id]));
@@ -90,11 +108,18 @@ export function useDailyGuess<T extends { id: number }>(modeId: string, pool: re
     guesses,
     guessedIds: useMemo(() => new Set(guessIds), [guessIds]),
     won,
+    lost,
+    over,
+    /** Every turn in order, skips included (negative ids). */
+    turnIds: guessIds,
+    turns: guessIds.length,
     stats,
     streak: variant === 'daily' ? liveStreak(stats, day) : stats.currentStreak,
     revealId,
     freshWin: won && revealId === secret.id,
+    freshLoss: lost && revealId === guessIds.at(-1),
     submit,
+    skip,
     newPractice,
     yesterday: useMemo(() => pickForDay(pool, day - 1, salt), [pool, day, salt]),
   };

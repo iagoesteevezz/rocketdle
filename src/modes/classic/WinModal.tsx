@@ -14,6 +14,8 @@ interface Props {
   open: boolean;
   onClose: () => void;
   variant: Variant;
+  /** Ran out of guesses: same panel, framed as the answer reveal. */
+  lost?: boolean;
   secret: RLItem;
   guesses: Guess[];
   puzzle: number;
@@ -28,6 +30,7 @@ const SHARE_LABEL: Record<CopyState, string> = { idle: 'Share result', ok: 'Copi
 
 export function WinSummary({
   variant,
+  lost = false,
   secret,
   guesses,
   puzzle,
@@ -45,6 +48,7 @@ export function WinSummary({
     const text = buildShareText({
       puzzle: variant === 'daily' ? puzzle : null,
       results: guesses.map((g) => g.result),
+      lost,
       url: window.location.href.split('#')[0]!, // keeps the /rocketdle/ base path
     });
     const ok = await copyToClipboard(text);
@@ -59,7 +63,7 @@ export function WinSummary({
           <ItemIcon item={secret} size={76} />
         </span>
         <div>
-          <p className="win__eyebrow">The item was</p>
+          <p className="win__eyebrow">{lost ? 'Out of guesses. The answer was' : 'The item was'}</p>
           <p className="win__name">{secret.name}</p>
           <p className="win__meta">
             {secret.type}, <span className={`rarity-text ${rarityClass(secret.rarity)}`}>{secret.rarity}</span>
@@ -126,7 +130,7 @@ export function WinSummary({
 
 export function WinModal({ open, onClose, ...rest }: Props) {
   return (
-    <Modal open={open} onClose={onClose} title={rest.guesses.length === 1 ? 'First-touch goal!' : 'Goal!'} className="modal--win">
+    <Modal open={open} onClose={onClose} title={rest.lost ? 'Saved by the keeper' : rest.guesses.length === 1 ? 'First-touch goal!' : 'Goal!'} className={rest.lost ? 'modal--lost' : 'modal--win'}>
       <WinSummary {...rest} showAuthor />
     </Modal>
   );

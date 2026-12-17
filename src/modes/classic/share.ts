@@ -1,4 +1,5 @@
 import { ATTRIBUTES, type CellResult, type GuessResult } from './compare';
+import { MAX_GUESSES } from '../shared/rules';
 
 function emoji(cell: CellResult): string {
   if (cell.status === 'correct') return '🟩';
@@ -14,14 +15,17 @@ export function buildShareText(opts: {
   puzzle: number | null;
   /** One entry per turn; null = a skipped turn. */
   results: (GuessResult | null)[];
+  /** Ran out of guesses without finding it. */
+  lost?: boolean;
   url: string;
 }): string {
-  const { puzzle, results, url } = opts;
+  const { puzzle, results, url, lost = false } = opts;
   const n = results.length;
   const title = puzzle === null ? 'Rocketdle · Classic (Practice) 🚀' : `Rocketdle #${puzzle} · Classic 🚀`;
   const rows = results.map((r) => (r ? ATTRIBUTES.map((k) => emoji(r[k])).join('') : '⏭️ skipped'));
   const shown = rows.length > MAX_ROWS ? [...rows.slice(0, MAX_ROWS - 1), `… +${rows.length - MAX_ROWS} more`, rows.at(-1)!] : rows;
-  return [title, `Solved in ${n} ${n === 1 ? 'guess' : 'guesses'}${n === 1 ? ' 🎯' : ''}`, '', ...shown, '', url].join('\n');
+  const line = lost ? `Missed it, ${n}/${MAX_GUESSES} ❌` : `Solved in ${n}/${MAX_GUESSES}${n === 1 ? ' 🎯' : ''}`;
+  return [title, line, '', ...shown, '', url].join('\n');
 }
 
 export async function copyToClipboard(text: string): Promise<boolean> {

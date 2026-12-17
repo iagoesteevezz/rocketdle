@@ -29,7 +29,7 @@ export function HelpModal({ open, onClose, modeId = 'classic' }: { open: boolean
       <div className="prose">
         <p>
           Guess the secret <strong>Rocket League item</strong>. Every guess reveals how its attributes compare with the
-          answer. Unlimited guesses — try to solve it in as few as possible.
+          answer. You have <strong>8 guesses</strong>; run out and the answer is revealed and your streak resets.
         </p>
         <ul className="help-legend">
           <li>
@@ -47,8 +47,8 @@ export function HelpModal({ open, onClose, modeId = 'classic' }: { open: boolean
           </li>
         </ul>
         <p>
-          Hover or focus a column header for details. Clues unlock after 5 and 9 guesses. No idea? Press <strong>Skip this
-          guess</strong> to use up a turn without naming an item, so the clues come sooner.
+          Hover or focus a column header for details. Clues unlock after 3 and 6 guesses. No idea? Press <strong>Skip this guess</strong> to use up
+          a turn without naming an item, so the clues come sooner.
         </p>
         <h3>Shortcuts</h3>
         <ul>

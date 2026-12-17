@@ -78,11 +78,22 @@ describe('Higher or Lower rounds', () => {
 });
 
 describe('guess share', () => {
-  it('wraps squares every 8 guesses and counts them', () => {
-    const chips = Array.from({ length: 10 }, (_, i) => ({ id: i, name: `n${i}`, status: i === 9 ? 'correct' : 'wrong' }) as const);
+  it('counts turns out of 8, shows skips, and never names the items', () => {
+    const chips = [
+      { id: -1, name: 'Skipped', status: 'skip' },
+      { id: 2, name: 'n2', status: 'wrong' },
+      { id: 3, name: 'n3', status: 'correct' },
+    ] as const;
     const text = buildGuessShare({ mode: 'Silhouette', icon: '🚗', puzzle: 5, chips: [...chips], url: 'u' });
-    expect(text).toContain('Solved in 10 guesses');
-    expect(text).toContain('🟥'.repeat(8) + '\n' + '🟥🟩');
-    expect(text).not.toContain('n9');
+    expect(text).toContain('Solved in 3/8');
+    expect(text).toContain('⏭️🟥🟩');
+    expect(text).not.toContain('n3');
+  });
+
+  it('says when the puzzle was missed', () => {
+    const chips = Array.from({ length: 8 }, (_, i) => ({ id: i, name: `n${i}`, status: 'wrong' }) as const);
+    const text = buildGuessShare({ mode: 'Goal Explosion', icon: '💥', puzzle: 5, chips: [...chips], url: 'u', lost: true });
+    expect(text).toContain('Missed it, 8/8');
+    expect(text).toContain('🟥'.repeat(8));
   });
 });

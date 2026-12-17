@@ -40,9 +40,9 @@ export const MODES: ModeDef[] = [
     accent: 'orange',
     resultLabel: 'guesses',
     rules: [
-      'A car body is shown as a solid silhouette. Type its name to guess.',
+      'A car body is shown as a solid silhouette. Type its name to guess. You have 8 guesses; run out and the answer is revealed.',
       'A yellow guess shares the secret car’s hitbox (Octane, Dominus, Plank, Breakout, Hybrid or Merc).',
-      'Hints unlock as you miss: the hitbox after 3, the rarity after 5, and after 7 the colours start showing through.',
+      'The hitbox unlocks after 3 guesses and after 6 the colours start showing through. No idea? Skip a guess to use up a turn.',
     ],
   },
   {
@@ -54,9 +54,9 @@ export const MODES: ModeDef[] = [
     accent: 'blue',
     resultLabel: 'guesses',
     rules: [
-      'You see a tight, blurry crop of a goal explosion. Type its name to guess.',
+      'You see a tight, blurry crop of a goal explosion. Type its name to guess. You have 8 guesses; run out and the answer is revealed.',
       'Every miss zooms the camera out and sharpens the picture.',
-      'A yellow guess has the same rarity. The rarity unlocks after 3 misses, the first letter after 5.',
+      'A yellow guess has the same rarity. The rarity unlocks after 3 guesses, the first letter after 6. No idea? Skip a guess to use up a turn.',
     ],
   },
   {

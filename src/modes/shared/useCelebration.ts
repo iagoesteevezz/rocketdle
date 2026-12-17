@@ -4,31 +4,33 @@ import { motionEnabled } from '../../lib/motion';
 const BURST_MS = 900;
 
 /**
- * Win sequence shared by every mode: wait for the reveal animation, fire the goal burst,
- * then open the result modal. `resetKey` closes everything when the round changes.
+ * End-of-round sequence shared by every mode. A win waits for the reveal animation, fires the
+ * goal burst, then opens the result modal. A loss waits for the reveal, then opens the modal with
+ * the answer, without a burst. `resetKey` closes everything when the round changes.
  */
-export function useCelebration(freshWin: boolean, revealMs: number, resetKey: unknown) {
+export function useCelebration(freshWin: boolean, revealMs: number, resetKey: unknown, freshLoss = false) {
   const [winOpen, setWinOpen] = useState(false);
   const [burst, setBurst] = useState(false);
   const [celebrated, setCelebrated] = useState(false);
+  const freshEnd = freshWin || freshLoss;
 
   useEffect(() => {
-    if (!freshWin) return;
+    if (!freshEnd) return;
     const motion = motionEnabled();
     const wait = motion ? revealMs : 0;
     const timers = [
-      window.setTimeout(() => motion && setBurst(true), wait),
+      window.setTimeout(() => motion && freshWin && setBurst(true), wait),
       window.setTimeout(
         () => {
           setWinOpen(true);
           setCelebrated(true);
         },
-        wait + (motion ? BURST_MS * 0.55 : 0),
+        wait + (motion && freshWin ? BURST_MS * 0.55 : 250),
       ),
       window.setTimeout(() => setBurst(false), wait + BURST_MS + 400),
     ];
     return () => timers.forEach(window.clearTimeout);
-  }, [freshWin, revealMs]);
+  }, [freshEnd, freshWin, revealMs]);
 
   useEffect(() => {
     setWinOpen(false);

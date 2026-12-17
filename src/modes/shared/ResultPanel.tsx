@@ -97,9 +97,15 @@ export function ResultPanel({
   );
 }
 
-export function ResultModal({ open, onClose, title, ...rest }: ResultProps & { open: boolean; onClose: () => void; title: string }) {
+export function ResultModal({
+  open,
+  onClose,
+  title,
+  lost = false,
+  ...rest
+}: ResultProps & { open: boolean; onClose: () => void; title: string; lost?: boolean }) {
   return (
-    <Modal open={open} onClose={onClose} title={title} className="modal--win">
+    <Modal open={open} onClose={onClose} title={title} className={lost ? 'modal--lost' : 'modal--win'}>
       <ResultPanel {...rest} showAuthor />
     </Modal>
   );

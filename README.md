@@ -20,7 +20,7 @@ Free · No sign-up · Works on phone and desktop
 
 If you like Wordle or Loldle and you play Rocket League, this is for you. Every day at
 **midnight UTC** there's a new secret to find in each game mode. Make a guess, read the clues,
-and try to get it in as few tries as you can. Then share your result with your friends or your
+and try to get it in as few tries as you can. You have **8 guesses** per puzzle. Then share your result with your friends or your
 team without spoiling the answer.
 
 Everything you guess is a real item from the game: cars, wheels, boosts, goal explosions,
@@ -43,22 +43,21 @@ find it.
 | 🟥 | No match |
 | ⬆️ ⬇️ | The secret is rarer / newer (⬆️) or less rare / older (⬇️) |
 
-Stuck? A **first-letter hint** unlocks after 5 guesses, and the **shape of the name** after 9.
-No idea at all? Press **Skip this guess** to use up a turn without naming an item, and the hints
-come sooner.
+Stuck? A **first-letter hint** unlocks after 3 guesses, and the **shape of the name** after 6.
 
 ### 🚗 Silhouette: name the car from its shadow
 
 A car body is shown as a solid silhouette. Guess the car. A guess in **yellow** shares the
-secret car's hitbox (Octane, Dominus, Plank, Breakout, Hybrid or Merc). Miss a few times and you
-unlock the hitbox, then the rarity, and finally the colours start to show through.
+secret car's hitbox (Octane, Dominus, Plank, Breakout, Hybrid or Merc). After 3 guesses the hitbox
+is revealed, and after 6 the colours start to show through.
 
 <img src="docs/screenshots/silhouette.webp" alt="Silhouette mode" width="620" />
 
 ### 💥 Goal Explosion: name the explosion from a zoomed-in frame
 
 You start with a tight, blurry close-up of a goal explosion. Every wrong guess **pulls the camera
-back** and sharpens the picture. Yellow means your guess has the same rarity.
+back** and sharpens the picture. Yellow means your guess has the same rarity. The rarity unlocks
+after 3 guesses and the first letter after 6.
 
 <img src="docs/screenshots/explosion.webp" alt="Goal Explosion mode" width="620" />
 
@@ -70,6 +69,12 @@ endless run that ends on your first mistake.
 
 <img src="docs/screenshots/rarer.webp" alt="Higher or Lower mode" width="820" />
 
+### Out of guesses?
+
+Classic, Silhouette and Goal Explosion give you **8 turns**. No idea? Press **Skip this guess** to
+use up a turn without naming anything, and the hints come sooner. Run out of turns and the game
+shows you the answer, but your daily streak goes back to zero.
+
 ### Coming later
 
 - **Rank by Clip:** watch a gameplay clip and guess the player's rank.
@@ -80,14 +85,15 @@ endless run that ends on your first mistake.
 - **Daily:** one puzzle per mode each day, the same for every player. Your progress is saved in
   your browser, so you can close the tab and come back.
 - **Practice:** unlimited rounds with random items. It never touches your daily streak.
-- **Streaks and stats:** solve the daily puzzle on consecutive days to build a streak. The stats
+- **Streaks and stats:** solve the daily puzzle on consecutive days to build a streak. Missing a
+  day or running out of guesses resets it. The stats
   button shows your guess distribution for each mode.
 - **Share:** after you win, tap **Share result** to copy a spoiler-free grid, ready for Discord,
   WhatsApp or X:
 
 ```
 Rocketdle #4 · Classic 🚀
-Solved in 4 guesses
+Solved in 4/8
 
 🟥⬆️⬆️⬆️🟥🟩🟩
 🟨⬆️⬆️⬆️🟩🟩🟩

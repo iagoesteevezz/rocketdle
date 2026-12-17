@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Check, Flame, Lock, Play, Shuffle } from 'lucide-react';
 import { MODES, type ModeDef } from '../modes/registry';
+import { MAX_GUESSES } from '../modes/shared/rules';
 import { readJSON, loadStats, liveStreak } from '../lib/storage';
 import { puzzleNumber, utcDayNumber } from '../lib/seed';
 import { AuthorCard } from './AuthorCard';
@@ -10,7 +11,7 @@ import { DemoCard } from './DemoCard';
 /** The load sequence plays once per visit, not every time you come back to the home screen. */
 let heroPlayed = false;
 
-type DailyStatus = 'solved' | 'playing' | 'new';
+type DailyStatus = 'solved' | 'lost' | 'playing' | 'new';
 
 /** Reads any mode's daily save: guess modes store `guesses`, Higher or Lower stores `answers`. */
 function dailyState(mode: ModeDef, today: number) {
@@ -19,17 +20,19 @@ function dailyState(mode: ModeDef, today: number) {
   const progress = save.day === today ? (save.guesses ?? save.answers ?? []).length : 0;
   let status: DailyStatus = 'new';
   if (stats.lastWonDay === today) status = 'solved';
+  else if (mode.resultLabel === 'guesses' && progress >= MAX_GUESSES) status = 'lost';
   else if (progress > 0) status = 'playing';
   return { status, progress, streak: liveStreak(stats, today) };
 }
 
 function statusText(mode: ModeDef, status: DailyStatus, progress: number) {
   if (status === 'solved') return mode.resultLabel === 'score' ? 'Played today' : 'Solved today';
+  if (status === 'lost') return 'Out of guesses today';
   if (status === 'playing') return mode.resultLabel === 'score' ? `Round ${progress + 1} of 10` : `${progress} guesses so far`;
   return 'Today’s puzzle is waiting';
 }
 
-const PLAY_LABEL: Record<DailyStatus, string> = { solved: 'See result', playing: 'Continue', new: 'Play daily' };
+const PLAY_LABEL: Record<DailyStatus, string> = { solved: 'See result', lost: 'See answer', playing: 'Continue', new: 'Play daily' };
 
 export function Home({ navigate }: { navigate: (path: string) => void }) {
   const [animate] = useState(() => {
@@ -65,7 +68,7 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
           <div className="hero__actions">
             <button className="btn btn--primary btn--lg" onClick={() => navigate('/classic')}>
               <Play size={18} fill="currentColor" />{' '}
-              {classic.status === 'solved' ? 'See today’s Classic' : classic.status === 'playing' ? 'Continue Classic' : 'Play today’s Classic'}
+              {classic.status === 'solved' || classic.status === 'lost' ? 'See today’s Classic' : classic.status === 'playing' ? 'Continue Classic' : 'Play today’s Classic'}
             </button>
             <button className="btn btn--ghost btn--lg" onClick={() => navigate('/classic/practice')}>
               <Shuffle size={18} /> Practice

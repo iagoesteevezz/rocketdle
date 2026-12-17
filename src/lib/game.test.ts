@@ -5,7 +5,7 @@ import { compareItems } from '../modes/classic/compare';
 import { buildShareText } from '../modes/classic/share';
 import { searchItems } from './search';
 import { msUntilNextUtcMidnight, pickForDay, puzzleNumber, utcDayNumber } from './seed';
-import { EMPTY_STATS, liveStreak, recordWin } from './storage';
+import { EMPTY_STATS, liveStreak, recordLoss, recordWin } from './storage';
 
 const byName = (name: string) => ITEMS.find((i) => i.name === name)!;
 
@@ -122,6 +122,16 @@ describe('stats', () => {
     expect(s.currentStreak).toBe(1);
     expect(s.maxStreak).toBe(2);
   });
+
+  it('a lost puzzle ends the streak right away, and a win the next day starts again at 1', () => {
+    let s = recordWin(recordWin(EMPTY_STATS, 100, 3), 101, 4); // streak 2
+    s = recordLoss(s, 102);
+    expect(liveStreak(s, 102)).toBe(0);
+    expect(s.maxStreak).toBe(2);
+    expect(s.wins).toBe(2);
+    s = recordWin(s, 103, 2);
+    expect(s.currentStreak).toBe(1);
+  });
 });
 
 describe('share text', () => {
@@ -130,7 +140,7 @@ describe('share text', () => {
     const results = [compareItems(byName('Octane'), secret), compareItems(secret, secret)];
     const text = buildShareText({ puzzle: 7, results, url: 'https://x.test' });
     expect(text).toContain('Rocketdle #7');
-    expect(text).toContain('Solved in 2 guesses');
+    expect(text).toContain('Solved in 2/8');
     expect(text).toContain('🟩🟩🟩🟩🟩🟩🟩\n'); // one square per attribute (7)
     expect(text).not.toContain('Fennec');
   });
@@ -138,7 +148,14 @@ describe('share text', () => {
   it('counts skipped turns as guesses and shows them as a skip line', () => {
     const secret = ITEMS_BY_ID.get(4284)!;
     const text = buildShareText({ puzzle: 7, results: [null, null, compareItems(secret, secret)], url: 'u' });
-    expect(text).toContain('Solved in 3 guesses');
+    expect(text).toContain('Solved in 3/8');
     expect(text.match(/⏭️ skipped/g)).toHaveLength(2);
+  });
+
+  it('says when the puzzle was missed', () => {
+    const secret = ITEMS_BY_ID.get(4284)!;
+    const results = Array.from({ length: 8 }, () => compareItems(byName('Octane'), secret));
+    const text = buildShareText({ puzzle: 7, results, url: 'u', lost: true });
+    expect(text).toContain('Missed it, 8/8');
   });
 });

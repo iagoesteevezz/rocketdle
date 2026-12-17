@@ -52,6 +52,12 @@ export function liveStreak(stats: Stats, today: number): number {
   return today - stats.lastWonDay <= 1 ? stats.currentStreak : 0;
 }
 
+/** Ran out of guesses: the streak ends. Idempotent for a day already won. */
+export function recordLoss(stats: Stats, day: number): Stats {
+  if (stats.lastWonDay === day) return stats;
+  return { ...stats, currentStreak: 0, lastWonDay: stats.lastWonDay };
+}
+
 export function recordWin(stats: Stats, day: number, guesses: number): Stats {
   if (stats.lastWonDay === day) return stats; // idempotent
   const streak = stats.lastWonDay === day - 1 ? stats.currentStreak + 1 : 1;

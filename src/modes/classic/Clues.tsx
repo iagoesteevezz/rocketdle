@@ -1,12 +1,13 @@
 import { useRef } from 'react';
 import { Lightbulb, Lock } from 'lucide-react';
 import type { RLItem } from '../../data/items';
+import { HINT_AT } from '../shared/rules';
 
 /** Progressive hints so nobody gets stuck forever. Thresholds = guesses needed to unlock. */
 const CLUES = [
-  { at: 5, label: 'First letter', reveal: (i: RLItem) => `Starts with “${i.name[0]!.toUpperCase()}”` },
+  { at: HINT_AT[0], label: 'First letter', reveal: (i: RLItem) => `Starts with “${i.name[0]!.toUpperCase()}”` },
   {
-    at: 9,
+    at: HINT_AT[1],
     label: 'Name shape',
     reveal: (i: RLItem) =>
       i.name

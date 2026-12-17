@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CLASSIC_ITEMS, ITEMS, ITEMS_BY_ID, LEGACY_IDS, LEGACY_LAST_DAY, type RLItem } from '../../data/items';
 import { pickForDay, puzzleNumber, utcDayNumber } from '../../lib/seed';
-import { loadStats, readJSON, recordWin, saveStats, writeJSON, type Stats } from '../../lib/storage';
+import { loadStats, readJSON, recordLoss, recordWin, saveStats, writeJSON, type Stats } from '../../lib/storage';
+import { isSkip, MAX_GUESSES, nextSkipId } from '../shared/rules';
 import { compareItems, type GuessResult } from './compare';
 
 export const MODE_ID = 'classic';
@@ -40,7 +41,7 @@ export interface Guess {
   result: GuessResult | null;
 }
 
-export const isSkip = (id: number) => id < 0;
+export { isSkip } from '../shared/rules';
 
 function randomPracticeItem(exclude: number[]): RLItem {
   const pool = ANSWER_POOL.filter((i) => !exclude.includes(i.id));
@@ -86,6 +87,9 @@ export function useClassicGame(variant: Variant) {
   );
 
   const won = guessIds.includes(secret.id);
+  /** Out of turns without finding it: the answer gets revealed. */
+  const lost = !won && guessIds.length >= MAX_GUESSES;
+  const over = won || lost;
 
   /** Adds one turn (a real guess or a skip), saves it and updates the stats. */
   const record = useCallback(
@@ -100,6 +104,8 @@ export function useClassicGame(variant: Variant) {
       if (id === secret.id) {
         // Practice has no calendar, so each win just extends the streak.
         s = variant === 'daily' ? recordWin(s, day, next.length) : recordWin(s, (s.lastWonDay ?? 0) + 1, next.length);
+      } else if (next.length >= MAX_GUESSES) {
+        s = recordLoss(s, variant === 'daily' ? day : -1);
       }
       if (s !== stats) {
         setStats(s);
@@ -112,17 +118,17 @@ export function useClassicGame(variant: Variant) {
 
   const submit = useCallback(
     (item: RLItem) => {
-      if (won || guessIds.includes(item.id)) return;
+      if (over || guessIds.includes(item.id)) return;
       record(item.id);
     },
-    [won, guessIds, record],
+    [over, guessIds, record],
   );
 
   /** Spend a turn without naming an item. */
   const skip = useCallback(() => {
-    if (won) return;
-    record(-(guessIds.filter(isSkip).length + 1));
-  }, [won, guessIds, record]);
+    if (over) return;
+    record(nextSkipId(guessIds));
+  }, [over, guessIds, record]);
 
   const newPractice = useCallback(() => {
     setPracticeSecret((prev) => randomPracticeItem([daily.id, prev.id]));
@@ -137,6 +143,10 @@ export function useClassicGame(variant: Variant) {
     guesses,
     guessedIds: useMemo(() => new Set(guessIds), [guessIds]),
     won,
+    lost,
+    over,
+    /** The last turn just ended the game by running out (drives the reveal). */
+    freshLoss: lost && revealId === guessIds.at(-1),
     stats,
     revealId,
     submit,
