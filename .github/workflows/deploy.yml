@@ -1,4 +1,8 @@
-name: Deploy to iagoestevez.com/rocketdle
+name: Test and notify the site
+
+# Rocketdle isn't published from this repo. It's built by the workflow of
+# iagoesteevezz/iagoesteevezz.github.io, which runs when this one sends a
+# "rocketdle-updated" event. This job only checks the code and sends that event.
 
 on:
   push:
@@ -9,11 +13,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-rocketdle
+  group: notify-site
   cancel-in-progress: true
 
 jobs:
-  build-and-publish:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,21 +28,21 @@ jobs:
           cache: npm
 
       - run: npm ci
-
       - run: npm test
-
       - run: npm run build
 
-      # Copies dist/ into the rocketdle/ folder of the site repo, leaving the rest of the
-      # site (index page, CNAME) untouched. Needs a fine-grained token stored as DEPLOY_TOKEN.
-      - uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.DEPLOY_TOKEN }}
-          external_repository: iagoesteevezz/iagoesteevezz.github.io
-          publish_branch: main
-          publish_dir: ./dist
-          destination_dir: rocketdle
-          keep_files: true
-          user_name: rocketdle-bot
-          user_email: rocketdle-bot@users.noreply.github.com
-          commit_message: "Deploy rocketdle ${{ github.sha }}"
+  notify:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      # Needs a fine-grained token (DEPLOY_TOKEN) with Contents: read & write on iagoesteevezz.github.io
+      - name: Trigger the site build
+        env:
+          GH_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          curl -sSf -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            https://api.github.com/repos/iagoesteevezz/iagoesteevezz.github.io/dispatches \
+            -d '{"event_type":"rocketdle-updated"}'
+          echo "Site build requested."
