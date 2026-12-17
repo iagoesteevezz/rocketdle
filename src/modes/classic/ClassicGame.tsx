@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CalendarDays, Shuffle } from 'lucide-react';
-import { ITEMS } from '../../data/items';
+import { ITEMS, itemLabel } from '../../data/items';
+import { ItemIcon, rarityClass } from '../../components/ItemIcon';
 import { liveStreak } from '../../lib/storage';
 import { motionEnabled, REVEAL_FLIP_MS, REVEAL_STAGGER_MS } from '../../lib/motion';
 import { GoalBurst } from '../../components/GoalBurst';
@@ -104,7 +105,19 @@ export function ClassicGame({ variant, navigate }: Props) {
           <WinSummary {...winProps} />
         </div>
       ) : (
-        <GuessInput items={ITEMS} exclude={game.guessedIds} onSubmit={game.submit} disabled={game.won} />
+        <GuessInput
+          items={ITEMS}
+          exclude={game.guessedIds}
+          onSubmit={game.submit}
+          disabled={game.won}
+          renderIcon={(item) => <ItemIcon item={item} size={36} />}
+          renderLabel={itemLabel}
+          renderMeta={(item) => (
+            <>
+              {item.type} · <span className={`rarity-text ${rarityClass(item.rarity)}`}>{item.rarity}</span>
+            </>
+          )}
+        />
       )}
 
       <Clues secret={game.secret} guesses={game.guesses.length} won={game.won} />

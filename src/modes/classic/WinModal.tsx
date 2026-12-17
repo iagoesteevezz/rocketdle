@@ -45,7 +45,7 @@ export function WinSummary({
     const text = buildShareText({
       puzzle: variant === 'daily' ? puzzle : null,
       results: guesses.map((g) => g.result),
-      url: window.location.origin,
+      url: window.location.href.split('#')[0]!, // keeps the /rocketdle/ base path
     });
     const ok = await copyToClipboard(text);
     setCopied(ok ? 'ok' : 'fail');

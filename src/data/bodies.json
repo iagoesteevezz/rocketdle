@@ -1,0 +1,1244 @@
+[
+ {
+  "id": 21,
+  "name": "Backfire",
+  "rarity": "Common",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 22,
+  "name": "Breakout",
+  "rarity": "Common",
+  "hitbox": "Breakout"
+ },
+ {
+  "id": 23,
+  "name": "Octane",
+  "rarity": "Common",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 24,
+  "name": "Paladin",
+  "rarity": "Common",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 26,
+  "name": "Gizmo",
+  "rarity": "Common",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 29,
+  "name": "Hotshot",
+  "rarity": "Common",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 402,
+  "name": "Takumi",
+  "rarity": "Very Rare",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 403,
+  "name": "Dominus",
+  "rarity": "Common",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 404,
+  "name": "Scarab",
+  "rarity": "Very Rare",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 523,
+  "name": "Zippy",
+  "rarity": "Very Rare",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 597,
+  "name": "Back To The Future Time Machine",
+  "rarity": "Exotic",
+  "hitbox": "Plank"
+ },
+ {
+  "id": 600,
+  "name": "Ripper",
+  "rarity": "Very Rare",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 607,
+  "name": "Grog",
+  "rarity": "Very Rare",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 1018,
+  "name": "Dominus GT",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 1159,
+  "name": "X-Devil Mk2",
+  "rarity": "Import",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 1171,
+  "name": "Masamune",
+  "rarity": "Very Rare",
+  "hitbox": "Plank"
+ },
+ {
+  "id": 1172,
+  "name": "Marauder",
+  "rarity": "Very Rare",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 1286,
+  "name": "Aftershock",
+  "rarity": "Very Rare",
+  "hitbox": "Breakout"
+ },
+ {
+  "id": 1295,
+  "name": "Takumi RX-T",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 1300,
+  "name": "Road Hog XL",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 1317,
+  "name": "Esper",
+  "rarity": "Very Rare",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 1416,
+  "name": "Breakout Type-S",
+  "rarity": "Import",
+  "hitbox": "Breakout"
+ },
+ {
+  "id": 1475,
+  "name": "Proteus",
+  "rarity": "Very Rare",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 1478,
+  "name": "Triton",
+  "rarity": "Very Rare",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 1533,
+  "name": "Vulcan",
+  "rarity": "Very Rare",
+  "hitbox": "Breakout"
+ },
+ {
+  "id": 1568,
+  "name": "Octane ZSR",
+  "rarity": "Import",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 1603,
+  "name": "Twin Mill III",
+  "rarity": "Very Rare",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 1623,
+  "name": "Bone Shaker",
+  "rarity": "Very Rare",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 1624,
+  "name": "Endo",
+  "rarity": "Import",
+  "hitbox": "Breakout"
+ },
+ {
+  "id": 1675,
+  "name": "Ice Charger",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 1856,
+  "name": "Jäger 619",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 1894,
+  "name": "Samurai",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 2268,
+  "name": "Fast & Furious Dodge Charger",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 2269,
+  "name": "Fast & Furious Nissan Skyline",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 2665,
+  "name": "The Dark Knight's Tumbler",
+  "rarity": "Exotic",
+  "hitbox": "Plank"
+ },
+ {
+  "id": 2666,
+  "name": "Batmobile (1989)",
+  "rarity": "Exotic",
+  "hitbox": "Plank"
+ },
+ {
+  "id": 2853,
+  "name": "Twinzer",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 2919,
+  "name": "Jurassic Jeep Wrangler",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 2949,
+  "name": "Fast 4WD",
+  "rarity": "Very Rare",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 2950,
+  "name": "MR11",
+  "rarity": "Very Rare",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 2951,
+  "name": "Gazella GT",
+  "rarity": "Very Rare",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3031,
+  "name": "Cyclone",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3155,
+  "name": "Maverick",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3156,
+  "name": "Maverick G1",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3157,
+  "name": "Maverick GXT",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3265,
+  "name": "McLaren 570S",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3311,
+  "name": "Komodo",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3426,
+  "name": "Diestro",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3451,
+  "name": "Nimbus",
+  "rarity": "Import",
+  "hitbox": "Breakout"
+ },
+ {
+  "id": 3582,
+  "name": "Insidio",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3594,
+  "name": "Artemis G1",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3614,
+  "name": "Artemis",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3622,
+  "name": "Artemis GXT",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3702,
+  "name": "Tygris",
+  "rarity": "Import",
+  "hitbox": "Hybrid"
+ },
+ {
+  "id": 3875,
+  "name": "Guardian GXT",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3879,
+  "name": "Guardian",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 3880,
+  "name": "Guardian G1",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 4014,
+  "name": "K.I.T.T.",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 4155,
+  "name": "Ecto-1",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 4268,
+  "name": "Sentinel",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 4284,
+  "name": "Fennec",
+  "rarity": "Import",
+  "hitbox": "Hybrid"
+ },
+ {
+  "id": 4318,
+  "name": "Mudcat",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 4319,
+  "name": "Mudcat G1",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 4320,
+  "name": "Mudcat GXT",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 4367,
+  "name": "Chikara GXT",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 4472,
+  "name": "Chikara",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 4473,
+  "name": "Chikara G1",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 4745,
+  "name": "Ronin GXT",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 4780,
+  "name": "Battle Bus",
+  "rarity": "Exotic",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 4781,
+  "name": "Peregrine TT",
+  "rarity": "Import",
+  "hitbox": "Breakout"
+ },
+ {
+  "id": 4782,
+  "name": "Psyclops",
+  "rarity": "Uncommon",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 4861,
+  "name": "Ronin",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 4864,
+  "name": "Ronin G1",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 4906,
+  "name": "Harbinger",
+  "rarity": "Limited",
+  "hitbox": "Plank"
+ },
+ {
+  "id": 5020,
+  "name": "Outlaw",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 5039,
+  "name": "Harbinger GXT",
+  "rarity": "Limited",
+  "hitbox": "Plank"
+ },
+ {
+  "id": 5361,
+  "name": "Dingo",
+  "rarity": "Import",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 5470,
+  "name": "R3MX",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 5488,
+  "name": "R3MX GXT",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 5547,
+  "name": "007's Aston Martin DB5",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 5709,
+  "name": "NASCAR Ford Mustang",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 5713,
+  "name": "Ford F-150 RLE",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 5773,
+  "name": "NASCAR Toyota Camry",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 5823,
+  "name": "NASCAR Chevrolet Camaro",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 5837,
+  "name": "Outlaw GXT",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 5858,
+  "name": "Tyranno",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 5879,
+  "name": "Fast & Furious Pontiac Fiero",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 5951,
+  "name": "Jackal",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 5964,
+  "name": "Lamborghini Huracán STO",
+  "rarity": "Exotic",
+  "hitbox": null
+ },
+ {
+  "id": 5979,
+  "name": "Tyranno GXT",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 6244,
+  "name": "BMW M240i",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 6247,
+  "name": "McLaren 765LT",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 6260,
+  "name": "007's Aston Martin Valhalla",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 6489,
+  "name": "Nexus SC",
+  "rarity": "Limited",
+  "hitbox": "Hybrid"
+ },
+ {
+  "id": 6836,
+  "name": "Ford Mustang Shelby GT350R RLE",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 6939,
+  "name": "Ford Mustang Mach-E RLE",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 7012,
+  "name": "Tesla Cybertruck",
+  "rarity": "Exotic",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 7211,
+  "name": "Mamba",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 7336,
+  "name": "Nomad",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 7337,
+  "name": "NASCAR Next Gen Chevrolet Camaro",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 7338,
+  "name": "NASCAR Next Gen Ford Mustang",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 7343,
+  "name": "007's Aston Martin DBS",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 7477,
+  "name": "Nomad GXT",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 7512,
+  "name": "Lamborghini Countach LPI 800-4",
+  "rarity": "Exotic",
+  "hitbox": "Plank"
+ },
+ {
+  "id": 7532,
+  "name": "Maestro",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 7593,
+  "name": "Nissan Z Performance",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 7651,
+  "name": "Redline",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 7696,
+  "name": "Whiplash",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 7772,
+  "name": "Ferrari 296 GTB",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 7815,
+  "name": "Ford Bronco Raptor RLE",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 7890,
+  "name": "Fuse",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 7901,
+  "name": "Fast & Furious Mazda RX-7",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 7947,
+  "name": "Honda Civic Type R",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 7948,
+  "name": "Honda Civic Type R-LE",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 7979,
+  "name": "Stampede",
+  "rarity": "Import",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 8006,
+  "name": "Mako",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 8360,
+  "name": "Emperor",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 8361,
+  "name": "Emperor II",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 8383,
+  "name": "Xentari",
+  "rarity": "Limited",
+  "hitbox": "Hybrid"
+ },
+ {
+  "id": 8454,
+  "name": "Admiral",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 8524,
+  "name": "Bugatti Centodieci",
+  "rarity": "Exotic",
+  "hitbox": "Plank"
+ },
+ {
+  "id": 8669,
+  "name": "Ace",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 8806,
+  "name": "Volkswagen Golf II GTI",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 8807,
+  "name": "Volkswagen Golf II GTI RLE",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 9053,
+  "name": "Fast & Furious Dodge Charger SRT Hellcat",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 9084,
+  "name": "Nissan Silvia",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 9085,
+  "name": "Nissan Silvia RLE",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 9088,
+  "name": "Porsche 911 Turbo",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 9089,
+  "name": "Porsche 911 Turbo RLE",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 9140,
+  "name": "Bumblebee",
+  "rarity": "Black Market",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 9357,
+  "name": "Diesel",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 9388,
+  "name": "Lightning McQueen",
+  "rarity": "Black Market",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 9427,
+  "name": "Primo",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 9894,
+  "name": "Scorpion",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 10044,
+  "name": "Beskar",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 10094,
+  "name": "Ford Mustang GTD",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 10440,
+  "name": "Nissan Fairlady Z",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 10441,
+  "name": "Nissan Fairlady Z RLE",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 10689,
+  "name": "Behemoth",
+  "rarity": "Import",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 10694,
+  "name": "Lockjaw",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 10695,
+  "name": "McLaren P1",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 10697,
+  "name": "The Incredibile",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 10805,
+  "name": "Nissan Skyline GT-R (R32)",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 10817,
+  "name": "Quadra Turbo-R",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 10896,
+  "name": "BMW 1 Series",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 10897,
+  "name": "BMW 1 Series RLE",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 10900,
+  "name": "Shokunin",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 10901,
+  "name": "Shokunin GXT",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 11016,
+  "name": "Porsche 911 GT3 RS",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 11038,
+  "name": "Revolver",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 11095,
+  "name": "Dodge Charger Daytona Scat Pack",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 11098,
+  "name": "Turtle Van",
+  "rarity": "Import",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 11138,
+  "name": "Void Burn",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 11141,
+  "name": "Lamborghini Urus SE",
+  "rarity": "Exotic",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 11314,
+  "name": "Jeep Wrangler Rubicon",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 11315,
+  "name": "Ford Mustang Shelby GT500",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 11379,
+  "name": "Ram 1500 RHO",
+  "rarity": "Exotic",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 11394,
+  "name": "Azura",
+  "rarity": "Limited",
+  "hitbox": "Hybrid"
+ },
+ {
+  "id": 11505,
+  "name": "Breakout X",
+  "rarity": "Limited",
+  "hitbox": "Breakout"
+ },
+ {
+  "id": 11534,
+  "name": "BMW M3 (E30)",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 11603,
+  "name": "Fennec ZR-F",
+  "rarity": "Import",
+  "hitbox": "Hybrid"
+ },
+ {
+  "id": 11677,
+  "name": "Chevrolet Corvette ZR1",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 11736,
+  "name": "Recoil AV",
+  "rarity": "Import",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 11800,
+  "name": "Megastar",
+  "rarity": "Import",
+  "hitbox": "Hybrid"
+ },
+ {
+  "id": 11905,
+  "name": "The Mystery Machine",
+  "rarity": "Import",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 11932,
+  "name": "Hearse",
+  "rarity": "Import",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 11933,
+  "name": "Porsche 918 Spyder",
+  "rarity": "Exotic",
+  "hitbox": "Plank"
+ },
+ {
+  "id": 11941,
+  "name": "Mercedes-AMG GT 63 S",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 11949,
+  "name": "Pontiac Firebird",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 11950,
+  "name": "Chevrolet Astro",
+  "rarity": "Limited",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 11996,
+  "name": "Mercedes-Benz CLA",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 12105,
+  "name": "Patty Wagon",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 12106,
+  "name": "Magnifique",
+  "rarity": "Limited",
+  "hitbox": "Hybrid"
+ },
+ {
+  "id": 12142,
+  "name": "Homer's Car",
+  "rarity": "Import",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 12173,
+  "name": "Ferrari F40",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 12262,
+  "name": "BMW M4 GT3 EVO",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 12286,
+  "name": "Magnifique GXT",
+  "rarity": "Limited",
+  "hitbox": "Hybrid"
+ },
+ {
+  "id": 12315,
+  "name": "Aston Martin Valhalla",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 12318,
+  "name": "Defender D7X-R",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 12324,
+  "name": "GMC Sierra 2500 AT4X",
+  "rarity": "Exotic",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 12325,
+  "name": "BMW M2 Racing",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 12335,
+  "name": "Pizza Planet Delivery Truck",
+  "rarity": "Exotic",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 12361,
+  "name": "Chevrolet Corvette Stingray",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 12382,
+  "name": "Maven",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 12484,
+  "name": "Havoc",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 12532,
+  "name": "Porsche Cayenne Turbo Electric",
+  "rarity": "Exotic",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 12563,
+  "name": "Zefira",
+  "rarity": "Limited",
+  "hitbox": "Hybrid"
+ },
+ {
+  "id": 12569,
+  "name": "Rivian R1S",
+  "rarity": "Exotic",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 12638,
+  "name": "Lamborghini Temerario GT3",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 12652,
+  "name": "Chrysler Pacifica",
+  "rarity": "Exotic",
+  "hitbox": "Merc"
+ },
+ {
+  "id": 12657,
+  "name": "Ryza T60",
+  "rarity": "Limited",
+  "hitbox": "Hybrid"
+ },
+ {
+  "id": 12658,
+  "name": "Hyundai Ioniq 6",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 12669,
+  "name": "Nissan 350Z",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 12779,
+  "name": "Jeep Wrangler JK",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 12781,
+  "name": "Dodge Viper GTS-R",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 12814,
+  "name": "Ryza Trophy",
+  "rarity": "Limited",
+  "hitbox": "Hybrid"
+ },
+ {
+  "id": 12842,
+  "name": "Maserati Stradale",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 12888,
+  "name": "Gummi Ship",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 12951,
+  "name": "Cadillac CT5-V Blackwing",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 12999,
+  "name": "Mercedes-Benz 190E Evo II",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 13000,
+  "name": "Mona Car",
+  "rarity": "Exotic",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 13042,
+  "name": "Nissan GT-R Nismo",
+  "rarity": "Exotic",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 13071,
+  "name": "Dominus GT 76",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 13074,
+  "name": "Volkswagen Golf GTI Edition 50",
+  "rarity": "Limited",
+  "hitbox": "Octane"
+ },
+ {
+  "id": 13075,
+  "name": "Pareto 5S",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 13254,
+  "name": "Colt VT",
+  "rarity": "Limited",
+  "hitbox": "Dominus"
+ },
+ {
+  "id": 13907,
+  "name": "Mercedes-AMG G 63 'G-Wagon'",
+  "rarity": "Import",
+  "hitbox": "Merc"
+ }
+]

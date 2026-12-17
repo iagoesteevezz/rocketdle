@@ -18,7 +18,7 @@ export function AuthorCard({ compact = false }: { compact?: boolean }) {
       <img className="author__avatar" src={AUTHOR.avatar} alt="" width={56} height={56} loading="lazy" />
       <div className="author__text">
         <h2>Made by @{AUTHOR.github}</h2>
-        <p>New modes like Silhouette and Boost Sound are on the way. Follow on GitHub to see them first.</p>
+        <p>More modes are on the way. Follow on GitHub to see them first.</p>
       </div>
       <a className="btn btn--github" href={AUTHOR.url} target="_blank" rel="noreferrer">
         <GithubIcon size={18} /> Follow on GitHub

@@ -1,25 +1,30 @@
-import type { RLItem } from '../data/items';
+/** Anything the autocomplete can search: every mode's pool satisfies this. */
+export interface Searchable {
+  id: number;
+  name: string;
+  aliases?: string[];
+}
 
 const normalize = (s: string) =>
   s
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '') // "Jäger" matches "jager"
+    .replace(/[\u0300-\u036f]/g, '') // "Jäger" matches "jager"
     .replace(/[^a-z0-9]/g, '');
 
 /**
  * Ranks items for the autocomplete: name prefix > word prefix > alias prefix > substring.
  * Excludes ids already guessed.
  */
-export function searchItems(
-  items: readonly RLItem[],
+export function searchItems<T extends Searchable>(
+  items: readonly T[],
   query: string,
   exclude: ReadonlySet<number>,
   limit = 8,
-): RLItem[] {
+): T[] {
   const q = normalize(query);
   if (!q) return [];
-  const scored: { item: RLItem; score: number }[] = [];
+  const scored: { item: T; score: number }[] = [];
   for (const item of items) {
     if (exclude.has(item.id)) continue;
     const name = normalize(item.name);

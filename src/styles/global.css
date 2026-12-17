@@ -2140,3 +2140,454 @@ kbd {
     transition-property: opacity, color, background-color, border-color !important;
   }
 }
+
+/* ══ New modes ══════════════════════════════════════════════════════════════ */
+
+/* Home: live modes as a grid of equal cards */
+.modes--live {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  margin-bottom: 14px;
+}
+
+@media (min-width: 700px) {
+  .modes--live {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.modes--live .mode-card--live {
+  grid-column: auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.modes--live .mode-card--orange {
+  border-color: rgba(255, 122, 26, 0.4);
+  background:
+    linear-gradient(100deg, rgba(255, 122, 26, 0.14), transparent 55%),
+    var(--pitch);
+}
+
+.modes--live .mode-card--orange:hover {
+  border-color: rgba(255, 122, 26, 0.7);
+}
+
+.modes--live .mode-card--orange .mode-card__icon {
+  background: linear-gradient(160deg, var(--orange-hi), var(--orange));
+  box-shadow: 0 10px 24px -10px var(--orange-glow);
+}
+
+.mode-card.is-solved .mode-card__status {
+  color: var(--correct-edge) !important;
+}
+
+.mode-card__note {
+  margin-top: 8px !important;
+  font-size: 0.86rem !important;
+  color: var(--steel-dim) !important;
+}
+
+/* Guess chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px 0 10px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.chip--wrong { background: linear-gradient(180deg, color-mix(in srgb, var(--wrong) 88%, white), var(--wrong)); box-shadow: inset 0 0 0 1px var(--wrong-edge); }
+.chip--partial { background: linear-gradient(180deg, color-mix(in srgb, var(--partial) 85%, white), var(--partial)); box-shadow: inset 0 0 0 1px var(--partial-edge); }
+.chip--correct { background: linear-gradient(180deg, color-mix(in srgb, var(--correct) 85%, white), var(--correct)); box-shadow: inset 0 0 0 1px var(--correct-edge); }
+
+.chip__note {
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+.chip.is-new {
+  animation: chip-in 420ms var(--ease-out-back);
+}
+
+@keyframes chip-in {
+  from {
+    transform: scale(0.6) translateY(-6px);
+    opacity: 0;
+  }
+}
+
+/* Silhouette stage: the car's shadow over a lit garage floor */
+.sil-stage {
+  position: relative;
+  width: min(460px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background:
+    radial-gradient(60% 45% at 50% 38%, rgba(45, 140, 255, 0.28), transparent 70%),
+    radial-gradient(70% 30% at 50% 92%, rgba(255, 122, 26, 0.16), transparent 70%),
+    linear-gradient(180deg, #0c1427, #070b16);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+
+.sil-stage__floor {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 18%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
+}
+
+.sil-stage__color,
+.sil-stage__shadow {
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+}
+
+.sil-stage__color {
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 700ms var(--ease-enter),
+    transform 700ms var(--ease-enter);
+}
+
+.sil-stage__shadow {
+  background: linear-gradient(180deg, #dfe8fb, #9fb3d8);
+  -webkit-mask: var(--mask) center / contain no-repeat;
+  mask: var(--mask) center / contain no-repeat;
+  filter: drop-shadow(0 0 18px rgba(45, 140, 255, 0.55));
+  transition: opacity 700ms var(--ease-enter);
+  animation: sil-in 600ms var(--ease-enter);
+}
+
+@keyframes sil-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* After 7 misses the colours bleed through the shadow */
+.sil-stage.is-ghost .sil-stage__color {
+  opacity: 0.55;
+  transform: scale(1);
+}
+.sil-stage.is-ghost .sil-stage__shadow {
+  opacity: 0.6;
+}
+
+.sil-stage.is-revealed .sil-stage__color {
+  opacity: 1;
+  transform: scale(1);
+}
+.sil-stage.is-revealed .sil-stage__shadow {
+  opacity: 0;
+}
+
+/* Goal explosion: a zoomed, blurred replay frame that pulls back with every miss */
+.zoom-stage {
+  position: relative;
+  width: min(460px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--line-strong);
+  box-shadow:
+    0 30px 60px -30px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.zoom-stage__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--fx, 50%) var(--fy, 50%);
+  filter: blur(var(--blur, 0px)) saturate(1.15);
+  transition:
+    transform 900ms var(--ease-enter),
+    filter 900ms var(--ease-enter);
+}
+
+/* broadcast-style corner brackets */
+.zoom-stage::before,
+.zoom-stage::after {
+  content: '';
+  position: absolute;
+  z-index: 1; /* above the transformed image */
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
+.zoom-stage::before {
+  top: 12px;
+  left: 12px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 6px;
+}
+.zoom-stage::after {
+  right: 12px;
+  bottom: 12px;
+  border-left: 0;
+  border-top: 0;
+  border-bottom-right-radius: 6px;
+}
+
+.zoom-stage__level {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(7, 11, 22, 0.75);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.zoom-stage.is-revealed {
+  border-color: rgba(58, 210, 130, 0.6);
+}
+
+/* Result visuals */
+.result-thumb {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius);
+  object-fit: contain;
+  background: #0b1120;
+  border: 1px solid var(--line-strong);
+}
+
+.result-thumb--cover {
+  object-fit: cover;
+}
+
+.score-badge {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--blue-hi), var(--blue));
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.7rem;
+  color: #fff;
+}
+
+/* Higher or Lower */
+.rarer__progress {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rarer__progress li {
+  width: 26px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--pitch-3);
+  transition: background-color var(--t);
+}
+
+.rarer__progress li.is-now { background: var(--chalk); }
+.rarer__progress li.is-ok { background: var(--correct-edge); }
+.rarer__progress li.is-bad { background: var(--wrong-edge); }
+
+.rarer__pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+
+.rarer__vs {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, var(--blue) 0 50%, var(--orange) 50% 100%);
+  border: 3px solid var(--night);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #fff;
+  pointer-events: none;
+}
+
+.rarer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 14px 18px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--line-strong);
+  background:
+    radial-gradient(70% 50% at 50% 35%, rgba(45, 140, 255, 0.16), transparent 70%),
+    var(--pitch);
+  text-align: center;
+  transition:
+    transform var(--t) var(--ease-out-back),
+    border-color var(--t) var(--ease),
+    box-shadow var(--t) var(--ease);
+  animation: card-in 420ms var(--ease-enter) both;
+}
+
+.rarer-card:nth-child(2) {
+  animation-delay: 70ms;
+  background:
+    radial-gradient(70% 50% at 50% 35%, rgba(255, 122, 26, 0.14), transparent 70%),
+    var(--pitch);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+.rarer-card:hover:not(:disabled) {
+  transform: translateY(-4px);
+  border-color: var(--chalk);
+  box-shadow: 0 18px 40px -18px rgba(234, 240, 251, 0.35);
+}
+
+.rarer-card:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.rarer-card:disabled {
+  cursor: default;
+}
+
+.rarer-card__kind {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--steel);
+}
+
+.rarer-card__img {
+  width: min(200px, 100%);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: var(--radius);
+  transition: transform 400ms var(--ease-out-back);
+}
+
+.rarer-card:hover:not(:disabled) .rarer-card__img {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.rarer-card__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.15;
+}
+
+.rarer-card__rarity {
+  min-width: 110px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px dashed var(--line-strong);
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--steel);
+}
+
+.rarer-card__rarity.is-shown {
+  border: 1px solid color-mix(in srgb, var(--rc) 60%, transparent);
+  background: color-mix(in srgb, var(--rc) 16%, transparent);
+  color: var(--rc);
+  animation: chip-in 380ms var(--ease-out-back);
+}
+
+.rarer-card.is-correct {
+  border-color: var(--correct-edge);
+  box-shadow: 0 0 0 3px rgba(58, 210, 130, 0.25);
+}
+
+.rarer-card.is-wrong {
+  border-color: var(--wrong-edge);
+  opacity: 0.8;
+}
+
+.rarer-card.is-picked.is-wrong {
+  animation: shake 380ms var(--ease);
+}
+
+@media (max-width: 560px) {
+  .rarer__pair {
+    gap: 10px;
+  }
+  .rarer-card {
+    padding: 12px 8px 14px;
+  }
+  .rarer-card__name {
+    font-size: 0.98rem;
+  }
+  .rarer-card__rarity {
+    min-width: 0;
+    padding: 3px 10px;
+    font-size: 0.85rem;
+  }
+  .rarer__vs {
+    width: 44px;
+    height: 44px;
+    font-size: 0.95rem;
+  }
+  .chip {
+    font-size: 0.88rem;
+  }
+}

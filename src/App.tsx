@@ -5,9 +5,28 @@ import { GithubIcon } from './components/GithubIcon';
 import { Home } from './components/Home';
 import { HelpModal, SettingsModal, StatsModal } from './components/InfoModals';
 import { ClassicGame } from './modes/classic/ClassicGame';
+import { ExplosionGame } from './modes/explosion/ExplosionGame';
+import { RarerGame } from './modes/rarer/RarerGame';
+import { SilhouetteGame } from './modes/silhouette/SilhouetteGame';
+import type { Variant } from './modes/shared/useDailyGuess';
 import { loadSettings, readJSON, saveSettings, writeJSON, type Settings } from './lib/storage';
 
 type Dialog = 'help' | 'stats' | 'settings' | null;
+type GameProps = { variant: Variant; navigate: (path: string) => void };
+
+/** Live modes by id. Each gets /<id> (daily) and /<id>/practice. */
+const ROUTES: Record<string, (p: GameProps) => React.ReactElement> = {
+  classic: (p) => <ClassicGame {...p} />,
+  silhouette: (p) => <SilhouetteGame {...p} />,
+  explosion: (p) => <ExplosionGame {...p} />,
+  rarer: (p) => <RarerGame {...p} />,
+};
+
+function parseRoute(path: string): { modeId: string | null; variant: Variant } {
+  const m = /^\/([a-z]+)(\/practice)?\/?$/.exec(path);
+  if (!m || !ROUTES[m[1]!]) return { modeId: null, variant: 'daily' };
+  return { modeId: m[1]!, variant: m[2] ? 'practice' : 'daily' };
+}
 
 const readHash = () => window.location.hash.replace(/^#/, '') || '/';
 
@@ -44,18 +63,18 @@ export default function App() {
     saveSettings(settings);
   }, [settings]);
 
-  // First visit → show the rules once.
-  useEffect(() => {
-    if (!readJSON('seenHelp', { v: false }).v) {
-      setDialog('help');
-      writeJSON('seenHelp', { v: true });
-    }
-  }, []);
+  const { modeId, variant } = parseRoute(path);
 
-  let page;
-  if (path === '/classic') page = <ClassicGame variant="daily" navigate={navigate} />;
-  else if (path === '/classic/practice') page = <ClassicGame variant="practice" navigate={navigate} />;
-  else page = <Home navigate={navigate} />;
+  // First visit to the site, and first visit to each mode → show its rules once.
+  useEffect(() => {
+    const key = modeId && modeId !== 'classic' ? `seenHelp:${modeId}` : 'seenHelp';
+    if (!readJSON(key, { v: false }).v) {
+      setDialog('help');
+      writeJSON(key, { v: true });
+    }
+  }, [modeId]);
+
+  const page = modeId ? ROUTES[modeId]!({ variant, navigate }) : <Home navigate={navigate} />;
 
   const close = () => setDialog(null);
 
@@ -124,8 +143,8 @@ export default function App() {
         </p>
       </footer>
 
-      <HelpModal open={dialog === 'help'} onClose={close} />
-      <StatsModal open={dialog === 'stats'} onClose={close} />
+      <HelpModal open={dialog === 'help'} onClose={close} modeId={modeId ?? 'classic'} />
+      <StatsModal open={dialog === 'stats'} onClose={close} modeId={modeId ?? 'classic'} />
       <SettingsModal open={dialog === 'settings'} onClose={close} settings={settings} onChange={setSettings} />
     </div>
   );

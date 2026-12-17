@@ -1,19 +1,30 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CornerDownLeft, Search } from 'lucide-react';
-import type { RLItem } from '../../data/items';
-import { itemLabel } from '../../data/items';
-import { searchItems } from '../../lib/search';
-import { ItemIcon, rarityClass } from '../../components/ItemIcon';
+import { searchItems, type Searchable } from '../../lib/search';
 
-interface Props {
-  items: readonly RLItem[];
+interface Props<T extends Searchable> {
+  items: readonly T[];
   exclude: ReadonlySet<number>;
-  onSubmit: (item: RLItem) => void;
+  onSubmit: (item: T) => void;
   disabled?: boolean;
+  /** What is being guessed, for the placeholder and labels ("item", "car body"…). */
+  noun?: string;
+  renderIcon?: (item: T) => ReactNode;
+  renderLabel?: (item: T) => ReactNode;
+  renderMeta?: (item: T) => ReactNode;
 }
 
 /** Accessible combobox (ARIA 1.2 pattern) with keyboard navigation and a global "/" shortcut. */
-export function GuessInput({ items, exclude, onSubmit, disabled }: Props) {
+export function GuessInput<T extends Searchable>({
+  items,
+  exclude,
+  onSubmit,
+  disabled,
+  noun = 'item',
+  renderIcon,
+  renderLabel = (item) => item.name,
+  renderMeta,
+}: Props<T>) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -43,7 +54,7 @@ export function GuessInput({ items, exclude, onSubmit, disabled }: Props) {
 
   const [shake, setShake] = useState(0);
 
-  const choose = (item: RLItem | undefined) => {
+  const choose = (item: T | undefined) => {
     if (!item) {
       setShake((n) => n + 1); // cleared on animationend, so the next miss shakes again
       return;
@@ -85,8 +96,8 @@ export function GuessInput({ items, exclude, onSubmit, disabled }: Props) {
           aria-controls={listId}
           aria-activedescendant={showList ? activeId : undefined}
           aria-autocomplete="list"
-          aria-label="Guess an item"
-          placeholder={disabled ? 'Solved! Come back tomorrow' : 'Type an item name…'}
+          aria-label={`Guess the ${noun}`}
+          placeholder={disabled ? 'Solved! Come back tomorrow' : `Type a ${noun} name…`}
           value={query}
           disabled={disabled}
           autoComplete="off"
@@ -116,7 +127,7 @@ export function GuessInput({ items, exclude, onSubmit, disabled }: Props) {
         <ul id={listId} role="listbox" className="guess-input__list">
           {results.length === 0 && (
             <li className="guess-input__empty" role="option" aria-selected="false" aria-disabled="true">
-              No items match “{query}”
+              Nothing matches “{query}”
             </li>
           )}
           {results.map((item, i) => (
@@ -133,11 +144,9 @@ export function GuessInput({ items, exclude, onSubmit, disabled }: Props) {
                 choose(item);
               }}
             >
-              <ItemIcon item={item} size={36} />
-              <span className="guess-input__name">{itemLabel(item)}</span>
-              <span className="guess-input__meta">
-                {item.type} · <span className={`rarity-text ${rarityClass(item.rarity)}`}>{item.rarity}</span>
-              </span>
+              {renderIcon?.(item)}
+              <span className="guess-input__name">{renderLabel(item)}</span>
+              {renderMeta && <span className="guess-input__meta">{renderMeta(item)}</span>}
             </li>
           ))}
         </ul>

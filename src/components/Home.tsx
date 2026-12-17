@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { Check, Flame, Lock, Play, Shuffle } from 'lucide-react';
-import { ITEMS } from '../data/items';
-import { MODES } from '../modes/registry';
-import { MODE_ID } from '../modes/classic/useClassicGame';
+import { MODES, type ModeDef } from '../modes/registry';
 import { readJSON, loadStats, liveStreak } from '../lib/storage';
 import { puzzleNumber, utcDayNumber } from '../lib/seed';
 import { AuthorCard } from './AuthorCard';
@@ -12,19 +10,26 @@ import { DemoCard } from './DemoCard';
 /** The load sequence plays once per visit, not every time you come back to the home screen. */
 let heroPlayed = false;
 
-function dailyState() {
-  const today = utcDayNumber();
-  const save = readJSON<{ day: number; guesses: number[] }>(`${MODE_ID}:daily`, { day: -1, guesses: [] });
-  const stats = loadStats(MODE_ID);
-  const solved = stats.lastWonDay === today;
-  const guesses = save.day === today ? save.guesses.length : 0;
-  let status: 'solved' | 'playing' | 'new' = 'new';
-  if (solved) status = 'solved';
-  else if (guesses > 0) status = 'playing';
-  return { today, status, guesses, streak: liveStreak(stats, today) };
+type DailyStatus = 'solved' | 'playing' | 'new';
+
+/** Reads any mode's daily save: guess modes store `guesses`, Higher or Lower stores `answers`. */
+function dailyState(mode: ModeDef, today: number) {
+  const save = readJSON<{ day: number; guesses?: number[]; answers?: boolean[] }>(`${mode.id}:daily`, { day: -1 });
+  const stats = loadStats(mode.id);
+  const progress = save.day === today ? (save.guesses ?? save.answers ?? []).length : 0;
+  let status: DailyStatus = 'new';
+  if (stats.lastWonDay === today) status = 'solved';
+  else if (progress > 0) status = 'playing';
+  return { status, progress, streak: liveStreak(stats, today) };
 }
 
-const PLAY_LABEL = { solved: 'See today’s result', playing: 'Continue today’s puzzle', new: 'Play today’s puzzle' };
+function statusText(mode: ModeDef, status: DailyStatus, progress: number) {
+  if (status === 'solved') return mode.resultLabel === 'score' ? 'Played today' : 'Solved today';
+  if (status === 'playing') return mode.resultLabel === 'score' ? `Round ${progress + 1} of 10` : `${progress} guesses so far`;
+  return 'Today’s puzzle is waiting';
+}
+
+const PLAY_LABEL: Record<DailyStatus, string> = { solved: 'See result', playing: 'Continue', new: 'Play daily' };
 
 export function Home({ navigate }: { navigate: (path: string) => void }) {
   const [animate] = useState(() => {
@@ -32,7 +37,11 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
     heroPlayed = true;
     return first;
   });
-  const { today, status, guesses, streak } = dailyState();
+  const today = utcDayNumber();
+  const live = MODES.filter((m) => m.status === 'live');
+  const soon = MODES.filter((m) => m.status === 'soon');
+  const classic = dailyState(MODES[0]!, today);
+  const solvedCount = live.filter((m) => dailyState(m, today).status === 'solved').length;
 
   return (
     <section className="home">
@@ -50,12 +59,13 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
             </span>
           </h1>
           <p className="hero__lead">
-            Pick any item and see how its type, rarity, year and source stack up against the secret one. Same item for
-            everyone, new one at midnight UTC.
+            {live.length} daily games built from real Rocket League items: attributes, car silhouettes, goal explosions and
+            rarity face-offs. Same puzzles for everyone, new ones at midnight UTC.
           </p>
           <div className="hero__actions">
             <button className="btn btn--primary btn--lg" onClick={() => navigate('/classic')}>
-              <Play size={18} fill="currentColor" /> {PLAY_LABEL[status]}
+              <Play size={18} fill="currentColor" />{' '}
+              {classic.status === 'solved' ? 'See today’s Classic' : classic.status === 'playing' ? 'Continue Classic' : 'Play today’s Classic'}
             </button>
             <button className="btn btn--ghost btn--lg" onClick={() => navigate('/classic/practice')}>
               <Shuffle size={18} /> Practice
@@ -67,8 +77,10 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
               <dd>#{puzzleNumber(today)}</dd>
             </div>
             <div>
-              <dt>Items</dt>
-              <dd>{ITEMS.length}</dd>
+              <dt>Done today</dt>
+              <dd>
+                {solvedCount}/{live.length}
+              </dd>
             </div>
             <div>
               <dt>Next in</dt>
@@ -82,44 +94,46 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
       </div>
 
       <h2 className="section-title">Game modes</h2>
-      <ul className="modes">
-        {MODES.map((m) => {
+      <ul className="modes modes--live">
+        {live.map((m) => {
           const Icon = m.icon;
-          if (m.status === 'live') {
-            return (
-              <li key={m.id} className="mode-card mode-card--live">
+          const { status, progress, streak } = dailyState(m, today);
+          return (
+            <li key={m.id} className={`mode-card mode-card--live mode-card--${m.accent} ${status === 'solved' ? 'is-solved' : ''}`}>
+              <div className="mode-card__head">
                 <span className="mode-card__icon" aria-hidden="true">
-                  <Icon size={28} />
+                  <Icon size={26} />
                 </span>
-                <div className="mode-card__body">
-                  <h3>{m.title}</h3>
-                  <p>{m.tagline}</p>
-                  <p className="mode-card__status">
-                    {status === 'solved' && (
-                      <>
-                        <Check size={15} /> Solved today
-                      </>
-                    )}
-                    {status === 'playing' && <>{guesses} guesses so far today</>}
-                    {status === 'new' && <>Today’s puzzle is waiting</>}
-                    {streak > 0 && (
-                      <span className="streak-pill" title="Current streak">
-                        <Flame size={13} /> {streak}
-                      </span>
-                    )}
-                  </p>
-                </div>
-                <div className="mode-card__actions">
-                  <button className="btn btn--primary" onClick={() => navigate(`/${m.id}`)}>
-                    {status === 'solved' ? 'See result' : 'Play daily'}
-                  </button>
-                  <button className="btn btn--ghost" onClick={() => navigate(`/${m.id}/practice`)}>
-                    <Shuffle size={16} /> Practice
-                  </button>
-                </div>
-              </li>
-            );
-          }
+                {streak > 0 && (
+                  <span className="streak-pill" title="Current streak">
+                    <Flame size={13} /> {streak}
+                  </span>
+                )}
+              </div>
+              <div className="mode-card__body">
+                <h3>{m.title}</h3>
+                <p>{m.tagline}</p>
+                <p className="mode-card__status">
+                  {status === 'solved' && <Check size={15} />}
+                  {statusText(m, status, progress)}
+                </p>
+              </div>
+              <div className="mode-card__actions">
+                <button className="btn btn--primary" onClick={() => navigate(`/${m.id}`)}>
+                  {PLAY_LABEL[status]}
+                </button>
+                <button className="btn btn--ghost" onClick={() => navigate(`/${m.id}/practice`)} aria-label={`${m.title} practice`}>
+                  <Shuffle size={16} /> Practice
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <ul className="modes">
+        {soon.map((m) => {
+          const Icon = m.icon;
           return (
             <li key={m.id} className={`mode-card is-locked mode-card--${m.accent}`}>
               <div className="mode-card__head">
@@ -133,6 +147,7 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
               <div className="mode-card__body">
                 <h3>{m.title}</h3>
                 <p>{m.tagline}</p>
+                {m.blockedBy && <p className="mode-card__note">{m.blockedBy}</p>}
               </div>
             </li>
           );

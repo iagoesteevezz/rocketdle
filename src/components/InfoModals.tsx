@@ -2,11 +2,30 @@ import { useState } from 'react';
 import { Modal } from './Modal';
 import { liveStreak, loadStats, saveStats, EMPTY_STATS, type Settings } from '../lib/storage';
 import { utcDayNumber } from '../lib/seed';
-import { MODE_ID } from '../modes/classic/useClassicGame';
+import { modeById, MODES } from '../modes/registry';
 
-export function HelpModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function HelpModal({ open, onClose, modeId = 'classic' }: { open: boolean; onClose: () => void; modeId?: string }) {
+  const mode = modeById(modeId);
+  if (mode && mode.id !== 'classic' && mode.rules.length) {
+    return (
+      <Modal open={open} onClose={onClose} title={`How to play · ${mode.title}`}>
+        <div className="prose">
+          <ul>
+            {mode.rules.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+          <p>Every mode has a Daily puzzle, the same for everyone, and an unlimited Practice mode that never touches your streak.</p>
+          <p className="muted">
+            Other modes: {MODES.filter((m) => m.status === 'live' && m.id !== mode.id).map((m) => m.title).join(', ')}. A new
+            puzzle starts every day at 00:00 UTC. Rocketdle is a fan project and is not affiliated with Psyonix or Epic Games.
+          </p>
+        </div>
+      </Modal>
+    );
+  }
   return (
-    <Modal open={open} onClose={onClose} title="How to play">
+    <Modal open={open} onClose={onClose} title="How to play · Classic">
       <div className="prose">
         <p>
           Guess the secret <strong>Rocket League item</strong>. Every guess reveals how its attributes compare with the
@@ -49,8 +68,10 @@ export function HelpModal({ open, onClose }: { open: boolean; onClose: () => voi
   );
 }
 
-export function StatsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const stats = loadStats(MODE_ID);
+export function StatsModal({ open, onClose, modeId = 'classic' }: { open: boolean; onClose: () => void; modeId?: string }) {
+  const mode = modeById(modeId) ?? MODES[0]!;
+  const byScore = mode.resultLabel === 'score';
+  const stats = loadStats(mode.id);
   const today = utcDayNumber();
   const buckets = Object.entries(stats.distribution)
     .map(([k, v]) => [Number(k), v] as const)
@@ -59,7 +80,7 @@ export function StatsModal({ open, onClose }: { open: boolean; onClose: () => vo
   const avg = stats.wins ? (stats.totalGuesses / stats.wins).toFixed(1) : '–';
 
   return (
-    <Modal open={open} onClose={onClose} title="Statistics · Classic">
+    <Modal open={open} onClose={onClose} title={`Statistics · ${mode.title}`}>
       <dl className="stat-grid">
         <div>
           <dd>{stats.played}</dd>
@@ -67,11 +88,11 @@ export function StatsModal({ open, onClose }: { open: boolean; onClose: () => vo
         </div>
         <div>
           <dd>{stats.wins}</dd>
-          <dt>Solved</dt>
+          <dt>{byScore ? 'Finished' : 'Solved'}</dt>
         </div>
         <div>
           <dd>{avg}</dd>
-          <dt>Avg. guesses</dt>
+          <dt>{byScore ? 'Avg. score' : 'Avg. guesses'}</dt>
         </div>
         <div>
           <dd>{liveStreak(stats, today)}</dd>
@@ -82,9 +103,9 @@ export function StatsModal({ open, onClose }: { open: boolean; onClose: () => vo
           <dt>Best streak</dt>
         </div>
       </dl>
-      <h3 className="dist-title">Guess distribution</h3>
+      <h3 className="dist-title">{byScore ? 'Score distribution' : 'Guess distribution'}</h3>
       {buckets.length === 0 ? (
-        <p className="muted">Solve your first daily puzzle to see your distribution.</p>
+        <p className="muted">Finish your first daily {mode.title} puzzle to see your distribution.</p>
       ) : (
         <ol className="dist">
           {buckets.map(([guesses, count]) => (
@@ -141,11 +162,14 @@ export function SettingsModal({
         <div className="settings__danger">
           {confirmReset ? (
             <>
-              <span>Erase all Classic stats?</span>
+              <span>Erase the stats of every mode?</span>
               <button
                 className="btn btn--danger"
                 onClick={() => {
-                  saveStats(MODE_ID, EMPTY_STATS);
+                  for (const m of MODES) {
+                    saveStats(m.id, EMPTY_STATS);
+                    saveStats(`${m.id}-practice`, EMPTY_STATS);
+                  }
                   setConfirmReset(false);
                 }}
               >

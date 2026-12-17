@@ -1,0 +1,1032 @@
+[
+ {
+  "id": 1903,
+  "name": "Classic",
+  "rarity": "Common"
+ },
+ {
+  "id": 1904,
+  "name": "Electroshock",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 1905,
+  "name": "Fireworks",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 1907,
+  "name": "Sub-Zero",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 1908,
+  "name": "Hellfire",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 2023,
+  "name": "Vampire Bat",
+  "rarity": "Import"
+ },
+ {
+  "id": 2027,
+  "name": "Party Time",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 2044,
+  "name": "Dueling Dragons",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 2329,
+  "name": "Popcorn",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 2349,
+  "name": "Poly Pop",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 2355,
+  "name": "Reaper",
+  "rarity": "Import"
+ },
+ {
+  "id": 2482,
+  "name": "Happy Holidays",
+  "rarity": "Import"
+ },
+ {
+  "id": 2700,
+  "name": "Butterflies",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 2702,
+  "name": "Toon",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 2791,
+  "name": "Ballistic",
+  "rarity": "Limited"
+ },
+ {
+  "id": 2817,
+  "name": "Atomizer",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 2915,
+  "name": "Juiced",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 2922,
+  "name": "Beach Party",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 2975,
+  "name": "T. rex",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 3018,
+  "name": "Striker",
+  "rarity": "Limited"
+ },
+ {
+  "id": 3071,
+  "name": "Singularity",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 3129,
+  "name": "Supernova I",
+  "rarity": "Limited"
+ },
+ {
+  "id": 3324,
+  "name": "Hot Wheels",
+  "rarity": "Limited"
+ },
+ {
+  "id": 3453,
+  "name": "Solar Flare",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 3523,
+  "name": "Quasar I",
+  "rarity": "Limited"
+ },
+ {
+  "id": 3645,
+  "name": "Lantern Lift",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 3703,
+  "name": "Paper Dragon",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 3763,
+  "name": "Shattered",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 3953,
+  "name": "Big Splash",
+  "rarity": "Limited"
+ },
+ {
+  "id": 3974,
+  "name": "Force Razor I",
+  "rarity": "Limited"
+ },
+ {
+  "id": 4068,
+  "name": "Stay Puft",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 4118,
+  "name": "Neuro-Agitator",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 4179,
+  "name": "Voxel",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 4218,
+  "name": "Dust Cloud",
+  "rarity": "Limited"
+ },
+ {
+  "id": 4328,
+  "name": "Kablooey",
+  "rarity": "Limited"
+ },
+ {
+  "id": 4373,
+  "name": "Tactical Nuke",
+  "rarity": "Limited"
+ },
+ {
+  "id": 4377,
+  "name": "Wall Breaker I",
+  "rarity": "Limited"
+ },
+ {
+  "id": 4522,
+  "name": "Meta-Blast",
+  "rarity": "Limited"
+ },
+ {
+  "id": 4523,
+  "name": "Floppy Fish",
+  "rarity": "Limited"
+ },
+ {
+  "id": 4524,
+  "name": "Meteor Storm",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 4549,
+  "name": "Gravity Bomb",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 4718,
+  "name": "Riser",
+  "rarity": "Limited"
+ },
+ {
+  "id": 4765,
+  "name": "HoloData",
+  "rarity": "Limited"
+ },
+ {
+  "id": 4784,
+  "name": "Grand Slam",
+  "rarity": "Import"
+ },
+ {
+  "id": 4805,
+  "name": "Overgrowth",
+  "rarity": "Limited"
+ },
+ {
+  "id": 4823,
+  "name": "Tentagoal",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 4873,
+  "name": "Rad Rock",
+  "rarity": "Limited"
+ },
+ {
+  "id": 4887,
+  "name": "Hades Bomb",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 4981,
+  "name": "Light Show",
+  "rarity": "Limited"
+ },
+ {
+  "id": 5061,
+  "name": "League Legacy",
+  "rarity": "Limited"
+ },
+ {
+  "id": 5104,
+  "name": "Abracadabra",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 5131,
+  "name": "DigiGlobe",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 5134,
+  "name": "Spatial Rift",
+  "rarity": "Limited"
+ },
+ {
+  "id": 5237,
+  "name": "Nomster",
+  "rarity": "Limited"
+ },
+ {
+  "id": 5262,
+  "name": "Hand Heart",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 5287,
+  "name": "Air Strike",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 5378,
+  "name": "Buffy-Sugo",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 5419,
+  "name": "Cosmosis",
+  "rarity": "Limited"
+ },
+ {
+  "id": 5456,
+  "name": "Dunker",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 5568,
+  "name": "Planetary",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 5656,
+  "name": "Amplidude",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 5659,
+  "name": "Carbonator",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 5708,
+  "name": "Sphenergy",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 5826,
+  "name": "Atomic Blip",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 5851,
+  "name": "Chromatic Hollow",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 5906,
+  "name": "Chequered Flag",
+  "rarity": "Limited"
+ },
+ {
+  "id": 5955,
+  "name": "Ball-Star",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 5975,
+  "name": "Phoenix Cannon",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 5986,
+  "name": "Corbital",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 6033,
+  "name": "Night-Mare",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 6169,
+  "name": "Yeehaw",
+  "rarity": "Limited"
+ },
+ {
+  "id": 6743,
+  "name": "The Dark Knight",
+  "rarity": "Import"
+ },
+ {
+  "id": 6805,
+  "name": "Batman (1989)",
+  "rarity": "Import"
+ },
+ {
+  "id": 6922,
+  "name": "Wow!",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 7471,
+  "name": "The Batman",
+  "rarity": "Import"
+ },
+ {
+  "id": 7485,
+  "name": "Elemental",
+  "rarity": "Limited"
+ },
+ {
+  "id": 7542,
+  "name": "Shield Breaker",
+  "rarity": "Limited"
+ },
+ {
+  "id": 7589,
+  "name": "Calculated",
+  "rarity": "Limited"
+ },
+ {
+  "id": 7732,
+  "name": "Phoenix Fire",
+  "rarity": "Limited"
+ },
+ {
+  "id": 7796,
+  "name": "Surge Burst",
+  "rarity": "Limited"
+ },
+ {
+  "id": 7926,
+  "name": "Savage Spray",
+  "rarity": "Limited"
+ },
+ {
+  "id": 8165,
+  "name": "Fire Clap",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 8262,
+  "name": "Chipote Chillón",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 8278,
+  "name": "Billy The Puppet",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 8315,
+  "name": "Polyhedral",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 8349,
+  "name": "Flame Rain",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 8536,
+  "name": "Brimstone",
+  "rarity": "Limited"
+ },
+ {
+  "id": 8749,
+  "name": "Beastbox",
+  "rarity": "Limited"
+ },
+ {
+  "id": 8754,
+  "name": "Fungi Forest",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 8765,
+  "name": "Aquarium",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 8815,
+  "name": "Lotus Bloom",
+  "rarity": "Limited"
+ },
+ {
+  "id": 8837,
+  "name": "Chemergy",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 8839,
+  "name": "Bee Hive",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 8840,
+  "name": "Bubble Gum",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 8848,
+  "name": "Tidal Rave",
+  "rarity": "Limited"
+ },
+ {
+  "id": 8883,
+  "name": "Mandala",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 8901,
+  "name": "Shark Attack",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 9009,
+  "name": "Fluorescent Fume",
+  "rarity": "Limited"
+ },
+ {
+  "id": 9016,
+  "name": "Laser-Light",
+  "rarity": "Limited"
+ },
+ {
+  "id": 9027,
+  "name": "Smokeshow",
+  "rarity": "Limited"
+ },
+ {
+  "id": 9087,
+  "name": "Twisted Tornado",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 9163,
+  "name": "Optimus Prime",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 9226,
+  "name": "Spellbound",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 9267,
+  "name": "Cool Pillow",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 9398,
+  "name": "Zero's World",
+  "rarity": "Limited"
+ },
+ {
+  "id": 9463,
+  "name": "Virused",
+  "rarity": "Limited"
+ },
+ {
+  "id": 9482,
+  "name": "Atlantis",
+  "rarity": "Limited"
+ },
+ {
+  "id": 9553,
+  "name": "Jack Skellington",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 9563,
+  "name": "Ka-chow",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 9597,
+  "name": "Genie Lamp",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 9683,
+  "name": "Pointbreak",
+  "rarity": "Limited"
+ },
+ {
+  "id": 9709,
+  "name": "Cyberspace",
+  "rarity": "Limited"
+ },
+ {
+  "id": 9718,
+  "name": "Eyescore",
+  "rarity": "Limited"
+ },
+ {
+  "id": 9730,
+  "name": "Frosted Holidays",
+  "rarity": "Import"
+ },
+ {
+  "id": 9805,
+  "name": "Sweet Score",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 9813,
+  "name": "Seismic Charge",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 9815,
+  "name": "Whistling Birds",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 9846,
+  "name": "Heatquake",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 9908,
+  "name": "Wing Wraith",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 10163,
+  "name": "Wolverine Slash",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 10295,
+  "name": "Power Chord",
+  "rarity": "Limited"
+ },
+ {
+  "id": 10300,
+  "name": "Fire Baller",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 10318,
+  "name": "Tesseract",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 10377,
+  "name": "Dark Angel",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 10397,
+  "name": "Strikefire",
+  "rarity": "Limited"
+ },
+ {
+  "id": 10415,
+  "name": "Divine Intervention",
+  "rarity": "Limited"
+ },
+ {
+  "id": 10474,
+  "name": "Walker World",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 10555,
+  "name": "Deadpool Rides Again",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 10604,
+  "name": "Vol. 11",
+  "rarity": "Limited"
+ },
+ {
+  "id": 10707,
+  "name": "Cosmic Overdrive",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 10745,
+  "name": "Rocketmancer",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 10767,
+  "name": "PUMA Blast",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 10844,
+  "name": "The Incredibles",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 10931,
+  "name": "Powder Keg",
+  "rarity": "Limited"
+ },
+ {
+  "id": 10941,
+  "name": "Countdown",
+  "rarity": "Limited"
+ },
+ {
+  "id": 10946,
+  "name": "Cupid's Bullseye",
+  "rarity": "Limited"
+ },
+ {
+  "id": 10947,
+  "name": "Pixel Popper",
+  "rarity": "Limited"
+ },
+ {
+  "id": 10949,
+  "name": "In-Finite",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 10954,
+  "name": "Disco Party",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 10964,
+  "name": "Sporetex",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 11012,
+  "name": "Blood Moon",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 11062,
+  "name": "R.I.P.",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 11067,
+  "name": "Puzzle Cube",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 11113,
+  "name": "AC Milan (Puma x Off-White)",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 11162,
+  "name": "Miku Pop",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 11200,
+  "name": "Godzilla x Kong",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 11252,
+  "name": "Chronosis",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 11288,
+  "name": "Hologlass",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 11291,
+  "name": "Get Over Here!",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 11352,
+  "name": "Looperstar",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 11358,
+  "name": "Plasma Ball",
+  "rarity": "Limited"
+ },
+ {
+  "id": 11413,
+  "name": "Bob's Ramen",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 11425,
+  "name": "Gilded Geyser",
+  "rarity": "Limited"
+ },
+ {
+  "id": 11606,
+  "name": "Dimensionator",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 11718,
+  "name": "Real Madrid CF",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 11751,
+  "name": "Yes!",
+  "rarity": "Limited"
+ },
+ {
+  "id": 11836,
+  "name": "Morphin' Time",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 11839,
+  "name": "Nice Shot!",
+  "rarity": "Limited"
+ },
+ {
+  "id": 11870,
+  "name": "deadmau5 Forever",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 11904,
+  "name": "One-Punch Man",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 11955,
+  "name": "Sonic Rings",
+  "rarity": "Limited"
+ },
+ {
+  "id": 11956,
+  "name": "Super Sonic",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 11972,
+  "name": "Nuggy",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12009,
+  "name": "Snake Score",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12015,
+  "name": "Rubber Ducky",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12049,
+  "name": "Daft Punk",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 12087,
+  "name": "Huggy Wuggy",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 12165,
+  "name": "Bikini Bottom",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 12227,
+  "name": "Quidditch",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 12258,
+  "name": "Getsuga Jujisho",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 12287,
+  "name": "Big Score",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12305,
+  "name": "Goal Wild",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12429,
+  "name": "K.O.",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12437,
+  "name": "Foosball",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12453,
+  "name": "Anyone Can Cook",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 12493,
+  "name": "Close Encounter",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 12520,
+  "name": "Demigodly",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12564,
+  "name": "Kaleido",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12590,
+  "name": "Paintfall",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12660,
+  "name": "Kitty Up",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12672,
+  "name": "Winter Herald",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12687,
+  "name": "Seal the Goal",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 12712,
+  "name": "Drone Dome",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12714,
+  "name": "Big Bang",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12753,
+  "name": "Starmax",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 12758,
+  "name": "Lit Up",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 12760,
+  "name": "Chomp Champ",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12773,
+  "name": "FIFA 2026",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12803,
+  "name": "Phantom Thieves of Hearts",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 12808,
+  "name": "Phantom Ooze",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12822,
+  "name": "Arsène",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 12921,
+  "name": "Blue Chip",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12966,
+  "name": "Anipop",
+  "rarity": "Limited"
+ },
+ {
+  "id": 12981,
+  "name": "Phrosgoth",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 12984,
+  "name": "Dust Devil",
+  "rarity": "Limited"
+ },
+ {
+  "id": 13026,
+  "name": "Street Racer",
+  "rarity": "Limited"
+ },
+ {
+  "id": 13036,
+  "name": "Honor Clash",
+  "rarity": "Limited"
+ },
+ {
+  "id": 13051,
+  "name": "Ball 4 All",
+  "rarity": "Black Market"
+ },
+ {
+  "id": 13057,
+  "name": "Best Buds",
+  "rarity": "Limited"
+ },
+ {
+  "id": 13077,
+  "name": "Starmageddon",
+  "rarity": "Exotic"
+ },
+ {
+  "id": 13180,
+  "name": "Fraylo",
+  "rarity": "Limited"
+ },
+ {
+  "id": 13230,
+  "name": "The GOAT",
+  "rarity": "Limited"
+ },
+ {
+  "id": 13571,
+  "name": "Standard Green",
+  "rarity": "Import"
+ },
+ {
+  "id": 13920,
+  "name": "Going Merry",
+  "rarity": "Import"
+ },
+ {
+  "id": 13927,
+  "name": "Freddy Fazbear",
+  "rarity": "Import"
+ },
+ {
+  "id": 13945,
+  "name": "World Champs",
+  "rarity": "Import"
+ }
+]
