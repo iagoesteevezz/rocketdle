@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import { ArrowDown, ArrowUp, SkipForward } from 'lucide-react';
 import { itemLabel, SEASONS, type RLItem } from '../../data/items';
 import { ItemIcon } from '../../components/ItemIcon';
 import { REVEAL_STAGGER_MS } from '../../lib/motion';
@@ -98,10 +98,27 @@ export function GuessTable({ guesses, revealId }: { guesses: Guess[]; revealId: 
           ))}
         </div>
 
-        {newestFirst.map(({ item, result }) => {
-          const reveal = item.id === revealId;
+        {newestFirst.map(({ id, item, result }) => {
+          const reveal = id === revealId;
+          if (!item || !result) {
+            return (
+              <div role="row" key={id} className="guess-table__row guess-table__row--skip">
+                <Cell index={0} reveal={reveal} className="cell--item cell--skip" label="Skipped turn">
+                  <span className="skip-icon" aria-hidden="true">
+                    <SkipForward size={20} />
+                  </span>
+                  <span className="cell__item-name">Skipped</span>
+                </Cell>
+                {ATTRIBUTES.map((k, i) => (
+                  <Cell key={k} index={i + 1} reveal={reveal} className="cell--unknown" label={`${ATTRIBUTE_META[k].label}: skipped`}>
+                    <span className="cell__value">–</span>
+                  </Cell>
+                ))}
+              </div>
+            );
+          }
           return (
-            <div role="row" key={item.id} className="guess-table__row">
+            <div role="row" key={id} className="guess-table__row">
               <Cell index={0} reveal={reveal} className="cell--item" label={itemLabel(item)}>
                 <ItemIcon item={item} size={44} />
                 <span className="cell__item-name">{itemLabel(item)}</span>

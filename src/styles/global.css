@@ -2590,3 +2590,40 @@ kbd {
     font-size: 0.88rem;
   }
 }
+
+/* Classic: skip a turn */
+.skip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  margin-top: -6px;
+}
+
+.btn--sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+}
+
+.skip-row__hint {
+  color: var(--steel-dim);
+  font-size: 0.88rem;
+}
+
+.cell--skip .cell__item-name {
+  color: var(--steel);
+  font-style: italic;
+}
+
+.skip-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--line-strong);
+  color: var(--steel);
+  flex: none;
+}

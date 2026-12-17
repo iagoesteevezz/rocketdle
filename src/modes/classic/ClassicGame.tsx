@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CalendarDays, Shuffle } from 'lucide-react';
+import { CalendarDays, Shuffle, SkipForward } from 'lucide-react';
 import { CLASSIC_ITEMS, itemLabel } from '../../data/items';
 import { ItemIcon, rarityClass } from '../../components/ItemIcon';
 import { liveStreak } from '../../lib/storage';
@@ -121,12 +121,21 @@ export function ClassicGame({ variant, navigate }: Props) {
         />
       )}
 
+      {!game.won && (
+        <div className="skip-row">
+          <button className="btn btn--ghost btn--sm" onClick={game.skip}>
+            <SkipForward size={16} /> Skip this guess
+          </button>
+          <span className="skip-row__hint">No idea? Use up a turn without naming an item. Hints unlock sooner.</span>
+        </div>
+      )}
+
       <Clues secret={game.secret} guesses={game.guesses.length} won={game.won} />
 
       {variant === 'practice' && !game.won && game.guesses.length > 0 && (
         <p className="game__count">
           <button className="link-btn" onClick={game.newPractice}>
-            Skip this item and draw another
+            Give up and draw another item
           </button>
         </p>
       )}

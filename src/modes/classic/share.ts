@@ -12,13 +12,14 @@ const MAX_ROWS = 8;
 /** Wordle-style spoiler-free grid. Rows are chronological (first guess on top). */
 export function buildShareText(opts: {
   puzzle: number | null;
-  results: GuessResult[];
+  /** One entry per turn; null = a skipped turn. */
+  results: (GuessResult | null)[];
   url: string;
 }): string {
   const { puzzle, results, url } = opts;
   const n = results.length;
   const title = puzzle === null ? 'Rocketdle · Classic (Practice) 🚀' : `Rocketdle #${puzzle} · Classic 🚀`;
-  const rows = results.map((r) => ATTRIBUTES.map((k) => emoji(r[k])).join(''));
+  const rows = results.map((r) => (r ? ATTRIBUTES.map((k) => emoji(r[k])).join('') : '⏭️ skipped'));
   const shown = rows.length > MAX_ROWS ? [...rows.slice(0, MAX_ROWS - 1), `… +${rows.length - MAX_ROWS} more`, rows.at(-1)!] : rows;
   return [title, `Solved in ${n} ${n === 1 ? 'guess' : 'guesses'}${n === 1 ? ' 🎯' : ''}`, '', ...shown, '', url].join('\n');
 }

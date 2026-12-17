@@ -44,6 +44,8 @@ find it.
 | ⬆️ ⬇️ | The secret is rarer / newer (⬆️) or less rare / older (⬇️) |
 
 Stuck? A **first-letter hint** unlocks after 5 guesses, and the **shape of the name** after 9.
+No idea at all? Press **Skip this guess** to use up a turn without naming an item, and the hints
+come sooner.
 
 ### 🚗 Silhouette: name the car from its shadow
 

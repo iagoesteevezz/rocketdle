@@ -134,4 +134,11 @@ describe('share text', () => {
     expect(text).toContain('🟩🟩🟩🟩🟩🟩🟩\n'); // one square per attribute (7)
     expect(text).not.toContain('Fennec');
   });
+
+  it('counts skipped turns as guesses and shows them as a skip line', () => {
+    const secret = ITEMS_BY_ID.get(4284)!;
+    const text = buildShareText({ puzzle: 7, results: [null, null, compareItems(secret, secret)], url: 'u' });
+    expect(text).toContain('Solved in 3 guesses');
+    expect(text.match(/⏭️ skipped/g)).toHaveLength(2);
+  });
 });

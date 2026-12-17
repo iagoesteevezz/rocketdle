@@ -46,7 +46,10 @@ export function HelpModal({ open, onClose, modeId = 'classic' }: { open: boolean
             <strong>↑ / ↓</strong> on Rarity, Year and Season point towards the secret: ↑ = rarer / newer.
           </li>
         </ul>
-        <p>Hover or focus a column header for details. Clues unlock after 5 and 9 guesses.</p>
+        <p>
+          Hover or focus a column header for details. Clues unlock after 5 and 9 guesses. No idea? Press <strong>Skip this
+          guess</strong> to use up a turn without naming an item, so the clues come sooner.
+        </p>
         <h3>Shortcuts</h3>
         <ul>
           <li>

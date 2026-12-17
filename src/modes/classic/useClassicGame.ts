@@ -30,10 +30,17 @@ interface DailySave {
   guesses: number[];
 }
 
+/**
+ * One row of the table. A skipped turn has no item: it still counts as a guess (so hints come
+ * sooner), but compares nothing. Skips are stored as negative ids (-1, -2, …) next to real ones.
+ */
 export interface Guess {
-  item: RLItem;
-  result: GuessResult;
+  id: number;
+  item: RLItem | null;
+  result: GuessResult | null;
 }
+
+export const isSkip = (id: number) => id < 0;
 
 function randomPracticeItem(exclude: number[]): RLItem {
   const pool = ANSWER_POOL.filter((i) => !exclude.includes(i.id));
@@ -70,26 +77,27 @@ export function useClassicGame(variant: Variant) {
 
   const guesses: Guess[] = useMemo(
     () =>
-      guessIds
-        .map((id) => ITEMS_BY_ID.get(id))
-        .filter((i): i is RLItem => !!i)
-        .map((item) => ({ item, result: compareItems(item, secret) })),
+      guessIds.flatMap((id): Guess[] => {
+        if (isSkip(id)) return [{ id, item: null, result: null }];
+        const item = ITEMS_BY_ID.get(id);
+        return item ? [{ id, item, result: compareItems(item, secret) }] : [];
+      }),
     [guessIds, secret],
   );
 
   const won = guessIds.includes(secret.id);
 
-  const submit = useCallback(
-    (item: RLItem) => {
-      if (won || guessIds.includes(item.id)) return;
-      const next = [...guessIds, item.id];
+  /** Adds one turn (a real guess or a skip), saves it and updates the stats. */
+  const record = useCallback(
+    (id: number) => {
+      const next = [...guessIds, id];
       setGuessIds(next);
-      setRevealId(item.id);
+      setRevealId(id);
 
       const statsKey = variant === 'daily' ? MODE_ID : `${MODE_ID}-practice`;
       let s = stats;
       if (guessIds.length === 0) s = { ...s, played: s.played + 1 };
-      if (item.id === secret.id) {
+      if (id === secret.id) {
         // Practice has no calendar, so each win just extends the streak.
         s = variant === 'daily' ? recordWin(s, day, next.length) : recordWin(s, (s.lastWonDay ?? 0) + 1, next.length);
       }
@@ -99,8 +107,22 @@ export function useClassicGame(variant: Variant) {
       }
       if (variant === 'daily') writeJSON(`${MODE_ID}:daily`, { day, guesses: next } satisfies DailySave);
     },
-    [won, guessIds, variant, stats, secret.id, day],
+    [guessIds, variant, stats, secret.id, day],
   );
+
+  const submit = useCallback(
+    (item: RLItem) => {
+      if (won || guessIds.includes(item.id)) return;
+      record(item.id);
+    },
+    [won, guessIds, record],
+  );
+
+  /** Spend a turn without naming an item. */
+  const skip = useCallback(() => {
+    if (won) return;
+    record(-(guessIds.filter(isSkip).length + 1));
+  }, [won, guessIds, record]);
 
   const newPractice = useCallback(() => {
     setPracticeSecret((prev) => randomPracticeItem([daily.id, prev.id]));
@@ -118,6 +140,7 @@ export function useClassicGame(variant: Variant) {
     stats,
     revealId,
     submit,
+    skip,
     newPractice,
     yesterday: useMemo(() => dailyAnswer(day - 1), [day]),
   };
