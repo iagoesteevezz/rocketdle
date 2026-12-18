@@ -8,7 +8,7 @@
 
 ### [▶ Play now at iagoestevez.com/rocketdle](https://iagoestevez.com/rocketdle/)
 
-Free · No sign-up · Works on phone and desktop
+Free · No sign-up · English and Spanish · Works on phone and desktop
 
 <img src="docs/screenshots/home.webp" alt="Rocketdle home page" width="820" />
 
@@ -80,14 +80,11 @@ shows you the answer, but your daily streak goes back to zero.
 - **Rank by Clip:** watch a gameplay clip and guess the player's rank.
 - **Boost Sound:** name the boost from its sound.
 
-## Daily puzzles, practice and streaks
+## Daily puzzles and practice
 
 - **Daily:** one puzzle per mode each day, the same for every player. Your progress is saved in
   your browser, so you can close the tab and come back.
-- **Practice:** unlimited rounds with random items. It never touches your daily streak.
-- **Streaks and stats:** solve the daily puzzle on consecutive days to build a streak. Missing a
-  day or running out of guesses resets it. The stats
-  button shows your guess distribution for each mode.
+- **Practice (unlimited mode):** as many random rounds as you want. It never touches your streaks.
 - **Share:** after you win, tap **Share result** to copy a spoiler-free grid, ready for Discord,
   WhatsApp or X:
 
@@ -103,13 +100,43 @@ Solved in 4/8
 https://iagoestevez.com/rocketdle/
 ```
 
+## Streak ranks
+
+Win at least one daily puzzle a day and your streak climbs the Rocket League competitive ranks:
+
+| Rank | Streak days |
+| --- | :---: |
+| Bronze | 1 |
+| Silver | 7 |
+| Gold | 17 |
+| Platinum | 35 |
+| Diamond | 70 |
+| Champion | 140 |
+| Grand Champion | 250 |
+| Supersonic Legend | 500 |
+
+Every rank except Supersonic Legend has divisions I to III. Every 7th day and every new rank give you
+a **freeze**, which covers a missed day. Miss a day without one and a streak of 2 or more goes to
+sleep: finish all four modes on the same day to wake it up, with 2 freezes. Each mode also counts its
+own streak of solved dailies.
+
+## More than the daily puzzles
+
+- **My stats:** your results and guess distribution for each mode.
+- **With friends:** send a challenge link and compare your day against theirs, mode by mode.
+- **Past days:** replay earlier puzzles without risking your streak.
+- **Yesterday's answers:** the solutions of past days.
+- **Codex:** browse every item, car and goal explosion.
+- **Help:** how to play, FAQ, what's new and a place for feedback and bugs.
+
 ## Made for your phone too
 
 <img src="docs/screenshots/mobile.webp" alt="Rocketdle on a phone" width="260" />
 
-There's a **colourblind mode** (orange and blue instead of green and yellow) and a
-**reduce motion** option in the settings. You can also add Rocketdle to your home screen, and it
-gets its own icon.
+Pick **English or Spanish** and one of three colour themes (Arena, Champion, Neon). There's also a
+**colourblind mode** (orange and blue instead of green and yellow), a **reduce motion** option and an
+optional reminder when the new puzzles go live, which works while the site is open in a tab. You can
+add Rocketdle to your home screen, and it gets its own icon.
 
 ## Follow the project
 
@@ -148,4 +175,9 @@ API while you play. To refresh them, run `npm run items:build`, then `npm run it
 (Classic and Higher or Lower), and `npm run modes:build` (Silhouette and Goal Explosion). Each
 script explains its sources and filters at the top of the file in `scripts/`.
 
-Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`.
+Pages have clean addresses (`/rocketdle/codex`). The build writes one HTML file for each fixed route
+in `src/lib/routes.ts`, plus a `404.html` that serves the variable ones (challenge links, past days,
+item pages), so add new pages to that list. A test checks that it matches the page registry.
+
+Every push to `main` runs the tests and deploys to GitHub Pages through
+`.github/workflows/deploy.yml`.
