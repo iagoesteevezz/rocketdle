@@ -5,6 +5,7 @@ import { useT } from '../lib/i18n';
 import { HelpCard, PageLink } from './HelpKit';
 import { PageShell } from './PageShell';
 import type { PageProps } from './registry';
+import { url } from '../lib/urls';
 
 const REPO = `https://github.com/${AUTHOR.github}/rocketdle`;
 
@@ -36,7 +37,7 @@ export default function ContactPage(_props: PageProps) {
             })}
           </p>
           <div className="hp-action__foot">
-            <a className="btn btn--primary btn--sm" href="#/feedback">
+            <a className="btn btn--primary btn--sm" href={url('/feedback')}>
               {t({ en: 'Write a report', es: 'Escribir un mensaje' })}
             </a>
             <a className="btn btn--ghost btn--sm" href={`${REPO}/issues`} target="_blank" rel="noreferrer">

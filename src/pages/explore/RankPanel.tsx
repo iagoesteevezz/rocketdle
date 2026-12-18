@@ -3,6 +3,7 @@ import { Check } from 'lucide-react';
 import { RankBadge } from '../../components/RankBadge';
 import { useLang, useT, type Text } from '../../lib/i18n';
 import { divisionDays, rankFor, ROMAN, TIERS, type RankState } from '../../lib/rank';
+import { url } from '../../lib/urls';
 import './rank.css';
 
 const RULES: { title: Text; body: Text }[] = [
@@ -90,7 +91,7 @@ export function RankPanel({ state, today, wonToday }: { state: RankState; today:
             {wonToday && !state.asleep && <Check size={16} aria-hidden="true" />} {status}
           </span>
           {!wonToday && (
-            <a className="btn btn--primary btn--sm" href="#/">
+            <a className="btn btn--primary btn--sm" href={url('/')}>
               {t({ en: 'Play', es: 'Jugar' })}
             </a>
           )}

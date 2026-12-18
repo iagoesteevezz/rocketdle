@@ -1,6 +1,7 @@
 import { translate } from './i18n';
 import { msUntilNextUtcMidnight, utcDayNumber } from './seed';
 import { readJSON, writeJSON, type Lang } from './storage';
+import { go } from './urls';
 
 /**
  * "New puzzles are live" reminders, without a push server: while Rocketdle is open in any tab,
@@ -79,7 +80,7 @@ function show(lang: Lang) {
     const n = new Notification(title, options);
     n.onclick = () => {
       window.focus();
-      window.location.hash = '/';
+      go('/');
       n.close();
     };
   } catch {

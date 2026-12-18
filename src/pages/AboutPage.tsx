@@ -8,6 +8,7 @@ import { MODE_NAME } from './explore/labels';
 import { ExtLink, HelpCard, PageLink, TickList } from './HelpKit';
 import { PageShell } from './PageShell';
 import type { PageProps } from './registry';
+import { url } from '../lib/urls';
 
 const REPO = `https://github.com/${AUTHOR.github}/rocketdle`;
 
@@ -83,7 +84,7 @@ export default function AboutPage(_props: PageProps) {
           <ul className="hp-modes">
             {live.map((m) => (
               <li key={m.id}>
-                <a href={`#/${m.id}`} data-accent={m.accent}>
+                <a href={url(`/${m.id}`)} data-accent={m.accent}>
                   <m.icon size={22} aria-hidden="true" />
                   <span>
                     <b>{MODE_NAME[m.id] ? t(MODE_NAME[m.id]!) : m.title}</b>

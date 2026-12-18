@@ -10,6 +10,7 @@ import { Countdown } from './Countdown';
 import { DemoCard } from './DemoCard';
 import { backfillTodayResults } from '../modes/backfill';
 import { solvedTotal } from '../lib/solved';
+import { url } from '../lib/urls';
 import './home.css';
 
 /** The load sequence plays once per visit, not every time you come back to the home screen. */
@@ -123,7 +124,7 @@ export function Home() {
           const { status, streak } = dailyState(m, today);
           return (
             <li key={m.id}>
-              <a href={`#/${m.id}`} className={`tile tile--${m.accent}`}>
+              <a href={url(`/${m.id}`)} className={`tile tile--${m.accent}`}>
                 {ART[m.id]?.map((img) => (
                   <img key={img.src} src={img.src} alt="" className={`tile__art ${img.className ?? ''}`} />
                 ))}

@@ -10,6 +10,7 @@ import { modeById } from '../modes/registry';
 import { formatDay, MODE_NAME, TYPE_NAME } from './explore/labels';
 import { PageShell } from './PageShell';
 import type { PageProps } from './registry';
+import { url } from '../lib/urls';
 import './explore/yesterday.css';
 
 /** #/yesterday or #/yesterday/<puzzle number>. */
@@ -29,8 +30,8 @@ export default function YesterdayPage({ params }: PageProps) {
 
   const choose = (d: number) => {
     setPicked(d);
-    const next = d === today - 1 ? '#/yesterday' : `#/yesterday/${puzzleNumber(d)}`;
-    if (location.hash !== next) history.replaceState(history.state, '', next);
+    const next = url(d === today - 1 ? '/yesterday' : `/yesterday/${puzzleNumber(d)}`);
+    if (location.pathname !== next) history.replaceState(history.state, '', next);
   };
 
   const shell = (children: ReactNode) => (
@@ -62,7 +63,7 @@ export default function YesterdayPage({ params }: PageProps) {
           <span>{t({ en: 'First answers in', es: 'Primeras soluciones en' })}</span>
           <Countdown />
         </div>
-        <a className="btn btn--primary" href="#/">
+        <a className="btn btn--primary" href={url('/')}>
           <Play size={18} aria-hidden="true" /> {t({ en: 'Play today’s puzzles', es: 'Juega los retos de hoy' })}
         </a>
       </div>,
@@ -176,7 +177,7 @@ function AnswerCard({ mode, day, index }: { mode: AnswerMode; day: number; index
       </header>
       {body}
       <footer className="yday-card__foot">
-        <a href={`#/archive/${mode}/${day}`}>
+        <a href={url(`/archive/${mode}/${day}`)}>
           <History size={15} aria-hidden="true" />
           {result ? t({ en: 'Open in the archive', es: 'Abrir en el archivo' }) : t({ en: 'Play it in the archive', es: 'Juégalo en el archivo' })}
         </a>

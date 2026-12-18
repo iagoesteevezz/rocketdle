@@ -2,6 +2,7 @@ import { CalendarDays, History } from 'lucide-react';
 import { useLang, useT } from '../../lib/i18n';
 import { puzzleNumber } from '../../lib/seed';
 import { formatDay, type PlaySource } from './source';
+import { url } from '../../lib/urls';
 import './source.css';
 
 /**
@@ -56,10 +57,10 @@ export function SourceBar({ modeId }: { source: PlaySource; modeId: string }) {
         <History size={15} aria-hidden="true" />
         {t({ en: 'Replay · no streak at stake', es: 'Repetición · sin racha en juego' })}
       </span>
-      <a className="btn btn--ghost btn--sm" href="#/archive">
+      <a className="btn btn--ghost btn--sm" href={url('/archive')}>
         <CalendarDays size={16} /> {t({ en: 'All past days', es: 'Todos los días' })}
       </a>
-      <a className="btn btn--ghost btn--sm" href={`#/${modeId}`}>
+      <a className="btn btn--ghost btn--sm" href={url(`/${modeId}`)}>
         {t({ en: 'Today’s puzzle', es: 'Reto de hoy' })}
       </a>
     </nav>

@@ -33,7 +33,7 @@ describe('archive storage', () => {
 
   it('share text names the archive day and links back to it', () => {
     expect(sourceShareTitle({ kind: 'archive', day: 20804 }, 'Classic', '🚀')).toBe('Rocketdle #1 · Classic (Archive) 🚀');
-    expect(sourceShareUrl({ kind: 'archive', day: DAY }, 'classic', 'https://x/rocketdle/')).toBe(`https://x/rocketdle/#/archive/classic/${DAY}`);
+    expect(sourceShareUrl({ kind: 'archive', day: DAY }, 'classic', 'https://x/rocketdle/')).toBe(`https://x/rocketdle/archive/classic/${DAY}`);
   });
 });
 

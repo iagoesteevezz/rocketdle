@@ -8,6 +8,7 @@ import { useT, type Text } from '../../lib/i18n';
 import { copyToClipboard } from '../classic/share';
 import type { PlaySource } from './source';
 import type { Variant } from './useDailyGuess';
+import { url } from '../../lib/urls';
 import './source.css';
 
 export interface ResultProps {
@@ -42,7 +43,7 @@ export function ChallengeLink() {
   const t = useT();
   return (
     <p className="win__challenge">
-      <a href="#/versus">
+      <a href={url('/versus')}>
         <Swords size={16} aria-hidden="true" />
         {t({ en: 'Challenge a friend', es: 'Reta a un amigo' })}
       </a>
@@ -55,7 +56,7 @@ export function ChallengeLink() {
 export function SourceNextAction() {
   const t = useT();
   return (
-    <a className="btn btn--ghost" href="#/archive">
+    <a className="btn btn--ghost" href={url('/archive')}>
       <CalendarDays size={18} /> {t({ en: 'Back to past days', es: 'Volver al archivo' })}
     </a>
   );

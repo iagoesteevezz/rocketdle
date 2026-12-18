@@ -7,6 +7,7 @@ import { BODIES, EXPLOSIONS, RARER_POOL } from '../../data/pools';
 import { useLang, useT } from '../../lib/i18n';
 import { ANSWER_POOL } from '../../modes/classic/useClassicGame';
 import { MODE_NAME, ORIGIN_NAME, TYPE_NAME, formatIsoDate, seasonName } from '../explore/labels';
+import { url } from '../../lib/urls';
 
 const BODY_BY_ID = new Map(BODIES.map((b) => [b.id, b]));
 const EXPLOSION_BY_ID = new Map(EXPLOSIONS.map((e) => [e.id, e]));
@@ -122,14 +123,14 @@ export function ItemDetail({
               <span>{t({ en: 'Shows up in', es: 'Aparece en' })}</span>
               {modes.length === 0 && <em>{t({ en: 'No mode yet', es: 'Ningún modo todavía' })}</em>}
               {modes.map((m) => (
-                <a key={m} className="chip" href={`#/${m}/practice`}>
+                <a key={m} className="chip" href={url(`/${m}/practice`)}>
                   {t(MODE_NAME[m]!)}
                 </a>
               ))}
             </p>
           </div>
           <footer className="codex-detail__foot">
-            <a className="codex-detail__report" href="#/feedback">
+            <a className="codex-detail__report" href={url('/feedback')}>
               <Flag size={15} aria-hidden="true" /> {t({ en: 'Wrong data? Report it', es: '¿Algún dato mal? Avísanos' })}
             </a>
             <span className="codex-detail__nav">

@@ -12,6 +12,7 @@ import type { Variant } from '../shared/useDailyGuess';
 import { buildRarerShare, DAILY_ROUNDS, dailyPairs, drawPair, RARER_ID, rarerSide, type Pair } from './rounds';
 import { saveResult } from '../../lib/results';
 import { sourceKey, sourceShareTitle, sourceShareUrl, type PlaySource } from '../shared/source';
+import { absoluteUrl } from '../../lib/urls';
 
 interface DailySave {
   day: number;
@@ -186,7 +187,7 @@ export function RarerGame({ variant, navigate, source }: { variant: Variant; nav
       buildRarerShare({
         puzzle: variant === 'daily' ? puzzleNumber(day) : null,
         answers,
-        url: source ? sourceShareUrl(source, RARER_ID) : location.href.split('#')[0]!,
+        url: source ? sourceShareUrl(source, RARER_ID) : absoluteUrl(),
         title: source ? sourceShareTitle(source, t({ en: 'Higher or Lower', es: 'Más o menos' }), '⚖️', lang) : undefined,
         lang,
       }),

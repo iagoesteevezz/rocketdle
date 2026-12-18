@@ -15,6 +15,7 @@ import { SkipRow } from '../shared/SkipRow';
 import { useCelebration } from '../shared/useCelebration';
 import { useDailyGuess, type Variant } from '../shared/useDailyGuess';
 import { sourceKey, sourceShareTitle, sourceShareUrl, type PlaySource } from '../shared/source';
+import { absoluteUrl } from '../../lib/urls';
 
 export const EXPLOSION_ID = 'explosion';
 
@@ -77,7 +78,7 @@ export function ExplosionGame({ variant, navigate, source }: { variant: Variant;
         chips,
         lost: g.lost,
         lang,
-        url: source ? sourceShareUrl(source, EXPLOSION_ID) : location.href.split('#')[0]!,
+        url: source ? sourceShareUrl(source, EXPLOSION_ID) : absoluteUrl(),
         title: source ? sourceShareTitle(source, modeName, '💥', lang) : undefined,
       }),
     onPlayAgain: () => {

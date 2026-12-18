@@ -14,6 +14,7 @@ import { MAX_GUESSES } from '../shared/rules';
 import type { Guess, Variant } from './useClassicGame';
 import { ChallengeLink, resultTitle, SourceNextAction } from '../shared/ResultPanel';
 import { sourceShareTitle, sourceShareUrl, type PlaySource } from '../shared/source';
+import { absoluteUrl } from '../../lib/urls';
 
 interface Props {
   open: boolean;
@@ -65,7 +66,7 @@ export function WinSummary({
       results: guesses.map((g) => g.result),
       lost,
       // keeps the /rocketdle/ base path
-      url: source ? sourceShareUrl(source, 'classic') : window.location.href.split('#')[0]!,
+      url: source ? sourceShareUrl(source, 'classic') : absoluteUrl(),
       title: source ? sourceShareTitle(source, t({ en: 'Classic', es: 'Clásico' }), '🚀', lang) : undefined,
       lang,
     });

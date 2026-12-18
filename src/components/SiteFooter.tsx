@@ -10,6 +10,7 @@ import { PAGES, type FooterColumn } from '../pages/registry';
 import { GithubIcon } from './GithubIcon';
 import { LogoMark } from './LogoMark';
 import { LangSelect, NotifySwitch, ThemePills } from './SiteControls';
+import { url } from '../lib/urls';
 import './site-footer.css';
 import '../styles/themes.css';
 
@@ -122,7 +123,7 @@ export function SiteFooter() {
       <div className="sf__inner">
         <div className="sf__top">
           <div className="sf__brand">
-            <a href="#/" className="logo sf__logo" aria-label={t({ en: 'Rocketdle home', es: 'Inicio de Rocketdle' })}>
+            <a href={url('/')} className="logo sf__logo" aria-label={t({ en: 'Rocketdle home', es: 'Inicio de Rocketdle' })}>
               <LogoMark size={30} />
               <span className="logo__word">
                 Rocket<b>dle</b>
@@ -157,7 +158,7 @@ export function SiteFooter() {
                         const Icon = m.icon;
                         return (
                           <li key={m.id}>
-                            <a href={`#/${m.id}`} className={`sf-link sf-link--mode sf-link--${m.accent}`}>
+                            <a href={url(`/${m.id}`)} className={`sf-link sf-link--mode sf-link--${m.accent}`}>
                               <Icon size={14} className="sf-link__icon" aria-hidden="true" />
                               <span>{MODE_TITLES[m.id] ? t(MODE_TITLES[m.id]!) : m.title}</span>
                             </a>
@@ -165,7 +166,7 @@ export function SiteFooter() {
                         );
                       })}
                       <li>
-                        <a href="#/classic/practice" className="sf-link sf-link--mode">
+                        <a href={url('/classic/practice')} className="sf-link sf-link--mode">
                           <InfinityIcon size={14} className="sf-link__icon" aria-hidden="true" />
                           <span>{t({ en: 'Practice (endless)', es: 'Práctica (sin límite)' })}</span>
                         </a>
@@ -173,7 +174,7 @@ export function SiteFooter() {
                     </>
                   )}
                   {pagesIn(col.id).map((p) => (
-                    <FooterLink key={p.slug} href={`#/${p.slug}`}>
+                    <FooterLink key={p.slug} href={url(`/${p.slug}`)}>
                       {pageTitle(p.slug, p.title)}
                     </FooterLink>
                   ))}
@@ -234,11 +235,11 @@ export function SiteFooter() {
               </a>
             </span>
             <span className="sf-dot sf-dot--first" aria-hidden="true" />
-            <a href="#/legal" className="sf-plain">
+            <a href={url('/legal')} className="sf-plain">
               {pageTitle('legal', 'Legal notice')}
             </a>
             <span className="sf-dot" aria-hidden="true" />
-            <a href="#/privacy" className="sf-plain">
+            <a href={url('/privacy')} className="sf-plain">
               {pageTitle('privacy', 'Privacy')}
             </a>
           </p>

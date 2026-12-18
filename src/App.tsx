@@ -1,4 +1,4 @@
-import { startTransition, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { startTransition, Suspense, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Settings as SettingsIcon } from 'lucide-react';
 import { LogoMark } from './components/LogoMark';
 import { Home } from './components/Home';
@@ -15,6 +15,7 @@ import { SettingsContext } from './lib/settings';
 import { translate, type Text } from './lib/i18n';
 import { loadSettings, readJSON, saveSettings, writeJSON, type Settings } from './lib/storage';
 import { pageBySlug } from './pages/registry';
+import { go, toPath, upgradeHashUrl, url } from './lib/urls';
 
 type Dialog = 'help' | 'settings' | null;
 type GameProps = { variant: Variant; navigate: (path: string) => void };
@@ -33,38 +34,58 @@ function parseRoute(path: string): { modeId: string | null; variant: Variant } {
   return { modeId: m[1]!, variant: m[2] ? 'practice' : 'daily' };
 }
 
-/** Content pages: #/<slug>/<params...> (see src/pages/registry.ts). */
+/** Content pages: /<slug>/<params...> (see src/pages/registry.ts). */
 function parsePage(path: string) {
   const [slug = '', ...params] = path.split('/').filter(Boolean);
   const def = pageBySlug(slug);
   return def ? { def, params } : null;
 }
 
-const readHash = () => window.location.hash.replace(/^#/, '') || '/';
+const readPath = () => toPath(window.location.pathname);
 
 /**
- * Minimal hash router (static hosting friendly). Route changes go through startTransition
- * so React runs them as a View Transition (see the <ViewTransition> around the page).
+ * Minimal router over clean paths. Plain clicks on internal links are handled here without reloading;
+ * route changes go through startTransition. Old '#/…' links are rewritten to their clean address.
  */
-function useHashRoute(): [string, (path: string) => void] {
-  const [path, setPath] = useState(readHash);
+function useRoute(): [string, (path: string) => void] {
+  const [path, setPath] = useState(() => {
+    upgradeHashUrl();
+    return readPath();
+  });
   useEffect(() => {
-    const onHash = () =>
+    let last = readPath();
+    const onRoute = () => {
+      upgradeHashUrl();
+      // in-page #anchors also fire popstate: leave their scroll alone
+      if (readPath() === last && window.location.hash) return;
+      last = readPath();
       startTransition(() => {
-        setPath(readHash());
+        setPath(readPath());
         window.scrollTo({ top: 0 });
       });
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    };
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.('a[href]');
+      if (!(a instanceof HTMLAnchorElement) || a.target || a.hasAttribute('download')) return;
+      if (a.origin !== window.location.origin || !a.pathname.startsWith(url('/')) || a.hash) return;
+      e.preventDefault();
+      go(toPath(a.pathname));
+    };
+    window.addEventListener('popstate', onRoute);
+    window.addEventListener('hashchange', onRoute);
+    document.addEventListener('click', onClick);
+    return () => {
+      window.removeEventListener('popstate', onRoute);
+      window.removeEventListener('hashchange', onRoute);
+      document.removeEventListener('click', onClick);
+    };
   }, []);
-  const navigate = useCallback((p: string) => {
-    window.location.hash = p;
-  }, []);
-  return [path, navigate];
+  return [path, go];
 }
 
 export default function App() {
-  const [path, navigate] = useHashRoute();
+  const [path, navigate] = useRoute();
   const [dialog, setDialog] = useState<Dialog>(null);
   const [settings, setSettings] = useState<Settings>(loadSettings);
 
@@ -121,7 +142,7 @@ export default function App() {
                 <ArrowLeft size={20} />
               </button>
             )}
-            <a href="#/" className="logo" aria-label={tr({ en: 'Rocketdle home', es: 'Inicio de Rocketdle' })}>
+            <a href={url('/')} className="logo" aria-label={tr({ en: 'Rocketdle home', es: 'Inicio de Rocketdle' })}>
               <LogoMark size={30} />
               <span className="logo__word">
                 Rocket<b>dle</b>

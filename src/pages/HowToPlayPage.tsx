@@ -8,6 +8,7 @@ import { MODE_NAME } from './explore/labels';
 import { FactRow, HelpCard, JumpNav, PageLink, TickList } from './HelpKit';
 import { PageShell } from './PageShell';
 import type { PageProps } from './registry';
+import { url } from '../lib/urls';
 
 const TAGLINE: Record<string, Text> = {
   classic: { en: 'Guess the item from its attributes', es: 'Adivina el objeto por sus atributos' },
@@ -70,10 +71,10 @@ export default function HowToPlayPage(_props: PageProps) {
 
   const playActions = (m: ModeDef) => (
     <>
-      <a className="btn btn--primary btn--sm" href={`#/${m.id}`}>
+      <a className="btn btn--primary btn--sm" href={url(`/${m.id}`)}>
         <Play size={15} fill="currentColor" aria-hidden="true" /> {t({ en: 'Play daily', es: 'Jugar el diario' })}
       </a>
-      <a className="btn btn--ghost btn--sm" href={`#/${m.id}/practice`}>
+      <a className="btn btn--ghost btn--sm" href={url(`/${m.id}/practice`)}>
         <Shuffle size={15} aria-hidden="true" /> {t({ en: 'Practice', es: 'Práctica' })}
       </a>
     </>

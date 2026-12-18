@@ -22,6 +22,7 @@ import { MAX_GUESSES } from '../modes/shared/rules';
 import { formatDay } from '../modes/shared/source';
 import { PageShell } from './PageShell';
 import type { PageProps } from './registry';
+import { url, absoluteUrl } from '../lib/urls';
 import './versus.css';
 
 const NAME_KEY = 'versus:name';
@@ -43,10 +44,10 @@ function myResults(day: number): Record<string, ModeOutcome> {
   return out;
 }
 
-const versusUrl = (payload: string) => `${location.href.split('#')[0]}#/versus/${payload}`;
+const versusUrl = (payload: string) => absoluteUrl(`/versus/${payload}`);
 
 /** Where to play a mode for a given day: today's daily, or that day in the archive. */
-const playHref = (modeId: string, day: number, today: number) => (day === today ? `#/${modeId}` : `#/archive/${modeId}/${day}`);
+const playHref = (modeId: string, day: number, today: number) => (day === today ? url(`/${modeId}`) : url(`/archive/${modeId}/${day}`));
 
 export default function VersusPage({ params }: PageProps) {
   return params[0] ? <HeadToHead payload={params[0]} /> : <MyCard />;
@@ -150,7 +151,7 @@ function MyCard() {
                       <b>{txt.big}</b> {txt.small}
                     </span>
                   ) : (
-                    <a className="btn btn--ghost btn--sm" href={`#/${m.id}`}>
+                    <a className="btn btn--ghost btn--sm" href={url(`/${m.id}`)}>
                       <Play size={14} fill="currentColor" /> {t({ en: 'Play', es: 'Jugar' })}
                     </a>
                   )}
@@ -223,7 +224,7 @@ function HeadToHead({ payload }: { payload: string }) {
           es: 'Puede que se cortara al pegarlo. Pide a tu amigo que lo vuelva a copiar, o crea tu propia tarjeta.',
         })}
       >
-        <a className="btn btn--primary" href="#/versus">
+        <a className="btn btn--primary" href={url('/versus')}>
           <Swords size={18} /> {t({ en: 'Make my card', es: 'Crear mi tarjeta' })}
         </a>
       </PageShell>

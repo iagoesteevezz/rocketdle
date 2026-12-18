@@ -9,6 +9,7 @@ import { formatNumber } from './explore/labels';
 import { ExploreTabs } from './explore/ExploreTabs';
 import { PageShell } from './PageShell';
 import type { PageProps } from './registry';
+import { url } from '../lib/urls';
 import './explore/mystats.css';
 
 const LIVE = MODES.filter((m) => m.status === 'live');
@@ -91,7 +92,7 @@ export default function MyStatsPage(_props: PageProps) {
               es: 'Aún no has terminado ningún diario. Juega los retos de hoy y aquí empezarán a aparecer tus números.',
             })}
           </p>
-          <a className="btn btn--primary" href="#/">
+          <a className="btn btn--primary" href={url('/')}>
             {t({ en: 'Pick a mode', es: 'Elige un modo' })} <ArrowRight size={18} aria-hidden="true" />
           </a>
         </div>
@@ -121,7 +122,7 @@ export default function MyStatsPage(_props: PageProps) {
                   <Icon size={20} aria-hidden="true" />
                 </span>
                 <h3>{t(mode.name)}</h3>
-                <a className="btn btn--sm btn--ghost" href={`#/${mode.id}`}>
+                <a className="btn btn--sm btn--ghost" href={url(`/${mode.id}`)}>
                   {t({ en: 'Play', es: 'Jugar' })} <ArrowRight size={15} aria-hidden="true" />
                 </a>
               </header>
@@ -177,7 +178,7 @@ export default function MyStatsPage(_props: PageProps) {
           const byScore = mode.resultLabel === 'score';
           const best = byScore ? readJSON('rarer:best', { v: 0 }).v : practice.maxStreak;
           return (
-            <a key={mode.id} className={`ms-practice__card ms-practice__card--${mode.accent}`} href={`#/${mode.id}/practice`}>
+            <a key={mode.id} className={`ms-practice__card ms-practice__card--${mode.accent}`} href={url(`/${mode.id}/practice`)}>
               <span className="ms-practice__name">{t(mode.name)}</span>
               {byScore ? (
                 <span className="ms-practice__nums">

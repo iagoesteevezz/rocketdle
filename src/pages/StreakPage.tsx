@@ -14,6 +14,7 @@ import { MODES } from '../modes/registry';
 import { formatDay, MODE_NAME } from './explore/labels';
 import { PageShell } from './PageShell';
 import type { PageProps } from './registry';
+import { url } from '../lib/urls';
 import './explore/streak.css';
 
 const LIVE = MODES.filter((m) => m.status === 'live').map((m) => m.id);
@@ -163,7 +164,7 @@ export default function StreakPage(_props: PageProps) {
             const solved = todayCell.solved.includes(m);
             return (
               <li key={m}>
-                <a href={`#/${m}`} className={`sk-today__mode ${done ? (solved ? 'is-solved' : 'is-missed') : ''}`}>
+                <a href={url(`/${m}`)} className={`sk-today__mode ${done ? (solved ? 'is-solved' : 'is-missed') : ''}`}>
                   <span className="sk-today__dot" aria-hidden="true">
                     {done ? solved ? <Check size={14} /> : <X size={14} /> : <Play size={12} />}
                   </span>

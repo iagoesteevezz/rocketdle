@@ -13,6 +13,7 @@ import { archiveKey, formatDay, LAUNCH_DAY } from '../modes/shared/source';
 import { ExploreTabs } from './explore/ExploreTabs';
 import { PageShell } from './PageShell';
 import type { PageProps } from './registry';
+import { url } from '../lib/urls';
 import './archive.css';
 
 const PAGE_SIZE = 14;
@@ -50,7 +51,7 @@ function ArchiveGame({ modeId, dayRaw }: { modeId: string; dayRaw: string }) {
             : t({ en: 'This link doesn’t point to a Rocketdle day. Pick one from the list instead.', es: 'Este enlace no lleva a ningún día de Rocketdle. Elige uno de la lista.' })
         }
       >
-        <a className="btn btn--primary" href="#/archive">
+        <a className="btn btn--primary" href={url('/archive')}>
           <History size={18} /> {t({ en: 'See all past days', es: 'Ver todos los días' })}
         </a>
       </PageShell>
@@ -193,7 +194,7 @@ function DayRow({
 function ModeCell({ mode, day, today, log }: { mode: ModeDef; day: number; today: number; log: Record<string, DayResult> }) {
   const t = useT();
   const state = cellState(mode, day, today, log);
-  const href = day === today ? `#/${mode.id}` : `#/archive/${mode.id}/${day}`;
+  const href = day === today ? url(`/${mode.id}`) : url(`/archive/${mode.id}/${day}`);
   const Icon = mode.icon;
   const title = t(mode.name);
 

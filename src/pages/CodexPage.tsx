@@ -9,6 +9,7 @@ import { codexHas, ItemDetail } from './codex/ItemDetail';
 import { formatNumber, ORIGIN_NAME, seasonName, TYPE_NAME } from './explore/labels';
 import { PageShell } from './PageShell';
 import type { PageProps } from './registry';
+import { url } from '../lib/urls';
 import './codex/codex.css';
 
 type Tab = 'items' | 'cars' | 'explosions';
@@ -16,10 +17,10 @@ const TABS: Tab[] = ['items', 'cars', 'explosions'];
 const PAGE = 24;
 const HITBOXES = ['Octane', 'Dominus', 'Plank', 'Breakout', 'Hybrid', 'Merc'];
 
-/** Keeps the address bar shareable without remounting the page (hash router listens to hashchange only). */
+/** Keeps the address bar shareable without remounting the page (replaceState fires no popstate). */
 function setHash(path: string) {
-  const next = `#/codex${path}`;
-  if (location.hash !== next) history.replaceState(history.state, '', next);
+  const next = url(`/codex${path}`);
+  if (location.pathname !== next) history.replaceState(history.state, '', next);
 }
 
 const byRarityThenName = (a: PoolItem, b: PoolItem) =>

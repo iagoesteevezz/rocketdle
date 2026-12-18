@@ -4,6 +4,7 @@ import { useT } from '../lib/i18n';
 import { currentRank, rankFor } from '../lib/rank';
 import { RESULTS_EVENT } from '../lib/results';
 import { backfillTodayResults } from '../modes/backfill';
+import { url } from '../lib/urls';
 
 /** Header shortcut to the streak page: emblem and days. Refreshes when a puzzle is finished. */
 export function RankChip({ path }: { path: string }) {
@@ -19,7 +20,7 @@ export function RankChip({ path }: { path: string }) {
   const rank = state.asleep ? null : rankFor(state.streak);
   const label = t({ en: `My streak: ${state.streak} days`, es: `Mi racha: ${state.streak} días` });
   return (
-    <a href="#/streak" className="rank-chip" aria-label={label} title={label}>
+    <a href={url('/streak')} className="rank-chip" aria-label={label} title={label}>
       <RankBadge tier={rank?.tier ?? null} division={rank?.division} size={26} />
       <b>{state.streak}</b>
     </a>

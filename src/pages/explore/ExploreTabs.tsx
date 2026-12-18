@@ -1,5 +1,6 @@
 import { ChartColumn, History, Trophy } from 'lucide-react';
 import { useT } from '../../lib/i18n';
+import { url } from '../../lib/urls';
 import './rank.css';
 
 const TABS = [
@@ -14,7 +15,7 @@ export function ExploreTabs({ current }: { current: 'streak' | 'my-stats' | 'arc
   return (
     <nav className="x-tabs" aria-label={t({ en: 'My progress', es: 'Mi progreso' })}>
       {TABS.map((tab) => (
-        <a key={tab.slug} href={`#/${tab.slug}`} aria-current={tab.slug === current ? 'page' : undefined}>
+        <a key={tab.slug} href={url(`/${tab.slug}`)} aria-current={tab.slug === current ? 'page' : undefined}>
           <tab.icon size={17} aria-hidden="true" /> {t(tab.label)}
         </a>
       ))}

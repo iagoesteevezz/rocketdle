@@ -16,6 +16,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useT, type Text } from '../lib/i18n';
+import { url } from '../lib/urls';
 import './top-nav.css';
 
 interface Entry {
@@ -37,7 +38,7 @@ const FRIENDS: Group[][] = [
       title: { en: 'Play with friends', es: 'Jugar con amigos' },
       entries: [
         {
-          href: '#/versus',
+          href: url('/versus'),
           icon: Swords,
           title: { en: 'Challenge a friend', es: 'Reta a un amigo' },
           note: { en: 'Same puzzles, compare results with a link', es: 'Mismos retos, comparad con un enlace' },
@@ -54,14 +55,14 @@ const MORE: Group[][] = [
       tone: 'purple',
       title: { en: 'Going further', es: 'Para seguir' },
       entries: [
-        { href: '#/classic/practice', icon: InfinityIcon, title: { en: 'Unlimited mode', es: 'Modo infinito' }, note: { en: 'Random puzzles, as many as you want', es: 'Retos al azar, todos los que quieras' } },
-        { href: '#/yesterday', icon: CircleCheck, title: { en: "Yesterday's answers", es: 'Respuestas de ayer' }, note: { en: 'The solutions of past days', es: 'Las soluciones de días pasados' } },
+        { href: url('/classic/practice'), icon: InfinityIcon, title: { en: 'Unlimited mode', es: 'Modo infinito' }, note: { en: 'Random puzzles, as many as you want', es: 'Retos al azar, todos los que quieras' } },
+        { href: url('/yesterday'), icon: CircleCheck, title: { en: "Yesterday's answers", es: 'Respuestas de ayer' }, note: { en: 'The solutions of past days', es: 'Las soluciones de días pasados' } },
       ],
     },
     {
       tone: 'orange',
       title: { en: 'Codex', es: 'Códice' },
-      entries: [{ href: '#/codex', icon: Library, title: { en: 'Codex', es: 'Códice' }, note: { en: 'Every item, car and explosion', es: 'Todos los objetos, coches y explosiones' } }],
+      entries: [{ href: url('/codex'), icon: Library, title: { en: 'Codex', es: 'Códice' }, note: { en: 'Every item, car and explosion', es: 'Todos los objetos, coches y explosiones' } }],
     },
   ],
   [
@@ -69,8 +70,8 @@ const MORE: Group[][] = [
       tone: 'green',
       title: { en: 'My progress', es: 'Mi progreso' },
       entries: [
-        { href: '#/streak', icon: Flame, title: { en: 'My streak', es: 'Mi racha' }, note: { en: 'Your calendar and how to keep it', es: 'Tu calendario y cómo mantenerla' } },
-        { href: '#/archive', icon: CalendarDays, title: { en: 'Past days', es: 'Días anteriores' }, note: { en: 'Replay earlier puzzles', es: 'Repite retos de otros días' } },
+        { href: url('/streak'), icon: Flame, title: { en: 'My streak', es: 'Mi racha' }, note: { en: 'Your calendar and how to keep it', es: 'Tu calendario y cómo mantenerla' } },
+        { href: url('/archive'), icon: CalendarDays, title: { en: 'Past days', es: 'Días anteriores' }, note: { en: 'Replay earlier puzzles', es: 'Repite retos de otros días' } },
       ],
     },
   ],
@@ -79,16 +80,16 @@ const MORE: Group[][] = [
       tone: 'pink',
       title: { en: 'News and feedback', es: 'Novedades y opiniones' },
       entries: [
-        { href: '#/news', icon: Megaphone, title: { en: "What's new", es: 'Novedades' }, note: { en: 'What has changed', es: 'Lo que ha cambiado' } },
-        { href: '#/feedback', icon: MessageSquare, title: { en: 'Feedback and bugs', es: 'Sugerencias y bugs' }, note: { en: 'An idea, a bug? Tell us', es: '¿Una idea, un fallo? Cuéntanoslo' } },
+        { href: url('/news'), icon: Megaphone, title: { en: "What's new", es: 'Novedades' }, note: { en: 'What has changed', es: 'Lo que ha cambiado' } },
+        { href: url('/feedback'), icon: MessageSquare, title: { en: 'Feedback and bugs', es: 'Sugerencias y bugs' }, note: { en: 'An idea, a bug? Tell us', es: '¿Una idea, un fallo? Cuéntanoslo' } },
       ],
     },
     {
       tone: 'blue',
       title: { en: 'Help', es: 'Ayuda' },
       entries: [
-        { href: '#/how-to-play', icon: CircleQuestionMark, title: { en: 'How to play', es: 'Cómo se juega' }, note: { en: 'The rules of every mode', es: 'Las reglas de cada modo' } },
-        { href: '#/faq', icon: MessagesSquare, title: { en: 'FAQ', es: 'Preguntas frecuentes' }, note: { en: 'The usual questions', es: 'Las dudas habituales' } },
+        { href: url('/how-to-play'), icon: CircleQuestionMark, title: { en: 'How to play', es: 'Cómo se juega' }, note: { en: 'The rules of every mode', es: 'Las reglas de cada modo' } },
+        { href: url('/faq'), icon: MessagesSquare, title: { en: 'FAQ', es: 'Preguntas frecuentes' }, note: { en: 'The usual questions', es: 'Las dudas habituales' } },
       ],
     },
   ],
@@ -100,8 +101,8 @@ const MENUS = [
 ] as const;
 
 const LINKS: { href: string; label: Text }[] = [
-  { href: '#/', label: { en: 'Play', es: 'Jugar' } },
-  { href: '#/my-stats', label: { en: 'My stats', es: 'Mis estadísticas' } },
+  { href: url('/'), label: { en: 'Play', es: 'Jugar' } },
+  { href: url('/my-stats'), label: { en: 'My stats', es: 'Mis estadísticas' } },
 ];
 
 function Columns({ columns }: { columns: readonly Group[][] }) {
@@ -177,7 +178,7 @@ export function TopNav({ path }: { path: string }) {
     <nav ref={ref} className="tn" aria-label={t({ en: 'Main', es: 'Principal' })} onClick={onClick} onPointerEnter={enterNav} onPointerLeave={leaveNav}>
       <div className="tn-bar">
         {LINKS.map((l) => (
-          <a key={l.href} href={l.href} onPointerEnter={(e) => hover(e, null)} className="tn-item" aria-current={(path === '/' ? '#/' : `#${path}`) === l.href ? 'page' : undefined}>
+          <a key={l.href} href={l.href} onPointerEnter={(e) => hover(e, null)} className="tn-item" aria-current={url(path) === l.href ? 'page' : undefined}>
             {t(l.label)}
           </a>
         ))}

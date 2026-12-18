@@ -57,7 +57,7 @@ function diagnostics(settings: Settings, mode: string): string {
   const day = utcDayNumber();
   const s = settings;
   return [
-    `- Page: ${window.location.origin}${window.location.pathname}${window.location.hash}`,
+    `- Page: ${window.location.href}`,
     `- Mode: ${mode}`,
     `- Puzzle: #${puzzleNumber(day)} (UTC day ${day})`,
     `- Browser: ${navigator.userAgent}`,

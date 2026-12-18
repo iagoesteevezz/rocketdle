@@ -1,6 +1,7 @@
 import { translate } from '../../lib/i18n';
 import { LAUNCH_DATE_UTC, puzzleNumber } from '../../lib/seed';
 import type { Lang } from '../../lib/storage';
+import { absoluteUrl } from '../../lib/urls';
 
 /** A past day's exact daily puzzle, replayed: saved apart, no stats or streak effect. */
 export type PlaySource = { kind: 'archive'; day: number };
@@ -25,8 +26,8 @@ export function formatDay(day: number, lang: Lang, opts: Intl.DateTimeFormatOpti
 }
 
 /** Link in the share text: the same archive day, so friends can play it too. */
-export function sourceShareUrl(source: PlaySource, modeId: string, base = location.href.split('#')[0]!): string {
-  return `${base}#/archive/${modeId}/${source.day}`;
+export function sourceShareUrl(source: PlaySource, modeId: string, base = absoluteUrl()): string {
+  return `${base}archive/${modeId}/${source.day}`;
 }
 
 /** First line of the share text for a sourced game. */

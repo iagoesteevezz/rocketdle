@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { ExternalLink, type LucideIcon } from 'lucide-react';
+import { url } from '../lib/urls';
 import './help.css';
 
 /**
@@ -106,7 +107,7 @@ export function ExtLink({ href, children, className = '' }: { href: string; chil
 /** Internal route link (#/<path>), styled as an inline chip. */
 export function PageLink({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <a className="hp-route" href={`#${to}`}>
+    <a className="hp-route" href={url(to)}>
       {children}
     </a>
   );
