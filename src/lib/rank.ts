@@ -76,7 +76,7 @@ export function replayStreak(won: (day: number) => boolean, full: (day: number) 
 
 /** The player's rank right now, from this browser's results log (archive replays don't count). */
 export function currentRank(today = utcDayNumber()): RankState {
-  const modes = MODES.filter((m) => m.status === 'live').map((m) => m.id);
+  const modes = MODES.map((m) => m.id);
   const logs = Object.fromEntries(modes.map((m) => [m, loadResults(m)])) as Record<string, ResultsLog>;
   return replayStreak(
     (d) => dayCell(logs, d).solved.length > 0,

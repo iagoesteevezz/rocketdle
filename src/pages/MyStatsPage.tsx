@@ -12,7 +12,7 @@ import type { PageProps } from './registry';
 import { url } from '../lib/urls';
 import './explore/mystats.css';
 
-const LIVE = MODES.filter((m) => m.status === 'live');
+const LIVE = MODES;
 
 const winPct = (s: Stats) => (s.played ? Math.round((s.wins / s.played) * 100) : 0);
 const avg = (s: Stats) => (s.wins ? s.totalGuesses / s.wins : null);
@@ -79,7 +79,7 @@ export default function MyStatsPage(_props: PageProps) {
       <p className="ms-note">
         {t({
           en: 'Win rate counts the guess modes; Higher or Lower is scored out of 10 instead.',
-          es: 'Los aciertos cuentan los modos de adivinar; Higher or Lower se puntúa sobre 10.',
+          es: 'Los aciertos cuentan los modos de adivinar; Más o menos se puntúa sobre 10.',
         })}
       </p>
 

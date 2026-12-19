@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, ChevronRight, Infinity as InfinityIcon, Share2, Star } from 'lucide-react';
 import { AUTHOR } from '../config';
 import { useT, type Text } from '../lib/i18n';
+import { META } from '../lib/meta';
 import { startNotifyScheduler } from '../lib/notify';
 import { useSettings } from '../lib/settings';
 import { shareSite } from '../lib/shareSite';
@@ -15,31 +16,6 @@ import './site-footer.css';
 import '../styles/themes.css';
 
 const REPO_URL = 'https://github.com/iagoesteevezz/rocketdle';
-
-/** Page titles live in the registry in English only; the footer carries both languages. */
-const PAGE_TITLES: Record<string, Text> = {
-  archive: { en: 'Past days', es: 'Días anteriores' },
-  news: { en: "What's new", es: 'Novedades' },
-  codex: { en: 'Codex', es: 'Códice' },
-  yesterday: { en: "Yesterday's answers", es: 'Respuestas de ayer' },
-  versus: { en: 'Versus friends', es: 'Contra tus amigos' },
-  'my-stats': { en: 'My statistics', es: 'Mis estadísticas' },
-  streak: { en: 'My streak', es: 'Mi racha' },
-  'how-to-play': { en: 'How to play', es: 'Cómo se juega' },
-  faq: { en: 'FAQ', es: 'Preguntas frecuentes' },
-  feedback: { en: 'Feedback & bugs', es: 'Sugerencias y bugs' },
-  about: { en: 'About', es: 'Acerca de' },
-  contact: { en: 'Contact', es: 'Contacto' },
-  legal: { en: 'Legal notice', es: 'Aviso legal' },
-  privacy: { en: 'Privacy', es: 'Privacidad' },
-};
-
-const MODE_TITLES: Record<string, Text> = {
-  classic: { en: 'Classic', es: 'Clásico' },
-  silhouette: { en: 'Silhouette', es: 'Silueta' },
-  explosion: { en: 'Goal Explosion', es: 'Goal Explosion' },
-  rarer: { en: 'Higher or Lower', es: 'Más o menos' },
-};
 
 const COLUMNS: { id: Exclude<FooterColumn, 'legal'>; title: Text }[] = [
   { id: 'play', title: { en: 'Play', es: 'Jugar' } },
@@ -105,9 +81,7 @@ export function SiteFooter() {
     return startNotifyScheduler(() => langRef.current);
   }, [settings.notify]);
 
-  const liveModes = MODES.filter((m) => m.status === 'live');
   const pagesIn = (col: FooterColumn) => PAGES.filter((p) => p.column === col);
-  const pageTitle = (slug: string, fallback: string) => (PAGE_TITLES[slug] ? t(PAGE_TITLES[slug]) : fallback);
 
   return (
     <footer className="sf" aria-labelledby="sf-heading">
@@ -154,13 +128,13 @@ export function SiteFooter() {
                 <ul>
                   {col.id === 'play' && (
                     <>
-                      {liveModes.map((m) => {
+                      {MODES.map((m) => {
                         const Icon = m.icon;
                         return (
                           <li key={m.id}>
                             <a href={url(`/${m.id}`)} className={`sf-link sf-link--mode sf-link--${m.accent}`}>
                               <Icon size={14} className="sf-link__icon" aria-hidden="true" />
-                              <span>{MODE_TITLES[m.id] ? t(MODE_TITLES[m.id]!) : m.title}</span>
+                              <span>{t(m.name)}</span>
                             </a>
                           </li>
                         );
@@ -175,7 +149,7 @@ export function SiteFooter() {
                   )}
                   {pagesIn(col.id).map((p) => (
                     <FooterLink key={p.slug} href={url(`/${p.slug}`)}>
-                      {pageTitle(p.slug, p.title)}
+                      {t(META[p.slug]!.title)}
                     </FooterLink>
                   ))}
                 </ul>
@@ -236,11 +210,11 @@ export function SiteFooter() {
             </span>
             <span className="sf-dot sf-dot--first" aria-hidden="true" />
             <a href={url('/legal')} className="sf-plain">
-              {pageTitle('legal', 'Legal notice')}
+              {t(META.legal!.title)}
             </a>
             <span className="sf-dot" aria-hidden="true" />
             <a href={url('/privacy')} className="sf-plain">
-              {pageTitle('privacy', 'Privacy')}
+              {t(META.privacy!.title)}
             </a>
           </p>
           <p className="sf-bottom__right">

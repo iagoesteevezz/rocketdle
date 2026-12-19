@@ -66,7 +66,7 @@ const COLUMNS: { name: Text; what: Text }[] = [
 
 export default function HowToPlayPage(_props: PageProps) {
   const t = useT();
-  const live = MODES.filter((m) => m.status === 'live');
+  const live = MODES;
   const mode = (id: string) => live.find((m) => m.id === id);
 
   const playActions = (m: ModeDef) => (

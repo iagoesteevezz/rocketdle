@@ -259,7 +259,6 @@ export function RarerGame({ variant, navigate, source }: { variant: Variant; nav
                 className={`rarer-card ${state} ${picked === side ? 'is-picked' : ''}`}
                 onClick={() => choose(side)}
                 disabled={revealed}
-                aria-label={`${item.name}, ${kindName(item.kind)}${revealed ? `, ${item.rarity}` : ''}`}
               >
                 <span className="rarer-card__kind">{kindName(item.kind)}</span>
                 <img className="rarer-card__img" src={item.image} alt="" draggable={false} />
@@ -279,9 +278,10 @@ export function RarerGame({ variant, navigate, source }: { variant: Variant; nav
       {!finished && (
         <p className="game__yesterday">
           {t({
-            en: 'Rarity order: Common, Uncommon, Rare, Very Rare, Import, Exotic, Black Market. Use ← → on a keyboard.',
-            es: 'Orden de rareza: Common, Uncommon, Rare, Very Rare, Import, Exotic, Black Market. Con teclado, usa ← →.',
-          })}
+            en: 'Rarity order: Common, Uncommon, Rare, Very Rare, Import, Exotic, Black Market.',
+            es: 'Orden de rareza: Common, Uncommon, Rare, Very Rare, Import, Exotic, Black Market.',
+          })}{' '}
+          <span className="kbd-tip">{t({ en: 'Use ← → on a keyboard.', es: 'Con teclado, usa ← →.' })}</span>
         </p>
       )}
 

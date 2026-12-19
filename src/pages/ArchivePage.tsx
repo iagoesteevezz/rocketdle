@@ -82,7 +82,7 @@ function ArchiveList() {
   const lang = useLang();
   const today = utcDayNumber();
   const [shown, setShown] = useState(PAGE_SIZE);
-  const modes = useMemo(() => MODES.filter((m) => m.status === 'live' && GAMES[m.id]), []);
+  const modes = useMemo(() => MODES.filter((m) => GAMES[m.id]), []);
 
   const logs = useMemo(() => {
     backfillTodayResults(today);
@@ -225,7 +225,7 @@ function ModeCell({ mode, day, today, log }: { mode: ModeDef; day: number; today
 
   return (
     <li>
-      <a className={`arc-cell arc-cell--${tone}`} href={href} aria-label={`${title}: ${status}`}>
+      <a className={`arc-cell arc-cell--${tone}`} href={href}>
         <Icon size={17} aria-hidden="true" />
         <span className="arc-cell__mode">{title}</span>
         <span className="arc-cell__status">

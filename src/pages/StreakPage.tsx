@@ -17,7 +17,7 @@ import type { PageProps } from './registry';
 import { url } from '../lib/urls';
 import './explore/streak.css';
 
-const LIVE = MODES.filter((m) => m.status === 'live').map((m) => m.id);
+const LIVE = MODES.map((m) => m.id);
 /** The calendar always shows at least this many weeks, so the first days don't sit in a lonely corner. */
 const MIN_WEEKS = 26;
 
@@ -192,7 +192,7 @@ export default function StreakPage(_props: PageProps) {
       </div>
 
       <div className="sk-cal hud-panel">
-        <div className="sk-cal__scroll">
+        <div className="sk-cal__scroll" tabIndex={0} role="group" aria-label={t({ en: 'Calendar', es: 'Calendario' })}>
           <div className="sk-cal__grid" style={{ '--weeks': weeks.length } as CSSProperties}>
             <span className="sk-cal__corner" />
             {weeks.map((w, i) => (

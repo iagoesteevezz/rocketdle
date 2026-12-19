@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Flame, Lock, Users } from 'lucide-react';
+import { Check, Flame, Users } from 'lucide-react';
 import { MODES, type ModeDef } from '../modes/registry';
 import { MAX_GUESSES } from '../modes/shared/rules';
 import { readJSON, loadStats, liveStreak } from '../lib/storage';
@@ -59,8 +59,7 @@ export function Home() {
     return first;
   });
   const today = utcDayNumber();
-  const live = MODES.filter((m) => m.status === 'live');
-  const soon = MODES.filter((m) => m.status === 'soon');
+  const live = MODES;
   const [total] = useState(() => {
     backfillTodayResults();
     return solvedTotal();
@@ -142,27 +141,6 @@ export function Home() {
                   <span className="tile__name">{t(m.name)}</span>
                 </span>
               </a>
-            </li>
-          );
-        })}
-      </ul>
-
-      <h2 className="section-title">{t({ en: 'Coming soon', es: 'Próximos juegos' })}</h2>
-      <ul className="tiles tiles--soon">
-        {soon.map((m) => {
-          const Icon = m.icon;
-          return (
-            <li key={m.id}>
-              <div className={`tile tile--${m.accent}`}>
-                <Icon size={84} className="tile__icon" aria-hidden="true" />
-                <span className="tile__badge">
-                  <Lock size={12} aria-hidden="true" /> {t({ en: 'Coming soon', es: 'Próximamente' })}
-                </span>
-                <span className="tile__label">
-                  <span className="tile__name">{t(m.name)}</span>
-                  <span className="tile__note">{t(m.blurb)}</span>
-                </span>
-              </div>
             </li>
           );
         })}

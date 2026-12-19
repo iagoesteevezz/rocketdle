@@ -14,6 +14,8 @@ import type { Variant } from './modes/shared/useDailyGuess';
 import { SettingsContext } from './lib/settings';
 import { translate, type Text } from './lib/i18n';
 import { loadSettings, readJSON, saveSettings, writeJSON, type Settings } from './lib/storage';
+import { pageTitle } from './lib/meta';
+import NotFoundPage from './pages/NotFoundPage';
 import { pageBySlug } from './pages/registry';
 import { go, toPath, upgradeHashUrl, url } from './lib/urls';
 
@@ -101,9 +103,13 @@ export default function App() {
   const { modeId, variant } = parseRoute(path);
   const content = modeId ? null : parsePage(path);
 
+  useEffect(() => {
+    document.title = pageTitle(path, settings.lang);
+  }, [path, settings.lang]);
+
   // First visit to the site, and first visit to each mode → show its rules once.
   // Content pages (FAQ, legal…) never trigger it.
-  const isPage = !!content;
+  const isPage = !modeId && path !== '/';
   useEffect(() => {
     if (isPage) return;
     const key = modeId && modeId !== 'classic' ? `seenHelp:${modeId}` : 'seenHelp';
@@ -120,8 +126,10 @@ export default function App() {
     <Suspense fallback={<div className="page-loading" />}>
       <Page params={content.params} />
     </Suspense>
-  ) : (
+  ) : path === '/' ? (
     <Home />
+  ) : (
+    <NotFoundPage />
   );
 
   const close = () => setDialog(null);

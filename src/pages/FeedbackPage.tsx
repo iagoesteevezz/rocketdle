@@ -83,7 +83,7 @@ export default function FeedbackPage(_props: PageProps) {
   const [withDiag, setWithDiag] = useState(true);
 
   const def = KINDS.find((k) => k.id === kind)!;
-  const live = MODES.filter((m) => m.status === 'live');
+  const live = MODES;
   const modeName = mode === 'other' ? 'Other / whole site' : (live.find((m) => m.id === mode)?.title ?? mode);
   const diag = useMemo(() => diagnostics(settings, modeName), [settings, modeName]);
 

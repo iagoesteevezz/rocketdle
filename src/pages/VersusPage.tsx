@@ -31,7 +31,7 @@ const NAME_KEY = 'versus:name';
 const MODES_IN_PLAY = (): ModeDef[] =>
   versusModes()
     .map((id) => modeById(id))
-    .filter((m): m is ModeDef => !!m && m.status === 'live');
+    .filter((m): m is ModeDef => !!m);
 
 /** Your outcomes for a day, from the results log (daily or archive). */
 function myResults(day: number): Record<string, ModeOutcome> {

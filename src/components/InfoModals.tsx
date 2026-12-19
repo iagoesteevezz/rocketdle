@@ -14,7 +14,7 @@ export function HelpModal({ open, onClose, modeId = 'classic' }: { open: boolean
     es: 'Cada día a las 00:00 UTC empieza un reto nuevo. Rocketdle es un proyecto fan y no está afiliado a Psyonix ni a Epic Games.',
   });
   if (mode && mode.id !== 'classic' && mode.rules.length) {
-    const others = MODES.filter((m) => m.status === 'live' && m.id !== mode.id)
+    const others = MODES.filter((m) => m.id !== mode.id)
       .map((m) => t(m.name))
       .join(', ');
     return (

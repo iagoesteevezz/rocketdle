@@ -75,11 +75,6 @@ Classic, Silhouette and Goal Explosion give you **8 turns**. No idea? Press **Sk
 use up a turn without naming anything, and the hints come sooner. Run out of turns and the game
 shows you the answer, but your daily streak goes back to zero.
 
-### Coming later
-
-- **Rank by Clip:** watch a gameplay clip and guess the player's rank.
-- **Boost Sound:** name the boost from its sound.
-
 ## Daily puzzles and practice
 
 - **Daily:** one puzzle per mode each day, the same for every player. Your progress is saved in
@@ -140,8 +135,8 @@ add Rocketdle to your home screen, and it gets its own icon.
 
 ## Follow the project
 
-Rocketdle is made by **[@iagoesteevezz](https://github.com/iagoesteevezz)**. Follow on GitHub to
-see new modes first, and feel free to open an issue with ideas or problems you spot.
+Rocketdle is made by **[@iagoesteevezz](https://github.com/iagoesteevezz)**. Follow on GitHub for
+updates, and feel free to open an issue with ideas or problems you spot.
 
 ---
 

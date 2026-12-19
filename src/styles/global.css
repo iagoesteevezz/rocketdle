@@ -16,7 +16,7 @@
   --pitch-3: #1d2843;
   --chalk: #eaf0fb;
   --steel: #8794b0;
-  --steel-dim: #5b6684;
+  --steel-dim: #7c88a6;
   --line: rgba(234, 240, 251, 0.08);
   --line-strong: rgba(234, 240, 251, 0.16);
 
@@ -899,6 +899,13 @@ kbd {
   color: var(--steel-dim);
   font-size: 0.94rem;
   margin: 8px 0 0;
+}
+
+/* keyboard tips make no sense on a touch screen */
+@media (hover: none) {
+  .kbd-tip {
+    display: none;
+  }
 }
 
 .game__yesterday strong {
@@ -2400,6 +2407,7 @@ kbd {
 .skip-row__hint {
   color: var(--steel-dim);
   font-size: 0.88rem;
+  text-align: center;
 }
 
 .cell--skip .cell__item-name {

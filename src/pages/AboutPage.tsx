@@ -21,8 +21,7 @@ const TAGLINE: Record<string, Text> = {
 
 export default function AboutPage(_props: PageProps) {
   const t = useT();
-  const live = MODES.filter((m) => m.status === 'live');
-  const soon = MODES.filter((m) => m.status === 'soon');
+  const live = MODES;
 
   const credits: { name: string; href: string; what: Text; licence: Text }[] = [
     {
@@ -94,12 +93,6 @@ export default function AboutPage(_props: PageProps) {
               </li>
             ))}
           </ul>
-          {soon.length > 0 && (
-            <p className="muted" style={{ marginTop: 12 }}>
-              {t({ en: 'In the works: ', es: 'En camino: ' })}
-              {soon.map((m) => t(m.name)).join(', ')}.
-            </p>
-          )}
         </HelpCard>
 
         <div className="hp-grid hp-grid--2">

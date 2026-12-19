@@ -56,8 +56,8 @@ export default function ContactPage(_props: PageProps) {
         >
           <p>
             {t({
-              en: `Rocketdle is made by @${AUTHOR.github}. Follow on GitHub to see new modes first and what else is being built.`,
-              es: `Rocketdle lo hace @${AUTHOR.github}. Sigue su perfil de GitHub para ver antes los modos nuevos y en qué más se está trabajando.`,
+              en: `Rocketdle is made by @${AUTHOR.github}. Follow on GitHub for updates and to see what else is being built.`,
+              es: `Rocketdle lo hace @${AUTHOR.github}. Sigue su perfil de GitHub para ver las novedades y en qué más se está trabajando.`,
             })}
           </p>
           <div className="hp-action__foot">

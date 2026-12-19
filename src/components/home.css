@@ -30,10 +30,6 @@
   padding: 0;
   list-style: none;
 }
-.tiles--soon {
-  grid-template-columns: repeat(2, 1fr);
-}
-
 .tile {
   --tile: var(--blue);
   --tile-glow: var(--blue-glow);
@@ -147,28 +143,10 @@ a.tile:focus-visible {
   text-transform: uppercase;
   color: #04101f;
 }
-.tile__note {
-  font-size: 0.88rem;
-  color: var(--steel);
-}
-.tiles--soon .tile {
-  aspect-ratio: 16 / 7;
-}
-.tile__icon {
-  position: absolute;
-  right: 10%;
-  top: 22%;
-  color: var(--chalk);
-  opacity: 0.5;
-}
-
 @media (max-width: 900px) {
   .tiles {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
-  }
-  .tiles--soon {
-    grid-template-columns: 1fr;
   }
   .tile__name {
     font-size: 1.05rem;

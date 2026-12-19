@@ -12,11 +12,11 @@ export function AuthorCard({ compact = false }: { compact?: boolean }) {
         <GithubIcon size={18} />
         {lang === 'en' ? (
           <span>
-            Enjoying Rocketdle? Follow <strong>@{AUTHOR.github}</strong> for new modes
+            Enjoying Rocketdle? Follow <strong>@{AUTHOR.github}</strong> on GitHub
           </span>
         ) : (
           <span>
-            ¿Te gusta Rocketdle? Sigue a <strong>@{AUTHOR.github}</strong> para ver los modos nuevos
+            ¿Te gusta Rocketdle? Sigue a <strong>@{AUTHOR.github}</strong> en GitHub
           </span>
         )}
       </a>
@@ -27,7 +27,7 @@ export function AuthorCard({ compact = false }: { compact?: boolean }) {
       <img className="author__avatar" src={AUTHOR.avatar} alt="" width={56} height={56} loading="lazy" />
       <div className="author__text">
         <h2>{t({ en: `Made by @${AUTHOR.github}`, es: `Hecho por @${AUTHOR.github}` })}</h2>
-        <p>{t({ en: 'More modes are on the way. Follow on GitHub to see them first.', es: 'Vienen más modos. Sígueme en GitHub para verlos antes que nadie.' })}</p>
+        <p>{t({ en: 'Follow on GitHub for updates and other projects.', es: 'Sígueme en GitHub para ver las novedades y otros proyectos.' })}</p>
       </div>
       <a className="btn btn--github" href={AUTHOR.url} target="_blank" rel="noreferrer">
         <GithubIcon size={18} /> {t({ en: 'Follow on GitHub', es: 'Seguir en GitHub' })}

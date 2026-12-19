@@ -171,7 +171,7 @@ export default function FaqPage(_props: PageProps) {
           <ExtLink href={REPO}>{t({ en: 'repository on GitHub', es: 'repositorio en GitHub' })}</ExtLink>
           {t({ en: ', follow ', es: ', sigue a ' })}
           <ExtLink href={AUTHOR.url}>@{AUTHOR.github}</ExtLink>
-          {t({ en: ' for new modes, and report anything odd on ', es: ' para ver los modos nuevos y avisa de cualquier fallo en ' })}
+          {t({ en: ' on GitHub, and report anything odd on ', es: ' en GitHub y avisa de cualquier fallo en ' })}
           <PageLink to="/feedback">{t({ en: 'Feedback & bugs', es: 'Sugerencias y errores' })}</PageLink>
           {t({ en: '. There’s nothing to pay for.', es: '. No hay nada que pagar.' })}
         </p>
