@@ -1,5 +1,5 @@
 /** Public address of the site, used when sharing it. */
-export const SITE_URL = 'https://iagoestevez.com/rocketdle/';
+export const SITE_URL = 'https://rocketdle.iagoestevez.com/';
 
 export type ShareOutcome = 'shared' | 'copied' | 'cancelled' | 'failed';
 

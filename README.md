@@ -6,7 +6,7 @@
 
 **Daily Rocket League guessing games. One new puzzle every day, the same for everyone.**
 
-### [▶ Play now at iagoestevez.com/rocketdle](https://iagoestevez.com/rocketdle/)
+### [▶ Play now at rocketdle.iagoestevez.com](https://rocketdle.iagoestevez.com/)
 
 Free · No sign-up · English and Spanish · Works on phone and desktop
 
@@ -92,7 +92,7 @@ Solved in 4/8
 🟩🟩⬆️⬆️🟩🟩🟩
 🟩🟩🟩🟩🟩🟩🟩
 
-https://iagoestevez.com/rocketdle/
+https://rocketdle.iagoestevez.com/
 ```
 
 ## Streak ranks
@@ -170,7 +170,7 @@ API while you play. To refresh them, run `npm run items:build`, then `npm run it
 (Classic and Higher or Lower), and `npm run modes:build` (Silhouette and Goal Explosion). Each
 script explains its sources and filters at the top of the file in `scripts/`.
 
-Pages have clean addresses (`/rocketdle/codex`). The build writes one HTML file for each fixed route
+Pages have clean addresses (`/codex`). The build writes one HTML file for each fixed route
 in `src/lib/routes.ts`, plus a `404.html` that serves the variable ones (challenge links, past days,
 item pages), so add new pages to that list. A test checks that it matches the page registry.
 

@@ -2,7 +2,7 @@
 type Text = Record<'en' | 'es', string>;
 
 /** Where the site lives. Link previews and the sitemap need full addresses. */
-export const SITE_URL = 'https://iagoestevez.com/rocketdle/';
+export const SITE_URL = 'https://rocketdle.iagoestevez.com/';
 
 export interface RouteMeta {
   title: Text;

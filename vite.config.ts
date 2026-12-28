@@ -51,7 +51,7 @@ function staticRoutes(): Plugin {
 }
 
 export default defineConfig({
-  base: '/rocketdle/',
+  base: '/',
   plugins: [react(), staticRoutes()],
   test: {
     environment: 'node',

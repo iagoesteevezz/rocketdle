@@ -1,7 +1,6 @@
 # Publishes Rocketdle to GitHub Pages on every push to main.
-# It ends up at https://iagoestevez.com/rocketdle/ because the custom domain is set on
-# iagoesteevezz.github.io and GitHub serves every project repo's Pages under it.
-# One-time setup: Settings -> Pages -> Source: "GitHub Actions" (and no custom domain here).
+# It ends up at https://rocketdle.iagoestevez.com/ (custom domain set in Settings -> Pages).
+# One-time setup: Settings -> Pages -> Source: "GitHub Actions".
 name: Deploy to GitHub Pages
 
 on:
@@ -29,7 +28,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build # base path /rocketdle/ comes from vite.config.ts
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -65,7 +65,7 @@ export function WinSummary({
       puzzle: variant === 'daily' ? puzzle : null,
       results: guesses.map((g) => g.result),
       lost,
-      // keeps the /rocketdle/ base path
+      // the site home, not the current page
       url: source ? sourceShareUrl(source, 'classic') : absoluteUrl(),
       title: source ? sourceShareTitle(source, t({ en: 'Classic', es: 'Clásico' }), '🚀', lang) : undefined,
       lang,

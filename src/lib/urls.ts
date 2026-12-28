@@ -1,10 +1,10 @@
-/** Clean-path routing under the site's base ('/rocketdle/'). App paths look like '/codex/cars'. */
+/** Clean-path routing under the site's base ('/'). App paths look like '/codex/cars'. */
 const BASE = import.meta.env.BASE_URL ?? '/';
 
-/** Href for an app path: url('/codex') → '/rocketdle/codex'. */
+/** Href for an app path: url('/codex') → '/codex'. */
 export const url = (path: string) => BASE + path.replace(/^\/+/, '');
 
-/** The app path of a browser pathname, without trailing slash: '/rocketdle/codex/' → '/codex'. */
+/** The app path of a browser pathname, without trailing slash: '/codex/' → '/codex'. */
 export const toPath = (pathname: string) => '/' + pathname.slice(BASE.length).replace(/\/+$/, '').replace(/^index\.html$/, '');
 
 /** Full address of an app path, for links that leave the site (share texts, invites). */
